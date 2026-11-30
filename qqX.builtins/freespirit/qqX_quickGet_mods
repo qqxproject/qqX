@@ -334,23 +334,26 @@ function get_antix() {
 }
 [[ $(declare -F editions_antix) ]] && unset -f editions_antix
 
-## 06/2025 FIX artix community editions and hash grep
+## 11/2026 Dynamic UPDATE and FIX
 function releases_artixlinux() {
-    web_pipe "https://mirror1.artixlinux.org/iso/" | grep "artix-" | cut -d'"' -f2 | grep -v sig | cut -d'-' -f 4 | sort -ru | tail -n 1
+    echo latest
 }
 function editions_artixlinux() {
     # Extract edition-init combinations (e.g., base-dinit, plasma-openrc, community-gtk-openrc)
-    web_pipe "https://mirror1.artixlinux.org/iso/" | grep "artix-" | cut -d'"' -f2 | grep -v sig | sed 's/artix-//' | sed 's/-[0-9]\{8\}-x86_64.iso//' | sort -u
+    local ArtixList="" EditionsList=""
+    #ArtixList="$(web_pipe "https://download.artixlinux.org" | grep -A 50 SHA256 | grep -B 50 sha256sums | tr  '>' '\n' | grep iso | grep -v sig)"
+    ArtixList="$(web_pipe "https://mirror.math.princeton.edu/pub/artixlinux/sha256sums"| grep -v sha256sums | grep -v sig)"
+    printf "\n%s\n" "$ArtixList" > "/tmp/qqX/qGet_ArtixList.txt"
+    EditionsList="$(cut -d ' ' -f2- <<< "$ArtixList" | cut -d '-' -f2- | cut -d '2' -f1  | awk '{print substr($1, 1, length($1)-1)}' | paste -s -d ' ')"
+    echo "$EditionsList"
 }
 function get_artixlinux() {
-    local HASH="" ; local ISO=""
-    local URL="https://download.artixlinux.org/iso"
-    if [[ $EDITION == "community-gtk" ]]; then ISO="artix-community-gtk-openrc-${RELEASE}-x86_64.iso"
-    elif [[ $EDITION == "community-qt" ]]; then ISO="artix-community-qt-openrc-${RELEASE}-x86_64.iso"
-    else ISO="artix-${EDITION}-${RELEASE}-x86_64.iso"
-    fi
-    HASH=$(web_pipe "${URL}/sha256sums" | grep -s "${ISO}" | cut -d' ' -f1)
-    echo "${URL}/${ISO} ${HASH}"
+    local HASH="" ISO="" BaseUrl=""
+    #BaseUrl="https://download.artixlinux.org"
+    BaseUrl="https://mirror.math.princeton.edu/pub/artixlinux"
+    ISO="$(grep -e "$EDITION" "/tmp/qqX/qGet_ArtixList.txt" | awk '{print $2}')"
+    HASH=$(grep -e "$ISO" "/tmp/qqX/qGet_ArtixList.txt" | awk '{print $1}')
+    echo "${BaseUrl}/${ISO} ${HASH}"
 }
 
 ## 12/2025 UPDATE to new repo (and add back after upstream removal)
@@ -1420,6 +1423,12 @@ function get_zorin() {
 
 # Use for tweaks to VM Instance Name just prior to starting the download, using upstream var: 'VM_PATH'
 # Add in the format of "mods_vmpathname_${OS} ()"
+
+mods_vmpathname_artixlinux() {
+    if [[ "$VM_PATH" == *'artix'* ]]; then
+        VM_PATH="${VM_PATH/'artixlinux-latest'/"artix"}"
+    fi
+}
 
 mods_vmpathname_fedora() {
     if [[ "$VM_PATH" == *'rawhide'* ]]; then
