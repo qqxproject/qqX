@@ -384,7 +384,10 @@ else
 
       ## Resolve the original distro OS name so a quickget look up can be made:
       # qget 4.9.2 onwards - use recorded name as VM can get renamed
-      if [[ $(cat "$VM_InstanceName/qe_new_vm_name.txt" 2>/dev/null) ]]; then
+      # with 4.99, and recording of name into 'web_get', as is now in qGetMods
+      if [[ $(cat "$VM_InstanceName/dl-rootname.txt" 2>/dev/null) ]]; then
+        VM_RecordedName="$(cat "$VM_InstanceName/dl-rootname.txt" | tr -cd '[:graph:]')"
+      elif [[ $(cat "$VM_InstanceName/qe_new_vm_name.txt" 2>/dev/null) ]]; then
         source "$VM_InstanceName/qe_new_vm_name.txt"
         VM_RecordedName="$NewVM_InstanceName"
       elif [[ $(cat "$VM_InstanceName/QemuVirtHardwareRecord.txt" 2>/dev/null) ]]; then

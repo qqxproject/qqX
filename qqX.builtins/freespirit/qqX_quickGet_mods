@@ -1434,7 +1434,8 @@ mods_vmpathname_fedora() {
     if [[ "$VM_PATH" == *'rawhide'* ]]; then
         # add date to name
         local  RawDate=""; RawDate="$(date +%Y-%b-%d)"
-        VM_PATH="${VM_PATH/'fedora-rawhide'/"fd-rawhide-$RawDate"}"
+        VM_PATH="${VM_PATH/'fedora-rawhide'/fd}"
+        VM_PATH="${VM_PATH}-${RawDate}-rawhide"
     fi
 }
 
@@ -2370,6 +2371,9 @@ function web_get() {
     if [[ ${OS} != windows && ${OS} != macos && ${OS} != windows-server ]]; then
         echo "Downloading $(pretty_name "${OS}") ${RELEASE} ${EDITION}" ; echo "- URL: ${URL}"
     fi
+    # Make a record of the original OS root name, for grepping later on, in case of name changes, eg fedora, manjaro etc
+    printf "\n%s\n" "$OS" > "$DIR/dl-rootname.txt"
+
     # Add retries to the standard Quickemu 4.9.x method:
     # --continue-at -  will continue/resume a previous file transfer but we need to make sure we actually have a connection to start with ...
     tput civis ; echo
