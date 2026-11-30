@@ -2012,7 +2012,7 @@ function web_check {
         fi
     done
     # check is standard *.* filename or Ubuntu SUMS file, not an html web page or such ...
-    printf "%s" "$URL" > "/tmp/qqX/qmod-dl-url"
+    printf "%s" "$URL" > "/tmp/qqX/qGet_DL_url.txt"
     if [[ ! $URL ]]; then
         if [[ $ChkLog ]] && ! grep -qs 'ERROR: No URL' "$ChkLog" ; then
             printf "ERROR: No URL > Possible initial lookup or server problem\n\n" >> "$ChkLog"

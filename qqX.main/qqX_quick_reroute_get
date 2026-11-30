@@ -99,7 +99,7 @@ print_quickget_and_folder_choices () {
   # plus $4 now as optional number per line
 
   declare -n  QGW_List_ArrName="$1"
-  [[ $ShowQGetLists ]] && { printf "\n print choices transfer arr: "; printf "\n %s" "${QGW_List_ArrName[@]}"; printf "\n\n"; }
+  # [[ $ShowQGetLists ]] && { printf "\n print choices transfer arr: "; printf "\n %s" "${QGW_List_ArrName[@]}"; printf "\n\n"; }
   QGW_List_Arr_ItemLength=16
   local HighLightNumber=
 
@@ -200,18 +200,22 @@ function test_iso_url {
   DL_Url= ; DL_FileName= ; DL_PotentialSize= ; DL_PotentialOkay= ; DL_PotentialHtml= ; DL_SlowMsg=
   DataPID= ; SECONDS=0
   printf "\n\n  Checking download link .... \n\n"
-  printf "" > "/tmp/qqX/qmod-dl-url" ; printf "" > "/tmp/qqX/qmod-dl-size"
-  if [[ $QG_Modpath ]]; then
-    quickget " --quiet-check $QGW_DownloadSelection"
-  else
-    quickget " --url $QGW_DownloadSelection" > "/tmp/qqX/qmod-dl-url"
-  fi
+  printf "" > "/tmp/qqX/qGet_DL_url.txt"
+
+  # 11/2026 THIS NOW WORKS QUITE RAPIDLY when the upstream 'web_redirect' routine has been removed
+  # REVIEW - a lot of this mitigation code may now be able to be removed
+  # Note that this is a separate test that is normally run, not part of the optional test and test-all routines
+  # but a further tweaks of --quiet-check might be able to yield other routes for improvements ?
+
+  # Run this as a background process so the PID and its progress can be monitored:
+  quickget " --quiet-check $QGW_DownloadSelection" &
   sleep 1
   [[ $ShowQGetLists ]] && { echo "Check Command:"; (ps -ef | grep bash | grep quickget); echo; }
   while true ; do
     [[ $ShowQGetLists ]] && echo "Secs: $SECONDS"
-    if [[ $(cat "/tmp/qqX/qmod-dl-url" 2>/dev/null) ]]; then
-      DL_Url="$(tr -cd '[:graph:]'  < "/tmp/qqX/qmod-dl-url")"
+    if [[ $(cat "/tmp/qqX/qGet_DL_url.txt" 2>/dev/null) ]]; then
+      # file produced by tweaked Mods function 'web_check' which is used by quiet-check
+      DL_Url="$(tr -cd '[:graph:]'  < "/tmp/qqX/qGet_DL_url.txt")"
       break
     elif [[ "$SECONDS" -ge 90 ]]; then
       while true; do
@@ -227,13 +231,14 @@ function test_iso_url {
     fi
     sleep 0.5 ; [[ $ShowQGetLists ]] && echo "$SECONDS"
   done
-  [[ $ShowQGetLists ]] && { echo ; echo "DL_Url: $DL_Url"; echo; cat "/tmp/qqX/qmod-dl-url"; echo; }
+  [[ $ShowQGetLists ]] && { echo ; echo "DL_Url: $DL_Url"; echo; cat "/tmp/qqX/qGet_DL_url.txt"; echo; }
 
   if [[ ! $DL_Url ]]; then
     printColor "  QuickGet is unable to provide a link, or has been timed-out ..."; QGW_Download_BadLink=1
     iso_get_message
   else
-    DL_FileName="$(basename "$DL_Url")" ; SECONDS=0
+    DL_FileName="$(cut -d '?' -f1 <<< "$DL_Url")"; DL_FileName="$(basename "$DL_FileName")" ; SECONDS=0
+    # also making sure there are no mirror referrer tag-ons to the filename
     printf "  Checking download size .... \n\n"
     [[ $ShowQGetLists ]] && pgrep -af bash | grep -q -e 'quickget --quiet-check'
     while pgrep -af bash | grep -q -e 'quickget --quiet-check' ; do
@@ -254,23 +259,23 @@ function test_iso_url {
       if [[ $ShowQGetLists ]]; then echo ; echo "qGet_check_pipe:" ; echo ; cat "/tmp/qqX/qGet_check_pipe.txt" ; echo ; fi
       if [[ $ShowQGetLists ]]; then echo ; echo "qGet_QuietResult:" ; echo ; cat "/tmp/qqX/qGet_QuietResult.txt" ; echo ; fi
       if [[ $ShowQGetLists ]]; then echo ; echo "qGet_webget_report:" ; echo ; cat "/tmp/qqX/qGet_webget_report.txt" ; echo ; fi
-      if [[ -e "/tmp/qqX/qGet_check_pipe.txt" ]]; then cp -f "/tmp/qqX/qGet_check_pipe.txt" "/tmp/qqX/qmod-dl-size" ; fi
+      if [[ -e "/tmp/qqX/qGet_check_pipe.txt" ]]; then cp -f "/tmp/qqX/qGet_check_pipe.txt" "/tmp/qqX/qGet_DL_size.txt" ; fi
     else
-      curl --disable -sLf --head --retry 8 --connect-timeout 2  --location-trusted --output "/tmp/qqX/qmod-dl-size" "$DL_Url" &
-      wait "$!"
-      if [[ ! $(cat "/tmp/qqX/qmod-dl-size" 2>/dev/null) ]]; then
-        sleep 2 ; printf "  and a second time ........ \n\n"
-        curl --disable -sLf --head --retry 8 --connect-timeout 2 --keepalive-time 1 --location-trusted --output "/tmp/qqX/qmod-dl-size" "$DL_Url" &
-        wait "$!"
+      curl -qsLf --head --retry 8 --connect-timeout 2  --location-trusted --output "/tmp/qqX/qGet_DL_size.txt" "$DL_Url"
+      sleep 2
+      if [[ ! $(cat "/tmp/qqX/qGet_DL_size.txt" 2>/dev/null) ]]; then
+        printf "  and a second time ........ \n\n"
+        curl -qsLf --head --retry 8 --connect-timeout 2 --keepalive-time 2 --location-trusted --output "/tmp/qqX/qGet_DL_size.txt" "$DL_Url"
+        sleep 2
       fi
     fi
-    if [[ $(cat "/tmp/qqX/qmod-dl-size" 2>/dev/null) ]]; then
-      DL_PotentialHtml="$(grep -s -i 'content-type' "/tmp/qqX/qmod-dl-size" | grep -i html )"
-      DL_PotentialSize="$(grep -s -i 'content-length' "/tmp/qqX/qmod-dl-size" | tail -n 1 | tr -cd '[:digit:]')"
-      DL_PotentialOkay="$(grep -s -i 'content-type' "/tmp/qqX/qmod-dl-size" | grep -i application )"
-      [[ $DL_PotentialOkay ]] && DL_PotentialOkay="$(grep -si 'HTTP/' "/tmp/qqX/qmod-dl-size" | grep 200)"
+    if [[ $(cat "/tmp/qqX/qGet_DL_size.txt" 2>/dev/null) ]]; then
+      DL_PotentialHtml="$(grep -s -i 'content-type' "/tmp/qqX/qGet_DL_size.txt" | grep -i html )"
+      DL_PotentialSize="$(grep -s -i 'content-length' "/tmp/qqX/qGet_DL_size.txt" | tail -n 1 | tr -cd '[:digit:]')"
+      DL_PotentialOkay="$(grep -s -i 'content-type' "/tmp/qqX/qGet_DL_size.txt" | grep -i application )"
+      [[ $DL_PotentialOkay ]] && DL_PotentialOkay="$(grep -si 'HTTP/' "/tmp/qqX/qGet_DL_size.txt" | grep 200)"
       if [[ ! $DL_PotentialHtml ]]; then
-        [[ ! $DL_PotentialOkay ]] && DL_PotentialOkay="$(grep -s -i 'Vary:' "/tmp/qqX/qmod-dl-size" | grep -i 'Accept-Encoding' )"
+        [[ ! $DL_PotentialOkay ]] && DL_PotentialOkay="$(grep -s -i 'Vary:' "/tmp/qqX/qGet_DL_size.txt" | grep -i 'Accept-Encoding' )"
         [[ ! $DL_PotentialOkay ]] && [[ $QG_Modpath ]] && DL_PotentialOkay="$(grep -s -i 'Iso: PASS' "/tmp/qqX/qGet_QuietResult.txt")"
         [[ ! $DL_PotentialOkay ]] && [[ $QG_Modpath ]] && DL_PotentialOkay="$(grep -s -i -e 'Using webget > PASS' "/tmp/qqX/qGet_webget_report.txt")"
       fi
@@ -549,7 +554,8 @@ run_distro_tests_UI () {
         printColor "\n\n  A Pass/Fail summary will be supplied"
       fi
       printf " \n\n  Unlike upstream, which may report success on hard-coded older releases,"
-      printf    "\n  qqX includes checksums and DYNAMIC algorithms to where possible give the actual latest \n"
+      printf    "\n  qqX includes checksums and DYNAMIC algorithms to where possible give the actual latest"
+      printColor  "\n\n  [s] to stop/pause tests "; printf "between distro break points \n"
 
       # NB: 'ChkLog' is the matching qGet_mod var which runs in a separate process, with both using the same log files
       # But make sure the log is cleared here too, before starting, in case of quickget errors and of an old log file still being present
@@ -1374,7 +1380,7 @@ function_quick_get_wrap ()  {
       printf "\n\n  Microsoft servers may not report back accurately, may block repeat attempts or may need manual download ... \n\n"
       show_distro_homepage_check_results
       # clear any previous distro tmps that test_iso would have made
-      printf "" > "/tmp/qqX/qmod-dl-url" ; printf "" > "/tmp/qqX/qmod-dl-size"
+      printf "" > "/tmp/qqX/qGet_DL_url.txt" ; printf "" > "/tmp/qqX/qGet_DL_size.txt"
       DL_PotentialOkay=1
     else test_iso_url
     fi
@@ -1911,7 +1917,7 @@ function_quick_get_wrap ()  {
     VM_Conf_File="$(basename "$NewVM_Conf_File")"
     refresh_sources_and_load_VM_arrays
     NewFileTuneUp=1
-    [[ "$(cat "/tmp/qqX/qmod-dl-url")" ]] && cp "/tmp/qqX/qmod-dl-url" "$VM_Conf_Dir/$VM_InstanceName/dl-url.txt"
+    [[ "$(cat "/tmp/qqX/qGet_DL_url.txt")" ]] && cp "/tmp/qqX/qGet_DL_url.txt" "$VM_Conf_Dir/$VM_InstanceName/dl-url.txt"
     function_config_tune_up  "$VM_Conf_Dir/$VM_Conf_File"
     # make sure values have been read, and at the least basic in case the tune up utility gets skipped
     refresh_conf_vars_and_values

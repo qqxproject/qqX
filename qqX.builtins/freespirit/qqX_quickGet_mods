@@ -335,6 +335,13 @@ function get_antix() {
 [[ $(declare -F editions_antix) ]] && unset -f editions_antix
 
 ## 06/2025 FIX artix community editions and hash grep
+function releases_artixlinux() {
+    web_pipe "https://mirror1.artixlinux.org/iso/" | grep "artix-" | cut -d'"' -f2 | grep -v sig | cut -d'-' -f 4 | sort -ru | tail -n 1
+}
+function editions_artixlinux() {
+    # Extract edition-init combinations (e.g., base-dinit, plasma-openrc, community-gtk-openrc)
+    web_pipe "https://mirror1.artixlinux.org/iso/" | grep "artix-" | cut -d'"' -f2 | grep -v sig | sed 's/artix-//' | sed 's/-[0-9]\{8\}-x86_64.iso//' | sort -u
+}
 function get_artixlinux() {
     local HASH="" ; local ISO=""
     local URL="https://download.artixlinux.org/iso"
@@ -1400,7 +1407,7 @@ function editions_zorin() {
 function get_zorin() {
     local HASH=""; local ISO=""; local URL= ; local BaseUrl=
     # Zorin's mirror system will autodetect latest version
-    URL="$(web_redirect "https://zrn.co/${RELEASE}${EDITION}")"
+    URL="$(web_redirect "https://zrn.co/${RELEASE}${EDITION}")"  # FIXME
     ISO="${URL##*/}" ; BaseUrl="${URL%/*}"
     HASH="$(web_pipe "$BaseUrl/SHA256SUMS.txt" | grep "$ISO" | cut -d ' ' -f1)"
     echo "${URL} ${HASH}"
@@ -1508,7 +1515,8 @@ create_config() {
     fi
 
     if [[ "${INPUT}" == "http://"* ]] || [[ "${INPUT}" == "https://"* ]]; then
-        INPUT="$(web_redirect "${INPUT}")"
+        # INPUT="$(web_redirect "${INPUT}")"
+        # 11/2026 - removed see notes attached to Modded function - to REVIEW
         if [[ "${INPUT}" == *".iso" ]] || [[ "${INPUT}" == *".img" ]]; then
             web_get "${INPUT}" "${VM_PATH}"
             INPUT="${INPUT##*/}"
@@ -2156,27 +2164,79 @@ function validate_release() {
     fi
 }
 
-## TWEAK
+## TWEAKS
 # A lot of these have already been modded in the Quickemu FreeSpirit branch but move here as they're NOW MUCH EASIER TO ADJUST:
 
-# Download a SMALL file page, checksum etc from the web and pipe it to stdout  (not to confuse with 'web_get' and NOT to use on binaries)
-function web_pipe {
-    [[ ! $1 ]] && return 1
-    if ! curl -qsLf --location-trusted --max-time 8 --output - "$@"; then
-        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --output -  "$@"
+## ADD (qqX mods only)
+
+## where HTTP/ 200 = success (with size data etc as readable) and 404 = not found = fail
+# --location-trusted means extend secure connection to the mirror or to the CDN otherwise 302 redirects will lose https.
+# --no-keepalive/--keepalive-time as we don't need much, and so we then move on cleanly and can drop any cookies, if possible
+# In earlier REVIEW 'no-keepalive' can possibly clash with 'location-trusted' and @ 11/2026 curl now documents caching improvements:
+# See https://everything.curl.dev/transfers/conn/reuse.html and https://everything.curl.dev/transfers/conn/keepalive.html
+
+
+# RETURNS FINAL HTTP RESPONSE CODE eg. 200 all-good, 404 not-found etc
+# 11/2026 Tests show this qqX function 'web_response_code' to be faster and more reliable than upstream methods
+function web_response_code() {
+    local WebResponse=""
+    if [[ ! "$1" ]]; then
+        printf "\nERROR: Missing Args for function web_response_code\n" > "/tmp/qqX/qGet_response_code.txt"; return 1
+    fi
+    # Use $@ not $* as upstream or macos won't work ... ?
+    WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 100k -w "%{response_code}" "$@")"
+    if [[ $WebResponse ]]; then
+        WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+        # sanitize for errors
+        if [[ $WebResponse ]]; then
+            printf "\n1: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+        else printf "\n1: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
+        WebResponse="$(curl -qsLf --location-trusted --retry 3 --retry-max-time 2 --max-time 20 --max-filesize 100k -w "%{response_code}" --user-agent "${USER_AGENT}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            if [[ $WebResponse ]]; then
+                printf "\n2: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n2: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
+        fi
     fi
 }
 
-# Download a JSON file from the web and pipe it to stdout
-function web_pipe_json {
-    [[ ! $1 ]] && return 1
-    if ! curl -qsLf --location-trusted --max-time 8 --header "Accept: application/json" --output - "$@"; then
-        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --header "Accept: application/json" "$@"
+# Checks the file headers. To be used for returns of 0 or 1 WITH PIPE TO LOG FILE
+# NB: The check_pipe log file is used for size grep in quick_reroute script, via -- quiet-check
+function check_pipe() {
+    printf "" > "/tmp/qqX/qGet_check_pipe.txt"
+    if [[ ! "$1" ]]; then
+        if [[ $ChkLog ]] && ! grep -q 'Missing Args for function check_pipe' "$ChkLog" ; then
+            printf "\nERROR: Missing Args for function check_pipe\n" >> "$ChkLog"
+        fi ; return 1
     fi
+    if [[ ! $QuietOps ]]; then
+        local WebResponse=""
+        WebResponse="$(web_response_code "$@")"
+        if [[ $WebResponse == 200 ]]; then
+           printf "\n%s\n" "$@" > "/tmp/qqX/qGet_check_pipe.txt" ; return 0
+        fi
+        # 11/2026 Tests show the qqX function 'web_response_code' to be faster and more reliable, so use this as normal first choice
+    fi
+    curl -qsLf --head --keepalive-time 10 --location-trusted --max-time 10 "$@" > "/tmp/qqX/qGet_check_pipe.txt"
+    # Use > direction output as is more stable than curl's --output method
+    sleep 0.5
+    # Just the last HTTP is the important one as grep can produce several results if the link has been bounced around
+    grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200 && return 0
+    # if not return 0, try again
+    local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
+    curl -qsLf --head --keepalive-time 10 --location-trusted --retry 3 --retry-max-time 2 --max-time 20  --user-agent "${USER_AGENT}" "$@" > "/tmp/qqX/qGet_check_pipe.txt"
+    sleep 0.5
+    grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200 && return 0 || return 1
 }
 
-## TWEAK
-function web_check {
+## TWEAK (also see download size checker in quick_reroute_get)
+function web_check() {
     local HEADERS=() ; local URL=""
     # Normally just a URL. Mac OS has URL as $1 then followed by repeated headers requests.
     while (( "$#" )); do
@@ -2184,18 +2244,22 @@ function web_check {
         else URL="${1}" ; shift
         fi
     done
-    # check is standard *.* filename or Ubuntu SUMS file, not an html web page or such ...
-    printf "%s" "$URL" > "/tmp/qqX/qmod-dl-url"
     if [[ ! $URL ]]; then
         if [[ $ChkLog ]] && ! grep -qs 'ERROR: No URL' "$ChkLog" ; then
             printf "ERROR: No URL > Possible initial lookup or server problem\n\n" >> "$ChkLog"
         fi
         return 1
-    elif [[ "$(basename "$URL")" != *.* ]] && [[ "$(basename "$URL")" != *SUMS* ]]; then
-        if [[ $ChkLog ]] && ! grep -qs 'Non Conformant URL' "$ChkLog" ; then
-            printf "ERROR: Non Conformant URL > Possible initial lookup or server problem \n\n" >> "$ChkLog"
+    else
+        printf "%s" "$URL" > "/tmp/qqX/qGet_DL_url.txt"
+        # check that URL is a standard *.* filename or Ubuntu SUMS file, not an html web page or such ...
+        # also make sure there are no mirror referrer tag-ons
+        UrlTest="$(cut -d '?' -f1 <<< "$URL")"
+        if [[ "$(basename "$UrlTest")" != *.* ]] && [[ "$(basename "$UrlTest")" != *SUMS* ]]; then
+            if [[ $ChkLog ]] && ! grep -qs 'Non Conformant URL' "$ChkLog" ; then
+                printf "ERROR: Non Conformant URL > Possible initial lookup or server problem \n\n" >> "$ChkLog"
+            fi
+            return 1
         fi
-        return 1
     fi
     # returns 0 or 1, plus check_pipe outputs header to log file "/tmp/qqX/qGet_check_pipe.txt"
     if check_pipe "${HEADERS[@]}" "${URL}" ; then return 0
@@ -2203,63 +2267,38 @@ function web_check {
     fi
 }
 
-## ADD
-# Check the file headers. To be used for returns of 0 or 1 WITH PIPE TO LOG FILE,
-function check_pipe {
-    printf "" > "/tmp/qqX/qGet_check_pipe.txt"
-    if [[ ! "$1" ]]; then
-        if [[ $ChkLog ]] && ! grep -qs 'Missing Args for function check_pipe' "$ChkLog" ; then
-            printf "\nERROR: Missing Args for function check_pipe\n" >> "$ChkLog"
-        fi
-        return 1
-    fi
-    # NB check_pipe --head output is used for size grep in quick_reroute script
-    # Also > direction output is more stable than curl's --output method
-    curl -qsLf --head --location-trusted --max-time 10 "$@" > "/tmp/qqX/qGet_check_pipe.txt" &
-    wait "$!" ; sleep 0.5
-    if grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200; then return 0
-    else
-        cp "/tmp/qqX/qGet_check_pipe.txt" "/tmp/qqX/qGet_check_pipe_fail.txt"
-        printf "" > "/tmp/qqX/qGet_check_pipe.txt"
-        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
-        curl -qsLf --head --location-trusted --retry 3 --retry-max-time 2 --max-time 20  --user-agent "${USER_AGENT}" "$@" > "/tmp/qqX/qGet_check_pipe.txt" &
-        wait "$!" ; sleep 1
-        if grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200; then return 0 ; else return 1
-        fi
-    fi
-}
-
-## where HTTP/ 200 = success (with size data etc as readable) and 404 = not found = fail
-# --location-trusted means extend secure connection to the mirror or to the CDN otherwise 302 redirects will lose https.
-# --no-keepalive/--keepalive-time as we don't need much, and so we then move on cleanly and can drop any cookies, if possible
-# REVIEW  no-keepalive can possibly clash with location-trusted
-
-## ADD  (qqX mods only)
-# Check the file headers. Returns FINAL RESPONSE CODE eg. 200 all-good, 404 not-found etc
-function web_response_code {
-    if [[ ! "$1" ]]; then
-        printf "\nERROR: Missing Args for function web_response_code\n"; sleep 5; return 1
-    fi
-    local WebResponse=; WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 100k -w "%{response_code}" "$@")"
-    if [[ $WebResponse ]]; then echo "$WebResponse"
-    else
-        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
-        curl -qsLf --location-trusted --retry 3 --retry-max-time 2 --max-time 20 --max-filesize 100k -w "%{response_code}" --user-agent "${USER_AGENT}" "$@"
-    fi
-}
-
-## TWEAK
-# Check if a URL needs to be redirected and returns the final URL mirror or CDN
+## Checks if a URL needs to be redirected and returns the final URL mirror or CDN
+# 11/2026 NB: THIS WHOLE UPSTREAM ROUTINE IS CAUSING TESTING DELAYS AND FAILURES even when TWEAKED
+# It is mainly used upstream for scraping sourceforge
+# Better methods exist, plus this is now causing failures with CLOUDFLARE CDN's
+# However, keep it as method of showing mirrors, for the time being, and amend all code that uses it instead:
 function web_redirect() {
     local REDIRECT_URL="" ; local URL="${1}"
-    REDIRECT_URL=$(curl --disable -sLf --connect-timeout 4 --no-keepalive --location-trusted --max-time 6 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
-    [[ ! $REDIRECT_URL ]] && REDIRECT_URL=$(curl --disable -sLf --connect-timeout 4 --keepalive-time 1 --location-trusted --max-time 8 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    #REDIRECT_URL=$(curl -qsLf --no-keepalive --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    # REVIEW keep-alive - see 'web_reponse' notes
+    REDIRECT_URL=$(curl -qsLf --keepalive-time 10 --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    [[ ! $REDIRECT_URL ]] && REDIRECT_URL=$(curl -qsLf --retry 5 --keepalive-time 5 --location-trusted --max-time 30 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
     if [[ $REDIRECT_URL ]] && [[ $REDIRECT_URL != "${URL}" ]]; then echo "${REDIRECT_URL}"
     else echo "${URL}"
     fi
+    printf "\n\n %s URL: %s \n ReDir: %s \n" "$(date +%T)" "$URL" "$REDIRECT_URL" >> "/tmp/qqX/qGet_WebRedirect.log"
 }
 
-## TWEAK
+## TWEAKS
+# Download a SMALL file page, checksum etc from the web and pipe it to stdout  (not to confuse with 'web_get' and NOT to use on binaries)
+function web_pipe() {
+    [[ ! $1 ]] && return 1
+    if ! curl -qsLf --location-trusted --max-time 8 --output - "$@"; then
+        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --output -  "$@"
+    fi
+}
+# Download a JSON file from the web and pipe it to stdout
+function web_pipe_json() {
+    [[ ! $1 ]] && return 1
+    if ! curl -qsLf --location-trusted --max-time 8 --header "Accept: application/json" --output - "$@"; then
+        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --header "Accept: application/json" "$@"
+    fi
+}
 # Download a file from the web, to storage
 function web_get() {
     local URL="${1}" DIR="${2}" CHECK="" FILE="" USER_AGENT=""
@@ -2273,38 +2312,37 @@ function web_get() {
     if [ -n "${3}" ]; then FILE="${3}"
     else FILE="${URL##*/}"
     fi
-    # Process any URL redirections after the file name has been extracted
-    URL=$(web_redirect "${URL}")
+
+    # Process any URL mirror redirections after the file name has been extracted
+    # URL="$(web_redirect "${URL}")"  11/2026 - removed see notes attached to Modded function
+
     # Process any headers
     while (( "$#" )); do
         if [ "${1}" == "--header" ]; then HEADERS+=("${1}" "${2}") ; shift 2
         else shift
         fi
     done
-    # Test mode for ISO
-    if [ "${OPERATION}" == "show" ]; then
-        test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}"
-        exit 0
-    elif [ "${OPERATION}" == "test" ]; then
+    # Test mode for individual ISO when in menu mode
+    if [ "${OPERATION}" == "test" ]; then
         # CAUTION with current QuickGet, $RELEASE and $EDITION may be generated already.
         # Current behaviour is that QuickGet will route distros with editions through web_GET.
         # Others, such as Macos, have their own special routines.
-        # Those without, go through web_CHECK.
+        # Those without, go DIRECTLY to web_CHECK.
         # CARE is also needed so that distro checks don't trigger background downloads.
         # The QuickGet VARIANT CONVOLUTIONS can have lots of twists and turns ....
-        if [[ "$OS" != *'ubuntu'* ]]; then
-            local HASH="" GetLine="" ; GetLine=$(get_"${OS}" "$RELEASE" "$EDITION")
+        if [[ "$OS" != *'buntu'* ]]; then
+            local HASH="" GetLine="" ; GetLine="$(get_"${OS}" "$RELEASE" "$EDITION")"
             # 'get_$OS' should output two args; a filepath URL, followed a checksum number
             #  but additionally add mirror URL, if available or possible, to check the state of the mirror service,
-            #  noting that mirrors can block in the time gap between the location of a mirror URL and testing it.
+            #  noting that mirrors can block in the time gap between the location of a mirror URL and testing it,
+            #  unless managing to sustain things with 'keep-alive' and caching:
+            # See https://everything.curl.dev/transfers/conn/reuse.html and https://everything.curl.dev/transfers/conn/keepalive.html
             printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-            # Leave as mirror URL, if available from above, if Check Mirrors requested. Otherwise reset.
-            [[ ! $CheckMirrors ]] && URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
-            HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
+            HASH="$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')"
             [[ "$HASH" == *'://'* ]] && HASH=
         fi
-        CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
-        printf "Using webget > %s %s" "$CHECK" "$URL" > "/tmp/qqX/qGet_webget_report.txt"
+        CHECK="$(web_check "${URL}" && echo "PASS" || echo "FAIL")"
+        printf "Using webget @ %s > %s %s %s" "$(date +%T)" "$CHECK" "$URL" "$HASH" > "/tmp/qqX/qGet_webget_report.txt"
         test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
         exit 0
     elif [ "${OPERATION}" == "download" ]; then
@@ -2348,12 +2386,18 @@ function web_get() {
 
 ## ADD hash check, plus some output variants
 # Checks if 'get_$OS' is outputting a checksum and, if so, that it is correctly formatted
-function test_result {
+# $4 show mirror URL, if available or possible, to check the state of the mirror service, if requested
+
+function test_result() {
     local OS="${1}" ; local RELEASE="${2}"
     if [[ "$3" == *'://'* ]]; then
-        local URL="${3}" ; local RESULT="${4}" ; local HASH="${5}" ; local HashTest= ; local HashLength="0"
+        if [[ "$4" == *'://'* ]]; then
+            local URL="${3}" MirrorURL="$4" RESULT="${5}" HASH="${6}"  HashTest="" HashLength="0"
+        else
+            local URL="${3}" RESULT="${4}" HASH="${5}" HashTest="" HashLength="0"
+        fi
     else
-        local EDITION="${3}" ; local URL="${4}" ; local RESULT="${5}" ; local HASH="${6}" ; local HashTest= ; local HashLength="0"
+        local EDITION="${3}" URL="${4}" RESULT="${5}" HASH="${6}" HashTest=""  HashLength="0"
     fi
     if [[ $EDITION ]]; then OS="${OS}-${RELEASE}-${EDITION}"
     else OS="${OS}-${RELEASE}"
@@ -2364,6 +2408,7 @@ function test_result {
         0) HashTest="n/a" ;;
         *) HashTest="FAIL" ;;
     esac
+    [[ $MirrorURL ]] && HASH="$HASH    >   $4"
     local OsShort="${OS:0:30}"
     if [[ $QuietOps ]]; then {
         if [[ ! $OS ]]; then printf "Missing OS data: FAIL\n"
@@ -2384,9 +2429,9 @@ function test_result {
 }
 
 ## TWEAK plus add extra tests and test output
-function test_all {
-
-    OS="${1}"
+function test_all() {
+    OS="${1}" ; OPERATION="test"
+    printf "" > "/tmp/qqX/qGet_response_code.txt" ; printf "" > "/tmp/qqX/qGet_WebRedirect.log"
     if [[ $QuietOps ]]; then
         if [[ $ChkLog ]]; then {
             if [[ ! $OS ]]; then printf "\nTest All - Missing OS data: FAIL\n\n"
@@ -2427,40 +2472,31 @@ function test_all {
             if [[ $(type -t "editions_${FUNC}") == function ]]; then
                 for EDITION in $(editions_"${OS}"); do
                     # 'get_$OS' should output two args; a filepath URL, followed a checksum number
-                    #  but additionally add mirror URL, if available or possible, to check the state of the mirror service,
-                    #  noting that mirrors can block in the time gap between the location of a mirror URL and testing it.
                     if [[ ! $EDITION ]] && [[ $SECONDS -gt 60 ]]; then
                         if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Editions function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
                         else printf "ERROR: %s  %-12s  >  Editions function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
-                        fi
-                        return 1
+                        fi ; return 1
                     fi
-                    printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    SECONDS=0
-                    while [[ $SECONDS -lt 60 ]] && [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]] ; do
-                        if [[ $OS == "ubuntu-server" ]]; then GetLine=$(get_ubuntu-server "$RELEASE")
-                        else GetLine=$(get_"${OS}" "$RELEASE")
-                        fi
-                        printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    done
+                    GetLine= ; printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                    GetLine=$(get_"${OS}" "$RELEASE" "$EDITION")
+                    [[ $GetLine ]] && printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                    URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
+                    sleep 0.5
                     if [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]]; then
                         if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
                         else printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
-                        fi
-                        return 1
+                        fi ; return 1
                     fi
-                    URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
                     [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS} $RELEASE"
-                    [[ $CheckMirrors ]] &&  URL=$(web_redirect "${URL}")
                     HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
-                    if [ "${OPERATION}" == "show" ]; then
-                        [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS}"
-                        test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}"
-                    elif [ "${OPERATION}" == "test" ]; then
-                        CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
-                        if [[ ! $CHECK ]]; then echo "$OS  $RELEASE  $EDITION  FAIL"
-                        else test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
-                        fi
+                    CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
+                    if [[ ! $CHECK ]]; then echo "$OS  $RELEASE  $EDITION  FAIL"
+                    elif [[ $CheckMirrors ]]; then
+                        local MirrorURL="" ; MirrorURL=$(web_redirect "${URL}")
+                        # show mirror URL, if available or possible, to check the state of the mirror service
+                        # note: some CDNs eg cloudflare will bounce the mirror call, so use the standard check for the validity
+                        test_result "${OS}" "${RELEASE}" "${URL}" "${MirrorURL}" "${CHECK}" "$HASH"
+                    else test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
                     fi
                     SECONDS=0
                 done
@@ -2473,9 +2509,7 @@ function test_all {
                 # Caution with current Quickemu, --check windows with $2 (or/and $3) will trigger a windows download
                 "languages_${OS}"
                 for I18N in "${I18NS[@]}"; do
-                    if [ "${OPERATION}" == "show" ]; then
-                        test_result "${OS}" "${RELEASE}" "${I18N}" ""
-                    elif [ "${OPERATION}" == "test" ]; then
+                    if [ "${OPERATION}" == "test" ]; then
                         test_result "${OS}" "${RELEASE}" "${I18N}" "${URL}" "SKIP"
                     fi
                 done
@@ -2485,31 +2519,26 @@ function test_all {
             elif [[ "${OS}" == *'ubuntu'* ]]; then
                 (get_ubuntu)
             else
-                URL=$(get_"${OS}" | cut -d' ' -f1 | head -n 1)
-                if [ "${OPERATION}" == "show" ]; then
-                    [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS}"
-                    test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}"
-                elif [ "${OPERATION}" == "test" ]; then
-                    printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    SECONDS=0
-                    while [[ $SECONDS -lt 60 ]] && [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]] ; do
-                        GetLine=$(get_"${OS}" "$RELEASE")
-                        printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    done
-                    if [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]]; then
-                        if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
-                        else printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
-                        fi
-                        return 1
-                    fi
-                    URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
-                    [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS} $RELEASE"
-                    [[ $CheckMirrors ]] &&  URL=$(web_redirect "${URL}")
-                    HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
-                    CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
-                    if [[ ! $CHECK ]]; then echo "$OS  $RELEASE  $EDITION  FAIL"
-                    else test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
-                    fi
+                GetLine= ; printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                GetLine=$(get_"${OS}" "$RELEASE")
+                [[ $GetLine ]] && printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
+                sleep 0.5
+                if [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]]; then
+                    if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
+                    else printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
+                    fi ; return 1
+                fi
+                [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS} $RELEASE"
+                HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
+                CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
+                if [[ ! $CHECK ]]; then echo "$OS  $RELEASE FAIL"
+                elif [[ $CheckMirrors ]]; then
+                    local MirrorURL="" ; MirrorURL=$(web_redirect "${URL}")
+                    # show mirror URL, if available or possible, to check the state of the mirror service
+                    # note: some CDNs eg cloudflare will bounce the mirror call, so use the standard check for the validity
+                    test_result "${OS}" "${RELEASE}" "${URL}" "${MirrorURL}" "${CHECK}" "$HASH"
+                else test_result "${OS}" "${RELEASE}" "${URL}" "${CHECK}" "$HASH"
                 fi
             fi
             SECONDS=0
@@ -2546,11 +2575,11 @@ function test_all {
 # effectively being able to bypass selected original Quickget case statements, or add new ones ...
 
 QuietOps= ; CompactOps= ; FullCheckOps= ; CheckMirrors= ; HideLog= ; SingleCheck=
-printf "Webget NOT used\n" > "/tmp/qqX/qGet_webget_report.txt"
+printf "%s Webget NOT used\n" "$(date +%T)" > "/tmp/qqX/qGet_webget_report.txt"
 
 print_qqXdyn_log_note () {
-    printf " \n\n# Unlike upstream, which may report success on hard-coded older releases,
-    \n# qqX includes checksums and DYNAMIC algorithms to where possible give the actual latest: \n\n"  >> "$ChkLog"
+    printf " \n\n# Unlike upstream, which may report false success on hard-coded older releases,
+    \n# qqX includes checksums and DYNAMIC algorithms to WHERE POSSIBLE give the actual latest: \n\n"  >> "$ChkLog"
 }
 
 while [[ $1 ]]; do
@@ -2576,13 +2605,13 @@ while [[ $1 ]]; do
             print_qqXdyn_log_note
             if [[ ! $1 ]]; then
                 for OS in $(os_support); do
-                    os_supported ; test_all "${OS}"
+                    test_all "${OS}"
                 done
                 [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
                 exit
             elif [[ ! $2 ]]; then
-                printf "\n" ; SingleCheck=1
-                os_supported ; test_all "${1}"
+                printf "\n" ; SingleCheck=1 ; OS="$1"
+                os_supported ; test_all "$OS"
                 [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
                 exit
             fi ;;
@@ -2596,13 +2625,13 @@ while [[ $1 ]]; do
             [[ $1 == "--hide-log" ]] && HideLog=1 && shift
             if [[ ! $1 ]]; then
                 for OS in $(os_support); do
-                    os_supported ; test_all "${OS}"
+                    test_all "${OS}"
                 done
                 [[ $CompactOps ]] && [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
                 exit
             elif [[ ! $2 ]]; then
-                printf "\n" ; SingleCheck=1
-                os_supported ; test_all "${1}"
+                printf "\n" ; SingleCheck=1 ; OS="$1"
+                os_supported ; test_all "$OS"
                 [[ $CompactOps ]] && [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
                 exit
             fi ;;

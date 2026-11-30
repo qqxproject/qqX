@@ -184,9 +184,9 @@ function error_specify_os() {
 
 function os_supported() {
     if [[ " $(os_support) " != *" ${OS} "* ]]; then
-        echo -e "ERROR! ${OS} is not a supported OS.\n"
+        echo -e "  ERROR! ${OS} is not a supported OS:\n"
         os_support | fmt -w 80
-        exit 1
+        echo ; exit 1
     fi
 }
 
