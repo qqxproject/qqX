@@ -2204,13 +2204,24 @@ function web_response_code() {
         fi
     fi
     if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
-        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
-        WebResponse="$(curl -qsLf --location-trusted --retry 3 --retry-max-time 2 --max-time 20 --max-filesize 100k -w "%{response_code}" --user-agent "${USER_AGENT}" "$@")"
+        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 100k -w "%{response_code}" "$@")"
         if [[ $WebResponse ]]; then
             WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            # sanitize for errors
             if [[ $WebResponse ]]; then
                 printf "\n2: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
             else printf "\n2: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
+        WebResponse="$(curl -qsLf --location-trusted --retry 5 --retry-max-time 5 --max-time 30 --max-filesize 100k -w "%{response_code}" --user-agent "${USER_AGENT}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            if [[ $WebResponse ]]; then
+                printf "\n3: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n3: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
             fi
         fi
     fi
@@ -2441,14 +2452,14 @@ function test_result() {
     fi
 }
 
-## TWEAK plus add extra tests and test output
+## 11/2026 IMPROVED plus add extra tests and test output
 function test_all() {
     OS="${1}" ; OPERATION="test"
     printf "" > "/tmp/qqX/qGet_response_code.txt" ; printf "" > "/tmp/qqX/qGet_WebRedirect.log"
     if [[ $QuietOps ]]; then
         if [[ $ChkLog ]]; then {
             if [[ ! $OS ]]; then printf "\nTest All - Missing OS data: FAIL\n\n"
-            else printf "\nOS > %s:\n\n" "${OS^^}"
+            else printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
             fi
             } >> "$ChkLog"
         else printf "\nTest All - Internal ERROR: Check Log not found\n\n"
@@ -2457,7 +2468,7 @@ function test_all() {
     else
         if [[ $ChkLog ]]; then {
             if [[ ! $OS ]]; then printf "\nTest All - Missing OS data: FAIL\n\n"
-            else printf "\nOS > %s:\n\n" "${OS^^}"
+            else printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
             fi
             } | tee -a "$ChkLog"
         else printf "\nTest All - Internal ERROR: Check Log not found\n\n"
@@ -2466,7 +2477,7 @@ function test_all() {
     fi
 
     local CHECK="" ; local FUNC="${OS}" ; local GetLine="" ; local URL="" ; local HASH="" ; local EDITION= ; local RELEASE=
-    [[ "${OS}" == *ubuntu* ]] &&  FUNC="ubuntu"
+    [[ "${OS}" == *'buntu'* ]] &&  FUNC="ubuntu"
 
     # where 'qqX_quickGet_modsPath' and 'ChkLog' are from quickget
     OsMods="$(grep -s -m1 -B3 "${FUNC}(" "$qqX_quickGet_modsPath" | grep '#' )"
@@ -2529,7 +2540,7 @@ function test_all() {
                 # Caution here, the get_$OS routines must run in subshells in order to loop properly
             elif [[ "${OS}" == "macos" ]]; then
                 (get_macos)
-            elif [[ "${OS}" == *'ubuntu'* ]]; then
+            elif [[ "${OS}" == *'buntu'* ]]; then
                 (get_ubuntu)
             else
                 GetLine= ; printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
@@ -2590,9 +2601,27 @@ function test_all() {
 QuietOps= ; CompactOps= ; FullCheckOps= ; CheckMirrors= ; HideLog= ; SingleCheck=
 printf "%s Webget NOT used\n" "$(date +%T)" > "/tmp/qqX/qGet_webget_report.txt"
 
-print_qqXdyn_log_note () {
-    printf " \n\n# Unlike upstream, which may report false success on hard-coded older releases,
-    \n# qqX includes checksums and DYNAMIC algorithms to WHERE POSSIBLE give the actual latest: \n\n"  >> "$ChkLog"
+print_qqXdyn_log_note() {
+    {
+    printf "\n\n# qqX tests include the checksums, whilst the ISO algorithms are normally DYNAMIC and normally find the actual latest"
+    printf "\n\n"
+    } >> "$ChkLog"
+}
+print_qqX_test_all_start() {
+    TestAllStartTime="$(date +%T)"
+    TestAllStartTimeNoSecs="$(date +%H:%M)"
+    TestAllStartTimeEpoch="$(date +%s)"
+    printf "\n\n# TEST ALL - Start Time: %s \n\n" "$TestAllStartTimeNoSecs" >> "$ChkLog"
+}
+print_qqX_test_all_total() {
+    TestAllEndTime="$(date +%T)"
+    TestAllEndTimeEpoch="$(date +%s)"
+    TestAllTotalSecs="$((TestAllEndTimeEpoch-TestAllStartTimeEpoch))"
+    {
+    printf "\n\n\n# TEST ALL - Start Time: %s " "$TestAllStartTime"
+    printf " End Time: %s  " "$TestAllEndTime"
+    printf "Total Time: %dh:%dm:%ds \n" $((TestAllTotalSecs/3600)) $((TestAllTotalSecs%3600/60)) $((TestAllTotalSecs%60))
+    } >> "$ChkLog"
 }
 
 while [[ $1 ]]; do
@@ -2615,11 +2644,13 @@ while [[ $1 ]]; do
             shift ;  printf "" > "$ChkLog" ; OPERATION="test"
             [[ $1 == "--mirrors" ]] && CheckMirrors=1 && shift
             [[ $1 == "--hide-log" ]] && HideLog=1 && shift
-            print_qqXdyn_log_note
             if [[ ! $1 ]]; then
+                print_qqX_test_all_start
+                print_qqXdyn_log_note
                 for OS in $(os_support); do
                     test_all "${OS}"
                 done
+                print_qqX_test_all_total
                 [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
                 exit
             elif [[ ! $2 ]]; then
@@ -2633,13 +2664,15 @@ while [[ $1 ]]; do
             else CompactOps=1 ; ChkLog="/tmp/qqX/qGet_CompactResult.txt"
             fi
             shift ;  printf "" > "$ChkLog" ; OPERATION="test"
-            print_qqXdyn_log_note
             [[ $1 == "--mirrors" ]] && CheckMirrors=1 && shift
             [[ $1 == "--hide-log" ]] && HideLog=1 && shift
             if [[ ! $1 ]]; then
+                print_qqX_test_all_start
+                print_qqXdyn_log_note
                 for OS in $(os_support); do
                     test_all "${OS}"
                 done
+                print_qqX_test_all_total
                 [[ $CompactOps ]] && [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
                 exit
             elif [[ ! $2 ]]; then
