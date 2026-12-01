@@ -502,9 +502,10 @@ run_distro_tests_UI() {
     read -rp "  >  "
     return
   fi
+  local TestAllMode="" ; [[ $1 == "test-all" ]] && TestAllMode="All"
   while true; do
     [[ $QE_SourceVersion != "FreeSpirit" ]] && printf "\n\n  Using %s:  >> FreeSpirit usually has the latest fixes and additions ...." "$QE_SourceVersion"
-    if [[ "$1" != *'all'* ]]; then
+    if [[ ! $TestAllMode ]]; then
       printColor "\n\n  THIS TEST: "
       printf "checks every listed release and edition of "
       printColor "'%s'" "$1"
@@ -523,12 +524,12 @@ run_distro_tests_UI() {
     printf "\n\n  See notes in qqX.builtins > 'freespirit/qqX_quickGet_mods' for more details"
     printf "\n\n  and the TEST ALL report file in the downloaded release folder"
     printColor "\n\n  [enter] to test or to re-test  "
-    [[ "$1" != *'all'* ]] && printColor "[d] back to downloads" || printf "[M] to show list of Mods and Fixes added to quickGet"
+    [[ ! $TestAllMode ]] && printColor "[b] back to downloads or main menu" || printf "[M] to show list of Mods and Fixes added to quickGet"
     printf "\n\n  [v] to test using verbose mode (needs large screen)  [vm] also show mirrors (longer)"
-    [[ "$1" == *'all'* ]] && printf "  [B] back to main menu"
+    [[ $TestAllMode ]] && printf "  [B] back to main menu"
     printf "\n\n"
     read -rp "  >  " TestDistros
-    if [[ $TestDistros == "d" ]]; then break
+    if [[ $TestDistros == "b" ]]; then break
     elif [[ $TestDistros == "B" ]]; then ExitTestToMain=1 ; break
     elif [[ $TestDistros == "M" ]]; then
       printf "\n\n"
@@ -546,16 +547,16 @@ run_distro_tests_UI() {
       if [[ ! $ipOkay ]]; then printColor "\n\n  INTERNET CONNECTION NOT FOUND   Check settings and equipment  >  Reset router? " ; continue
       elif [[ ! $DnsOkay ]]; then printColor "\n\n  DNS server PROBLEMS   Check settings and equipment  >  Reset router? " ; continue
       fi
-      printf "\n\n  Starting: "
-      if [[ $1 ]]; then
+      printColor "\n\n  Starting: "
+      if [[ ! $TestAllMode ]]; then
         printf "\n\n  Expect possible short pauses between releases or editions on slower servers"
       else
         printf "\n\n  Expect possible short pauses between distros, and possibly between editions, on slower servers"
-        printColor "\n\n  A Pass/Fail summary will be supplied"
+        printf "\n\n  A Pass/Fail summary will be supplied"
       fi
       printf " \n\n  Unlike upstream, which may report success on hard-coded older releases,"
       printf    "\n  qqX includes checksums and DYNAMIC algorithms to where possible give the actual latest"
-      printColor  "\n\n  [s] to stop/pause tests "; printf "between distro break points \n"
+      [[ $TestAllMode ]] && printColor  "\n\n  [s] to stop/pause tests "; printf "between distro break points \n"
 
       # NB: 'ChkLog' is the matching qGet_mod var which runs in a separate process, with both using the same log files
       # But make sure the log is cleared here too, before starting, in case of quickget errors and of an old log file still being present
@@ -581,7 +582,7 @@ run_distro_tests_UI() {
       if [[ ! $(cat $TestLog) ]]; then
         printColor "\n\n  ERROR: No log contents ?"
         qGet_TestSynopis="ERROR: No log contents  > possible server issue ??"
-        [[ $1 ]] && printf "\n\n  Can sometimes be caused by the servers  > RE-CHECK, even next day, before raising issues"
+        [[ ! $TestAllMode ]] && printf "\n\n  Can sometimes be caused by the servers  > RE-CHECK, even next day, before raising issues"
       elif grep -qs FAIL "$TestLog" || grep -s -v PASS "$TestLog" | grep -v FAIL | grep -v SKIP | grep -v 'OS >' \
         | grep -v '#' | grep -q -e ^'[[:alnum:]]' ; then
         printColor "\n  FAILS POSSIBLY DETECTED \n"
@@ -609,7 +610,7 @@ run_distro_tests_UI() {
         printColor "  All Tests Successfully Passed"
         qGet_TestSynopis="All Tests Successfully Passed"
       fi
-      if [[ $1 ]]; then
+      if [[ ! $TestAllMode ]]; then
         qGet_TestSynopis_File="/tmp/qqX/qGet-test.${1^^}.@$(date +%Y.%b.%d).txt"
       else
         qGet_TestSynopis_FileOne="/tmp/qqX/qGet.test.ALL.@$(date +%Y.%b.%d).txt"
@@ -622,7 +623,7 @@ run_distro_tests_UI() {
       printf "\n\n%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date)" "$qGet_TestSynopis"  > "$qGet_TestSynopis_File"
       [[ -e $TestLog ]] && cat "$TestLog" >> "$qGet_TestSynopis_File"
       printf "\n\n" >> "$qGet_TestSynopis_File"
-      [[ ! $1 ]] && printf "%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date)" "$qGet_TestSynopis"  >> "$qGet_TestSynopis_File"
+      [[ $TestAllMode ]] && printf "%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date)" "$qGet_TestSynopis"  >> "$qGet_TestSynopis_File"
       if [[ $(head -n 50 "$qGet_TestSynopis_File") ]] && ! grep -qs "ERROR: No log contents" "$qGet_TestSynopis_File"; then
         printf "\n\n  Analysis Log File: '%s'" "$qGet_TestSynopis_File"
       fi

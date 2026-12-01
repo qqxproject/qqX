@@ -564,7 +564,7 @@ function releases_endeavouros() {
 }
 
 ## 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
-  # Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
+    # Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
 function releases_fedora() {
     # d/l json once only per routine set
     local FedJsonData=""
@@ -778,7 +778,7 @@ function releases_lmde() {
 }
 
 # FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
-  # and thus is breaking the hash check as the name is wrong
+    # and thus is breaking the hash check as the name is wrong
 function get_maboxlinux() {
     local HASH= ; local HashFile= ; IsoFile=
     RepoUrl="https://repo.maboxlinux.org/iso"
@@ -795,7 +795,7 @@ function releases_mageia() {
 }
 
 ## FIX manjaro sway (again, 08/2026 and 10/2026) https://github.com/manjaro-sway/manjaro-sway
-  # 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
+    # 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
 function editions_manjaro() {
     if [[ $RELEASE == "sway" ]]; then echo full ; else echo full minimal; fi
 }
@@ -946,7 +946,7 @@ function get_opensuse() {
 }
 
 ## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ...
-# eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
+    # eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
 function releases_oraclelinux() {
     floatversion -qs -M 4  "$(web_pipe "https://yum.oracle.com/oracle-linux-isos.html" | grep -s -e '<td><strong>')"
 }
@@ -1423,6 +1423,7 @@ function get_zorin() {
 
 # Use for tweaks to VM Instance Name just prior to starting the download, using upstream var: 'VM_PATH'
 # Add in the format of "mods_vmpathname_${OS} ()"
+
 
 mods_vmpathname_artixlinux() {
     if [[ "$VM_PATH" == *'artix'* ]]; then
@@ -2459,7 +2460,9 @@ function test_all() {
     if [[ $QuietOps ]]; then
         if [[ $ChkLog ]]; then {
             if [[ ! $OS ]]; then printf "\nTest All - Missing OS data: FAIL\n\n"
-            else printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
+            elif [[ $TestAllStartTimeNoSecs ]]; then
+                printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
+            else printf "\nOS > %s\n\n" "${OS^^}"
             fi
             } >> "$ChkLog"
         else printf "\nTest All - Internal ERROR: Check Log not found\n\n"
@@ -2468,7 +2471,9 @@ function test_all() {
     else
         if [[ $ChkLog ]]; then {
             if [[ ! $OS ]]; then printf "\nTest All - Missing OS data: FAIL\n\n"
-            else printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
+            elif [[ $TestAllStartTimeNoSecs ]]; then
+                printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
+            else printf "\nOS > %s\n\n" "${OS^^}"
             fi
             } | tee -a "$ChkLog"
         else printf "\nTest All - Internal ERROR: Check Log not found\n\n"
@@ -2479,9 +2484,9 @@ function test_all() {
     local CHECK="" ; local FUNC="${OS}" ; local GetLine="" ; local URL="" ; local HASH="" ; local EDITION= ; local RELEASE=
     [[ "${OS}" == *'buntu'* ]] &&  FUNC="ubuntu"
 
-    # where 'qqX_quickGet_modsPath' and 'ChkLog' are from quickget
+    # MODS highlight, where 'qqX_quickGet_modsPath' and 'ChkLog' are from quickget
     OsMods="$(grep -s -m1 -B3 "${FUNC}(" "$qqX_quickGet_modsPath" | grep '#' )"
-    [[ $OsMods ]] && printf "Mods  %s \n\n" "$OsMods" | tee -a "$ChkLog"
+    [[ $OsMods ]] && printf "  %s\n\n" "$OsMods" | tee -a "$ChkLog"
 
     if [[ $(type -t "releases_${FUNC}") == function ]]; then
         SECONDS=0
@@ -2583,7 +2588,7 @@ function test_all() {
         printf "\n\n"
         if [[ $ChkPause == "s" || $ChkPause == "c" ]]; then
             ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
-            printf "Tests paused: \n\n[enter] to restart  [c] to conclude \n\n"
+            printf "TESTS PAUSED: \n\n[enter] to restart  [c] to conclude \n\n"
             read -rp ">  " ChkStop
             [[ $ChkStop == "c" ]] && exit
             printf "\n\nRestarting ...\n\n"
