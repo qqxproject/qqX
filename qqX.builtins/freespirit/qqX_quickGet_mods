@@ -177,6 +177,7 @@ function os_info {
         mxlinux)          INFO="MX Linux|-|https://mxlinux.org/|Medium weight Debian Stable based distro with Systemd or sysVinit";;
         netboot)          INFO="netboot.xyz|-|https://netboot.xyz/|Bootable Iso with collection distro net-installation boots.";;
         nitrux)           INFO="Nitrux|-|https://nxos.org/|Innovative immutable with KDE Maui, Hyprland, Cachy kernel and optional Steam installer. Robust system protections and Flatpak software focus.";;
+        openindiana)      INFO="OpenIndiana|-|https://docs.openindiana.org/misc/openindiana|Home to Illumos, a community supported operating system based on OpenSolaris";;
         peppermint)       INFO="PeppermintOS|-|https://peppermintos.com/|Bare-bones XFCE, no firewall, browser, office or media player; based on either Devuan or Debian, for EOL older computers";;
         popos)            INFO="Pop!_OS|-|https://pop.system76.com/|System 76's in-house Ubuntu LTS based distro with 24.04 introducing their new 'Cosmic' desktop (Coded in Rust)";;
         slint)            INFO="Slint|-|https://slint.fr/|BLIND-FRIENDLY, easy-to-use, versatile Linux distribution for 64-bit computers. Slint is based on Slackware and borrows tools from Salix. Maintainer: Didier Spaier.";;
@@ -868,6 +869,9 @@ function get_netbsd() {
 }
 
 ## 10/2026  FIX hash check and use CORRECT iso
+function releases_nitrux() {
+    echo latest
+}
 function get_nitrux() {
     local HASH="" URLBASE="" URL="" ISO="" IsoLink=""
     URLBASE="https://sourceforge.net/projects/nitruxos/files/Release"
@@ -896,13 +900,20 @@ function get_nobara() {
     echo "${URL} ${HASH}"
 }
 
-## 02/2026  FIX HASH
+## 02/2026 FIX HASH and 11/2026 FIX for variations in release dates between versions
+function releases_openindiana() {
+    echo "latest"
+}
+function editions_openindiana() {
+    echo "gui text minimal"
+}
 function get_openindiana() {
-    local HASH="" ; local ISO="" ; local URL=""
-    URL="https://dlc.openindiana.org/isos/hipster/${RELEASE}"
-    ISO="OI-hipster-${EDITION}-${RELEASE}.iso"
-    HASH=$(web_pipe "${URL}/${ISO}.sha256sum" |cut -d' ' -f1)
-    echo "${URL}/${ISO} ${HASH}"
+    local HASH="" URL="" HashUrl="" Data=""
+    Data="$(web_pipe https://openindiana.org/downloads/ | tr '>' '\n' | grep 'iso.sha256sum' | tr '"' '\n' | grep iso)"
+    HashUrl="https:""$(grep -s "$EDITION" <<< "$Data")"
+    URL="${HashUrl/'.sha256sum'/}"
+    HASH="$(web_pipe "$HashUrl" | cut -d' ' -f1)"
+    echo "${URL} ${HASH}"
 }
 
 ## 07/2025  FIX and UPDATE to new folder styles and names
