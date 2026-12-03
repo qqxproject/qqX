@@ -1201,7 +1201,7 @@ function get_solus() {
     echo "${URL} ${HASH}"
 }
 
-## 06/2025  UPDATED and made DYNAMIC (note website subject to change)
+## 06/2025  UPDATED and made semi DYNAMIC (note website subject to change)
 function releases_sparkylinux() {
     echo "Rolling Stable"
 }
@@ -1214,7 +1214,7 @@ function editions_sparkylinux() {
     fi
 }
 function get_sparkylinux() {
-    local HASH="" ; local ISO="" ; local URL="" ; SparkyFolder= ; ReleaseNumber=
+    local HASH="" ISO=""  URL="" SparkyFolder="" ReleaseNumber=""
     # Stable    https://sourceforge.net/projects/sparkylinux/files/lxqt/sparkylinux-7.7-x86_64-lxqt.iso/download
     # Stable    https://sourceforge.net/projects/sparkylinux/files/base/sparkylinux-7.7-x86_64-minimalgui.iso/download
     # Rolling   https://sourceforge.net/projects/sparkylinux/files/lxqt/sparkylinux-2025.03-x86_64-lxqt.iso/download
@@ -1240,7 +1240,7 @@ function get_sparkylinux() {
     echo "${URL}/${ISO}" "${HASH}"
 }
 
-## 04/2025 made DYNAMIC with 11/2026 updated test_all routine; but to REVIEW for removal due to distro inactivity
+## 04/2025 made semi DYNAMIC, and with 11/2026 update to test_all routine; but to REVIEW for removal due to distro inactivity
 function releases_spirallinux() {
     echo latest
 }
@@ -1310,7 +1310,7 @@ function get_trisquel() {
 }
 
 ## 10/2026 REFACTORED for quickemu errors where versions are missing
-    # General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
 function releases_ubuntu() {
     local UbuntuRecentVersions="" DailyData="" LatestDailyVer="" LatestOfficialVer=""
     # daily-live gets similar repeat in 'get_ubuntu' as calls to Quickget are separate ...
@@ -1467,6 +1467,7 @@ mods_vmpathname_fedora() {
 # Use for new qqX listed distros or for case overwrites
 # Add in the format of "mods_config_${OS} ()"
 
+
 ## 11/2026  UPDATE boot methods
 mods_config_dragonflybsd() {
     return
@@ -1479,6 +1480,7 @@ mods_config_dragonflybsd() {
 # Needed only for special case instructions, such as decompression routines
 # Use for new qqX listed distros or for 'case' overwrites
 # Add in the format of "mods_finalize_${OS} ()"
+
 
 ## 01/2026 Use CORRECT decompression and space allocation methods
 mods_finalize_batocera() {
@@ -1504,6 +1506,7 @@ mods_finalize_batocera() {
 ## 8: DOWNLOAD XL
 # For special and oversized 'get' functions or "get_${OS} ()" overwrites, eg Windows or Mac
 # Normally place 'get' functions next to releases and editions
+
 
 ## SORT, fix and tidy D/L that goes with main d/l function to work better with qqX
 get_windows() {
@@ -2256,7 +2259,13 @@ function check_pipe() {
         fi
         # 11/2026 Tests show the qqX function 'web_response_code' to be faster and more reliable, so use this as normal first choice
     fi
-    curl -qsLf --head --keepalive-time 10 --location-trusted --max-time 10 "$@" > "/tmp/qqX/qGet_check_pipe.txt"
+    curl -qsLf --head --location-trusted --max-time 10 "$@" > "/tmp/qqX/qGet_check_pipe.txt"
+    # Use > direction output as is more stable than curl's --output method
+    sleep 0.5
+    # Just the last HTTP is the important one as grep can produce several results if the link has been bounced around
+    grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200 && return 0
+    # if not return 0, try again
+    curl -qsLf --head  --retry 3 --keepalive-time 5 --location-trusted --max-time 20 "$@" > "/tmp/qqX/qGet_check_pipe.txt"
     # Use > direction output as is more stable than curl's --output method
     sleep 0.5
     # Just the last HTTP is the important one as grep can produce several results if the link has been bounced around
@@ -2321,15 +2330,15 @@ function web_redirect() {
 # Download a SMALL file page, checksum etc from the web and pipe it to stdout  (not to confuse with 'web_get' and NOT to use on binaries)
 function web_pipe() {
     [[ ! $1 ]] && return 1
-    if ! curl -qsLf --location-trusted --max-time 8 --output - "$@"; then
-        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --output -  "$@"
+    if ! curl -qsLf --location-trusted --max-time 10 --output - "$@"; then
+        curl -qsLf --location-trusted --retry 6 --retry-max-time 5 --keepalive-time 5 --max-time 30 --output -  "$@"
     fi
 }
 # Download a JSON file from the web and pipe it to stdout
 function web_pipe_json() {
     [[ ! $1 ]] && return 1
-    if ! curl -qsLf --location-trusted --max-time 8 --header "Accept: application/json" --output - "$@"; then
-        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --header "Accept: application/json" "$@"
+    if ! curl -qsLf --location-trusted --max-time 10 --header "Accept: application/json" --output - "$@"; then
+        curl -qsLf --location-trusted --retry 6 --retry-max-time 5 --keepalive-time 5 --max-time 30 --header "Accept: application/json" "$@"
     fi
 }
 # Download a file from the web, to storage
@@ -2375,7 +2384,7 @@ function web_get() {
             [[ "$HASH" == *'://'* ]] && HASH=
         fi
         CHECK="$(web_check "${URL}" && echo "PASS" || echo "FAIL")"
-        printf "Using webget @ %s > %s %s %s" "$(date +%T)" "$CHECK" "$URL" "$HASH" > "/tmp/qqX/qGet_webget_report.txt"
+        printf "Calling web_check via web_get chain @ %s > %s %s %s" "$(date +%T)" "$CHECK" "$URL" "$HASH" > "/tmp/qqX/qGet_webget_report.txt"
         test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
         exit 0
     elif [ "${OPERATION}" == "download" ]; then
@@ -2496,8 +2505,8 @@ function test_all() {
     [[ "${OS}" == *'buntu'* ]] &&  FUNC="ubuntu"
 
     # MODS highlight, where 'qqX_quickGet_modsPath' and 'ChkLog' are from quickget
-    OsMods="$(grep -s -m1 -B3 "${FUNC}(" "$qqX_quickGet_modsPath" | grep '#' )"
-    [[ $OsMods ]] && printf "  %s\n\n" "$OsMods" | tee -a "$ChkLog"
+    OsMods="$(grep -s -m1 -B2 "${FUNC}(" "$qqX_quickGet_modsPath" | grep '#' )"
+    [[ $OsMods ]] && printf "%s\n\n" "$OsMods" | tee -a "$ChkLog"
 
     if [[ $(type -t "releases_${FUNC}") == function ]]; then
         SECONDS=0
@@ -2596,10 +2605,9 @@ function test_all() {
     if [[ $CompactOps || $FullCheckOps ]]; then
         printf "[s] to stop/pause tests (at next distro break point)\n"
         read -t 0.1 -r  ChkPause
-        printf "\n\n"
         if [[ $ChkPause == "s" || $ChkPause == "c" ]]; then
             ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
-            printf "TESTS PAUSED: \n\n[enter] to restart  [c] to conclude \n\n"
+            printf "\n\nTESTS PAUSED: \n\n[enter] to restart  [c] to conclude \n\n"
             read -rp ">  " ChkStop
             [[ $ChkStop == "c" ]] && exit
             printf "\n\nRestarting ...\n\n"
@@ -2627,12 +2635,13 @@ print_qqX_test_all_start() {
     TestAllStartTime="$(date +%T)"
     TestAllStartTimeNoSecs="$(date +%H:%M)"
     TestAllStartTimeEpoch="$(date +%s)"
-    printf "\n\n# TEST ALL - Start Time: %s \n\n" "$TestAllStartTimeNoSecs" >> "$ChkLog"
+    printf "\n\n  Start Time: %s \n" "$TestAllStartTimeNoSecs"
 }
 print_qqX_test_all_total() {
     TestAllEndTime="$(date +%T)"
     TestAllEndTimeEpoch="$(date +%s)"
     TestAllTotalSecs="$((TestAllEndTimeEpoch-TestAllStartTimeEpoch))"
+    # CAUTION 'Total Time' and the '-' get grepped towards the end of 'run_distro_tests_UI'
     {
     printf "\n\n\n# TEST ALL - Start Time: %s " "$TestAllStartTime"
     printf " End Time: %s  " "$TestAllEndTime"

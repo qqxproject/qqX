@@ -490,13 +490,14 @@ function refresh_QWG_selector {
 
 iso_get_message () {
   if [[ $QGW_OS_Arr_NameSelected ]] && [[ "$QGW_OS_Arr_NameSelected" != "windows"* && $QGW_OS_Arr_NameSelected != "macos" ]]; then
-    printColor "\n\n  qqX can also install Linux ISO's if downloaded directly from the distro's Web Pages"
-    printf "\n\n  Not all distro sites can be scanned for the 'latest' releases \n\n  When downloaded, right click on the ISO, then open-with > "
+    printColor "\n\n  qqX can also install ISO's downloaded from the distro's Web Pages"
+    printf "\n\n  Download, right click, open-with ..."
   fi
 }
 
 run_distro_tests_UI() {
   if ! grep -qs 'SingleCheck' "$QG_Modpath" ; then
+    # routine to check for availability of new features, not always needed but keep for readiness
     printColor "\n\n  Tests not available with this qMod version. Try FreeSpirit."
     printf "\n\n  [enter] to return \n\n"
     read -rp "  >  "
@@ -504,25 +505,18 @@ run_distro_tests_UI() {
   fi
   local TestAllMode="" ; [[ $1 == "test-all" ]] && TestAllMode="All"
   while true; do
-    [[ $QE_SourceVersion != "FreeSpirit" ]] && printf "\n\n  Using %s:  >> FreeSpirit usually has the latest fixes and additions ...." "$QE_SourceVersion"
+    [[ $QE_SourceVersion != "FreeSpirit" ]] && printf "\n\n  Using %s:  >> FreeSpirit usually has the latest fixes and additions" "$QE_SourceVersion"
     if [[ ! $TestAllMode ]]; then
       printColor "\n\n  THIS TEST: "
       printf "checks every listed release and edition of "
       printColor "'%s'" "$1"
       printf "  >  Use Main Menu for 'test-all'"
     else
-      printColor "\n\n  Test downloadabilty of ALL available Quickget and quickGet_Mod distros"
-      printf "\n\n  Tests every edition of every distro release, except Windows tests which are not possible"
-      printf "\n\n  Takes around 15 mins for the standard test and around 1/2 hour when also checking the mirrors ..."
-      printf "\n\n  Select a Distro for individual tests"
+      printColor "\n\n  TEST downloadabilty of EVERY EDITION of EVERY listed DISTRO:"
+      printf "\n\n  Takes around 15 mins for the standard test, or 30 if checking the mirrors"
+      printf "\n\n  For individual distro tests and for Windows listings, select individual distros ..."
     fi
-    if [[ "$QGW_OS_Arr_NameSelected" == *windows* ]]; then
-      printColor "\n\n  LISTS all possibilities but servers cannot be checked due to restrictions"
-    else
-      printf "\n\n  Most of the download formulas are dynamic, so most checks should include the latest version"
-    fi
-    printf "\n\n  See notes in qqX.builtins > 'freespirit/qqX_quickGet_mods' for more details"
-    printf "\n\n  and the TEST ALL report file in the downloaded release folder"
+    printf "\n\n  Most download formulas are dynamic, so most checks should include the latest version"
     printColor "\n\n  [enter] to test or to re-test  "
     [[ ! $TestAllMode ]] && printColor "[b] back to downloads or main menu" || printf "[M] to show list of Mods and Fixes added to quickGet"
     printf "\n\n  [v] to test using verbose mode (needs large screen)  [vm] also show mirrors (longer)"
@@ -556,7 +550,7 @@ run_distro_tests_UI() {
       fi
       printf " \n\n  Unlike upstream, which may report success on hard-coded older releases,"
       printf    "\n  qqX includes checksums and DYNAMIC algorithms to where possible give the actual latest"
-      [[ $TestAllMode ]] && printColor  "\n\n  [s] to stop/pause tests "; printf "between distro break points \n"
+      [[ $TestAllMode ]] && printColor  "\n\n  [s] to stop/pause tests " && printf "between distro break points \n"
 
       # NB: 'ChkLog' is the matching qGet_mod var which runs in a separate process, with both using the same log files
       # But make sure the log is cleared here too, before starting, in case of quickget errors and of an old log file still being present
@@ -585,7 +579,7 @@ run_distro_tests_UI() {
         [[ ! $TestAllMode ]] && printf "\n\n  Can sometimes be caused by the servers  > RE-CHECK, even next day, before raising issues"
       elif grep -qs FAIL "$TestLog" || grep -s -v PASS "$TestLog" | grep -v FAIL | grep -v SKIP | grep -v 'OS >' \
         | grep -v '#' | grep -q -e ^'[[:alnum:]]' ; then
-        printColor "\n  FAILS POSSIBLY DETECTED \n"
+        printColor "\n\n  FAILS POSSIBLY DETECTED \n"
         # shows the straightforward fails, followed by any obscure possible error lines
         qGet_TestSynopis="$(grep -s FAIL "$TestLog")"
         qGet_TestSynopisTwo="$(grep -s -v PASS "$TestLog" | grep -v FAIL | grep -v SKIP | grep -v 'OS >' | grep -v '#' | grep -e ^'[[:alnum:]]')"
@@ -600,13 +594,14 @@ run_distro_tests_UI() {
           qGet_TestSynopisRedux="$(grep -sv Checksum <<< "$qGet_TestSynopis" | grep -e ^'[[:alnum:]]' | grep -v '#')"
           [[ $qGet_TestSynopisRedux ]] && printf "\n%s\n" "$qGet_TestSynopisRedux"
         fi
-        printColor "\n  Fails can sometimes be caused by the servers  > RE-CHECK, even next day, before raising issues"
+        printColor "\n\n  Fails can sometimes be caused by the servers  > RE-CHECK, even next day, before raising issues"
       elif ! grep -q -e ^'[[:alnum:]]' "$TestLog" ; then
-        printColor "\n  FAIL: \n"
+        printColor "\n\n  FAIL: \n"
         printf "\n  Empty Log File ??  > possible internal issue ??"
         qGet_TestSynopis="Empty Log File ??  > possible internal issue ??"
       elif ! grep -qs FAIL "$TestLog" && grep -qs PASS "$TestLog" ; then
         # at this point, is not empty and at least one PASS present, without errors or fails
+        [[ $TestAllMode ]] && printf "\n\n"
         printColor "  All Tests Successfully Passed"
         qGet_TestSynopis="All Tests Successfully Passed"
       fi
@@ -620,12 +615,25 @@ run_distro_tests_UI() {
           ((i ++)); ((i > 21)) && break
         done
       fi
-      printf "\n\n%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date)" "$qGet_TestSynopis"  > "$qGet_TestSynopis_File"
-      [[ -e $TestLog ]] && cat "$TestLog" >> "$qGet_TestSynopis_File"
-      printf "\n\n" >> "$qGet_TestSynopis_File"
-      [[ $TestAllMode ]] && printf "%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date)" "$qGet_TestSynopis"  >> "$qGet_TestSynopis_File"
+      ## MAKE PRESENTATION LOG FILE
+      # add header at top
+      if [[ $TestAllMode ]]; then
+        printf "\n\n%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date +'%a %b %d %Y')" "$qGet_TestSynopis"  > "$qGet_TestSynopis_File"
+        grep -s 'Total Time' "$TestLog" >> "$qGet_TestSynopis_File"
+      else
+        printf "\n\n%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date +%c)" "$qGet_TestSynopis"  > "$qGet_TestSynopis_File"
+      fi
+      # add main log content
+      if [[ -e "$TestLog" ]]; then
+        cat "$TestLog" >> "$qGet_TestSynopis_File"
+        printf "\n\n" >> "$qGet_TestSynopis_File"
+      fi
+      # for test-all repeat header at end
+      [[ $TestAllMode ]] && printf "%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date +'%a %b %d %Y')" "$qGet_TestSynopis"  >> "$qGet_TestSynopis_File"
+      # print name to screen, if log is okay and more than just headers ...
       if [[ $(head -n 50 "$qGet_TestSynopis_File") ]] && ! grep -qs "ERROR: No log contents" "$qGet_TestSynopis_File"; then
-        printf "\n\n  Analysis Log File: '%s'" "$qGet_TestSynopis_File"
+        printf "\n\n  Analysis Log File: '%s'  " "$qGet_TestSynopis_File"
+        [[ $TestAllMode ]] && printf "\n\n  %s" "$(grep -s 'Total Time' "$TestLog" | cut -d '-' -f 2-)"
       fi
       printf "\n"
     fi
@@ -679,12 +687,8 @@ function_quick_get_wrap ()  {
 
   while true ; do
 
-    if [[ $QG_Modpath ]]; then
-      printColor "\n\n  [a-z] to zoom or switch zoom  [fl] to filter  [number] to select    [H] help  [R] refresh  [T] test all  [B] back to main menus   [Q] quit"
-    else
-      printColor "\n\n  [a-z] to zoom or switch zoom, or OS [item number] for download or browsing OS website  [H] help  [R] REFRESH  [B] back to main menus   [Q] quit"
-    fi
-    printf "\n\n"
+    printColor "\n\n  [NUMBER] to select  [a-z] to zoom or switch zoom  [fl] to filter  [R] refresh  [T] mods and test all  [B] back to main menus"
+    printf "    [H] help  [Q] quit\n\n"
 
     [[ $QGW_List_NumSelected_Next ]] && QGW_List_NumSelected="$QGW_List_NumSelected_Next"
     QGW_VerifiedList_NumSelected=
