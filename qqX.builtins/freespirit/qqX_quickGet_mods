@@ -186,6 +186,7 @@ function os_info {
         trisquel)         INFO="Trisquel|-|https://trisquel.info/|The free GNU operating system, with the kernel GNU Linux-libre. Choice of 3 desktops or the 'Sugar' learning environment.";;
         tinycore)         INFO="Tiny Core Linux|-|http://www.tinycorelinux.net/|Nomadic ultra small graphical desktop operating system capable of booting from cdrom, pendrive, or frugally from a hard drive.";;
         void)             INFO="Void Linux|anon:voidlinux|https://voidlinux.org/|Non-Systemd desktop operating system based on Runit. Software is provided in binary packages or can be built directly from sources.";;
+        zorin)            INFO="Zorin OS|-|https://zorin.com/os/|Irish based alternative for Windows and macOS, \"designed to make your computer faster, more powerful, secure, and privacy-respecting\"";;
     esac
     # The upstream function will echo instead, if needed
 	if [[ $INFO ]]; then echo "$INFO"; else os_info_QG "$1"; fi
@@ -226,6 +227,7 @@ function distro_release_notes {
         tinycore)         RelNotes="Core is 32 bit 17Mb CLI, Tiny is 23Mb whilst Plus is up to around 230Mb. Select Pure for 64 bit.";;
         *buntu*)          RelNotes="Even number .04's are Long Term Support for Ubuntu supported software.  Daily-live is development from the latest version. See Archives for older versions.";;
         void)             RelNotes="To install the packages for the desktop environment, DON'T choose 'install from network' choose the 'local install' option.";;
+        zorin)            RelNotes="Core is the current lightweight GUI edition whilst Education has added school software. @ 12/2026 the Pro version is \$49 and Lite is being replaced by Core.";;
     esac
     echo "$RelNotes"
 }
@@ -1409,21 +1411,38 @@ function get_void() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-##  11/2025  FIXED repo url and hash check  # To REVIEW making dynamic: (unstable site format)
+##  11/2025  FIXED repo url and hash check, 12/2026 made DYNAMIC, and FASTER
 function releases_zorin() {
-    echo 18 17 16
+    echo latest
 }
 function editions_zorin() {
-    if [[ $RELEASE == "18" ]]; then echo "core64 education64"
-    else echo "core64 lite64  education64"
-    fi
+    echo "core education"
 }
 function get_zorin() {
-    local HASH=""; local ISO=""; local URL= ; local BaseUrl=
-    # Zorin's mirror system will autodetect latest version
-    URL="$(web_redirect "https://zrn.co/${RELEASE}${EDITION}")"  # FIXME
-    ISO="${URL##*/}" ; BaseUrl="${URL%/*}"
-    HASH="$(web_pipe "$BaseUrl/SHA256SUMS.txt" | grep "$ISO" | cut -d ' ' -f1)"
+    local HASH="" ISO="" BaseUrl="" RelNumbers="" RelData="" RelLatest=""
+    # Zorin's mirror system and upstream 'web_redirect' needs bypassing, or checks become very slow
+    # also try to store locally to avoid constant server checks
+    BaseUrl="https://mirror.webworld.ie/zorinos"
+    if [[ ! $(cat "/tmp/qqX/qGet_ZorinNumbers.txt" 2>/dev/null) ]]; then
+        RelNumbers="$(web_pipe "$BaseUrl" | tr '/' '\n' | grep href | tr '"' '\n' | grep ^'[[:digit:]]' | sort -r | paste -s -d ' ')"
+        echo "$RelNumbers" > "/tmp/qqX/qGet_ZorinNumbers.txt"
+    else RelNumbers="$(cat "/tmp/qqX/qGet_ZorinNumbers.txt" 2>/dev/null)"
+    fi
+    # Caution, numbers may only contain beta
+    for n in $RelNumbers ; do
+        if [[ ! $(cat "/tmp/qqX/qGet_Zorin_${n}_Data.txt" 2>/dev/null) ]]; then
+            RelData="$(web_pipe "$BaseUrl/$n//SHA256SUMS.txt")"
+            echo "$RelData" > "/tmp/qqX/qGet_Zorin_${n}_Data.txt"
+        else RelData="$(cat "/tmp/qqX/qGet_Zorin_${n}_Data.txt" 2>/dev/null)"
+        fi
+        RelLatest="$(awk '{print $2}' <<< "$RelData" | cut -d '-' -f 3- | grep -vi beta | grep -si "$EDITION" | sort -hr | head -n 1  2>/dev/null)"
+        [[ $RelLatest ]] && break
+    done
+    if [[ ! $RelLatest ]]; then
+        printf "\n\nGREP ERROR\n"; return 1
+    fi
+    URL="$BaseUrl/$n/Zorin-OS-$RelLatest"
+    HASH="$(grep -s "$RelLatest" <<< "$RelData" | awk '{print $1}')"
     echo "${URL} ${HASH}"
 }
 
@@ -2316,9 +2335,9 @@ function web_check() {
 # However, keep it as method of showing mirrors, for the time being, and amend all code that uses it instead:
 function web_redirect() {
     local REDIRECT_URL="" ; local URL="${1}"
-    #REDIRECT_URL=$(curl -qsLf --no-keepalive --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
-    # REVIEW keep-alive - see 'web_reponse' notes
-    REDIRECT_URL=$(curl -qsLf --keepalive-time 10 --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    REDIRECT_URL=$(curl -qsLf --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    # REVIEW: keep-alive - see 'web_reponse' notes
+    [[ ! $REDIRECT_URL ]] && REDIRECT_URL=$(curl -qsLf --keepalive-time 10 --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
     [[ ! $REDIRECT_URL ]] && REDIRECT_URL=$(curl -qsLf --retry 5 --keepalive-time 5 --location-trusted --max-time 30 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
     if [[ $REDIRECT_URL ]] && [[ $REDIRECT_URL != "${URL}" ]]; then echo "${REDIRECT_URL}"
     else echo "${URL}"
