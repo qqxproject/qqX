@@ -1422,7 +1422,10 @@ function get_zorin() {
     local HASH="" ISO="" BaseUrl="" RelNumbers="" RelData="" RelLatest=""
     # Zorin's mirror system and upstream 'web_redirect' needs bypassing, or checks become very slow
     # also try to store locally to avoid constant server checks
-    BaseUrl="https://mirror.webworld.ie/zorinos"
+    if check_pipe "https://ftp.nluug.nl/pub/os/Linux/distr/zorin"; then BaseUrl="https://ftp.nluug.nl/pub/os/Linux/distr/zorin"
+    elif check_pipe "https://zorinos.mirror.garr.it"; then BaseUrl="https://zorinos.mirror.garr.it"
+    elif check_pipe "https://plug-mirror.rcac.purdue.edu/zorin-iso"; then BaseUrl="https://plug-mirror.rcac.purdue.edu/zorin-iso"
+    fi
     if [[ ! $(cat "/tmp/qqX/qGet_ZorinNumbers.txt" 2>/dev/null) ]]; then
         RelNumbers="$(web_pipe "$BaseUrl" | tr '/' '\n' | grep href | tr '"' '\n' | grep ^'[[:digit:]]' | sort -r | paste -s -d ' ')"
         echo "$RelNumbers" > "/tmp/qqX/qGet_ZorinNumbers.txt"
@@ -2227,8 +2230,8 @@ function web_response_code() {
     if [[ ! "$1" ]]; then
         printf "\nERROR: Missing Args for function web_response_code\n" > "/tmp/qqX/qGet_response_code.txt"; return 1
     fi
-    # Use $@ not $* as upstream or macos won't work ... ?
-    WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 100k -w "%{response_code}" "$@")"
+    # Use $@ not $* as upstream macos formulae won't work ... ?
+    WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 10k -o /dev/null -w "%{response_code}" "$@")"
     if [[ $WebResponse ]]; then
         WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
         # sanitize for errors
@@ -2238,7 +2241,7 @@ function web_response_code() {
         fi
     fi
     if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
-        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 100k -w "%{response_code}" "$@")"
+        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 10k -o /dev/null -w "%{response_code}" "$@")"
         if [[ $WebResponse ]]; then
             WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
             # sanitize for errors
@@ -2250,7 +2253,7 @@ function web_response_code() {
     fi
     if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
         local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
-        WebResponse="$(curl -qsLf --location-trusted --retry 5 --retry-max-time 5 --max-time 30 --max-filesize 100k -w "%{response_code}" --user-agent "${USER_AGENT}" "$@")"
+        WebResponse="$(curl -qsLf --location-trusted --retry 5 --retry-max-time 5 --max-time 30 --max-filesize 10k -o /dev/null -w "%{response_code}" --user-agent "${USER_AGENT}" "$@")"
         if [[ $WebResponse ]]; then
             WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
             if [[ $WebResponse ]]; then
