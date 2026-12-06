@@ -2525,7 +2525,8 @@ function test_result() {
 
 ## 11/2026 IMPROVED plus add extra tests and test output
 function test_all() {
-    OS="${1}" ; OPERATION="test"
+    local OS="${1}" OPERATION="test" OS_TestStartPoint="" OS_TestEndPoint="" OS_TestTimeSecs=""
+    OS_TestStartPoint="$(date +%s)"
     printf "" > "/tmp/qqX/qGet_response_code.txt" ; printf "" > "/tmp/qqX/qGet_WebRedirect.log"
     if [[ $QuietOps ]]; then
         if [[ $ChkLog ]]; then {
@@ -2651,10 +2652,14 @@ function test_all() {
     # Prints at end of every distro set - a full test can take half an hour
     # Skip current test would be a nice feature but because tests run in sub-shells this appears to be a bit tricky to do (REVIEW)
     [[ ! $QuietOps ]] && printf "\n\n"
+    OS_TestEndPoint="$(date +%s)"
+    OS_TestTimeSecs="$((OS_TestEndPoint - OS_TestStartPoint))"
+    OS_TestTimeSecs="$(tr -cd '[:digit:]' <<< "$OS_TestTimeSecs")"
+    printf "# Time for this test set: %s secs \n\n" "$OS_TestTimeSecs" | tee -a "$ChkLog"
     [[ $SingleCheck ]] && return
     if [[ $CompactOps || $FullCheckOps ]]; then
         printf "[s] to stop/pause tests (at next distro break point)\n"
-        read -t 0.1 -r  ChkPause
+        read -t 0.3 -r  ChkPause
         if [[ $ChkPause == "s" || $ChkPause == "c" ]]; then
             ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
             printf "\n\nTESTS PAUSED: \n\n[enter] to restart  [c] to conclude \n\n"
