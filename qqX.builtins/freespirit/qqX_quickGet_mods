@@ -2232,14 +2232,39 @@ function web_response_code() {
     if [[ ! "$1" ]]; then
         printf "\nERROR: Missing Args for function web_response_code\n" > "/tmp/qqX/qGet_response_code.txt"; return 1
     fi
-    # Use $@ not $* as upstream macos formulae won't work ... ?
-    WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 10k -o /dev/null -w "%{response_code}" "$@")"
+    # Use $@, as upstream, not $*, or upstream macos formulae won't work ... (?)
+    # 12/2026 recent updates to curl seemed to change the way that --write-out handled the downloaded data needed to test the connection,
+    # so a few variants were added, that all worked and all separated the data from the analysis,
+    # but in a way to belt and braces future protect: '| tail -n 1'  or  '-o /dev/null'  or  '--out-null'
+    WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 10k -w "%{response_code}" "$@" | tail -n 1)"
     if [[ $WebResponse ]]; then
         WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
         # sanitize for errors
         if [[ $WebResponse ]]; then
             printf "\n1: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
         else printf "\n1: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 10k -o /dev/null -w "%{response_code}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            # sanitize for errors
+            if [[ $WebResponse ]]; then
+                printf "\n1b: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n1b: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 10k --out-null -w "%{response_code}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            # sanitize for errors
+            if [[ $WebResponse ]]; then
+                printf "\n1c: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n1c: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
         fi
     fi
     if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
@@ -2647,6 +2672,12 @@ function test_all() {
 # effectively being able to bypass selected original Quickget case statements, or add new ones ...
 
 QuietOps= ; CompactOps= ; FullCheckOps= ; CheckMirrors= ; HideLog= ; SingleCheck=
+
+# if modded QuickGet is run as a discrete, without the qqX launcher and interface, then make /tmp folder:
+if [[ ! -d "/tmp/qqX" ]]; then
+  mkdir "/tmp/qqX" || { echo; echo "  ERROR: Unable to create folder /tmp/qqX"; echo; exit 1; }
+fi
+
 printf "%s Webget NOT used\n" "$(date +%T)" > "/tmp/qqX/qGet_webget_report.txt"
 
 print_qqXdyn_log_note() {
