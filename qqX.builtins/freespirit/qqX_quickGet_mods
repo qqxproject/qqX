@@ -893,12 +893,13 @@ function editions_nobara() {
     echo "Desktop Steam-HTPC Steam-Handheld"
 }
 function get_nobara() {
-    local HASH= ; local URL= ; local IsoRefs="" ShaLink=""
+    local HASH= ; local URL= ; local Data="" ShaLink=""
     # eg https://nobara-images.nobaraproject.org/Nobara-44-Official-2026-10-13.iso.sha256sum
-    # at 12/2026 changes releases:
+    # at 12/2026 changes to release names:
     # https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-04.iso.sha256sum
-    IsoRefs="$(web_pipe "https://nobaraproject.org/download.html#standard" | grep 'iso.sha' | cut -d'"' -f2)"
-    ShaLink="$(grep "$EDITION" <<<"$IsoRefs")"
+    # to consider a dynamic release name grep, if site were more stable, possibly 'echo "$Data" | grep h3 | head -n 5 | sort -u' ?
+    Data="$(web_pipe "https://nobaraproject.org/download.html" | grep 'iso.sha' | cut -d'"' -f2)"
+    ShaLink="$(grep "$EDITION" <<<"$Data")"
     HASH="$(web_pipe "$ShaLink" | cut -d' ' -f1)"
     URL="${ShaLink/'.sha256sum'/}"
     echo "${URL} ${HASH}"
