@@ -417,15 +417,12 @@ function get_bluestar() {
     echo "$BlueStarIso $BlueStarHash"
 }
 
-## 06/2025  FIX bodhi editions and make dynamic
+## 06/2025  FIX bodhi editions and make dynamic and 12/2026 make it a bit faster
 function editions_bodhi() {
-    if [[ ! $RELEASE ]]; then echo "standard hwe s76"
-    elif  fv -Q --gt "$RELEASE 6.9" ; then echo "standard hwe s76"
-    else echo "standard hwe"
-    fi
+    echo "standard hwe s76"
 }
 function releases_bodhi() {
-    floatversion -M 3 -qs "$(web_pipe "https://sourceforge.net/projects/bodhilinux/files/" | grep -s 'class="name')"
+    floatversion -M -Q "$(web_pipe "https://sourceforge.net/projects/bodhilinux/files/" | grep -s 'class="name')"
 }
 
 ## 10/2024 dynamic FIX for new cdn setup and 11/2026 fix again
