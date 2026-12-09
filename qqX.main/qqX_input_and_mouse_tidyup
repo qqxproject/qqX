@@ -269,8 +269,9 @@ if [[ $XDG_MimeType_is_ISO || $XDG_ISO_Name ]] && [[ $XDG_MimeType_Recognised ]]
       QF_exit_to_VM_Selector=1
       break
     else
-      printColor "\n\n  Please give a short VM name for the folder."
-      printColor "\n\n  eg. tux-33-alpha  emu-44-mate  (usually recommended)"
+      VM_ListingFilter="all" ; load_QGW_OS_Array ; print_quickget_and_folder_choices  "QGW_OS_Array" ; VM_ListingFilter=
+      printColor "\n\n\n  Please give a short VM name for the folder, using the full standard qqX distro name, where possible, in the first section and separated by a hyphen,"
+      printColor "\n\n  eg, sparkylinux-minimal-cli, which will automatically place distro web links onto the menu page ..."
       printf "\n\n  [enter] to use ISO name: %s" "$(basename "$XDG_ISO_Name" .iso)"
       printf "\n\n  [vm] switch to qqX VM selector menu   [c] cancel & close \n\n"
       read -rp "  >  "  ISO_NewVM_Name
