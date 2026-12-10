@@ -118,14 +118,16 @@ main_menu_messages () {
   fi
 }
 
-## Specific Messages
+## Specific MESSAGES
+#  Var 'DailyDistrosChecker' gets cleared with 'refresh_conf_vars_and_values'
 
 buntu_daily_live_load_up_chk_and_msgs () {
   if [[ ! $HideLoadUpNotices ]]; then
-    if [[ ! $LatestDailyUpdate ]]; then
+    if [[ ! $DailyDistrosChecker ]]; then
       # only check once, unless data was not available
+      DailyDistrosChecker="run"
       local DailyData="" LatestDailyUpdate="" DailyName=""
-      printf "\n\n\n  Checking for updates ... "
+      printf "\n\n\n  Checking for Ubuntu 'daily' for updates ... "
       DailyName="${VM_InstanceName/'-daily'/@/}" ; DailyName="$(cut -d '@' -f1 <<< "$DailyName")"
       [[ "$DailyName" == *'-20'* ]] && DailyName="${DailyName/'-20'/@/}" &&  DailyName="$(cut -d '@' -f1 <<< "$DailyName")"
       DailyData="$(curl -qsLf "http://cdimage.ubuntu.com/streams/v1/com.ubuntu.cdimage.daily:${DailyName}.json")"
@@ -147,17 +149,18 @@ buntu_daily_live_load_up_chk_and_msgs () {
       # but still show results if menu is refreshed (until time-out is reached)
       printf "\n\n  Latest dev update is %s " "$LatestDailyUpdate"
       printf "\n  Use [gt] to download a new spin, leave this one here, or [del] to delete ...\n"
-    else printf "\n\n  Latest Ubuntu 'daily' update not available ...\n"
+    else printf "\n\n  Using Latest \n"
     fi
   fi
 }
 
 rawhide_load_up_chk_and_msgs () {
   if [[ ! $HideLoadUpNotices ]]; then
-    if [[ ! $LatestDailyUpdate ]]; then
+    if [[ ! $DailyDistrosChecker ]]; then
       # only check once, unless data was not available
+      DailyDistrosChecker="run"
       local DailyData="" LatestDailyUpdate="" DailyName=""
-      printf "\n\n\n  Checking for updates ... "
+      printf "\n\n\n  Checking for Rawhide updates ... "
       # unless renamed, should follow std pattern eg. fd-rawhide-2026-Nov-20-COSMIC-Live
       DailyName="$(cut -d '-' -f6- <<< "$VM_InstanceName")"
       DailyData="$(curl -qsLf https://openqa.fedoraproject.org/nightlies.html)"
@@ -176,7 +179,7 @@ rawhide_load_up_chk_and_msgs () {
       # but still show results if menu is refreshed (until time-out is reached)
       printf "\n\n  Latest dev update is %s " "$LatestDailyUpdate"
       printf "\n  Use [gt] to download a new spin, leave this one here, or [del] to delete ...\n"
-    else printf "\n\n  Latest Fedora Rawhide update not available > more details at https://openqa.fedoraproject.org/nightlies.html \n"
+    else printf "\n\n  Using latest > more details at https://openqa.fedoraproject.org/nightlies.html \n"
     fi
   fi
 }

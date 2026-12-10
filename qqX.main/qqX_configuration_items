@@ -599,6 +599,7 @@ function refresh_conf_vars_and_values {
     cpu_pins=
     DisplayConf_Mods=
     ControlledRestart="$VM_ControlledRestart_Default"
+    DailyDistrosChecker=
 
     ## Make sure any Quickemu boot vars get set to default and don't inherit' from a running a previous VM
 
