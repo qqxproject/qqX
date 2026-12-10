@@ -188,6 +188,74 @@ show_main_menu_header () {
 
 }
 
+find_distro_homepage_and_info () {
+
+  # qget 4.9.2 onwards - use recorded name as VM can get renamed
+  ## 12/2026: with 4.99 (qqX 1.16.02) a recording of name has been placed into 'web_get' as is the routine is now in qGetMods
+  # with web_get outputing the file "$VM_InstanceName/dl-rootname.txt"
+  # An additional routine has been added to the manual ISO installer, in 'input and mouse tidy up'
+  # which offers up the std qqX/quickget names list to use when naming new installs. The part two of this gets added here
+  # and dl-rootname.txt is started to be be made a standard item ...
+
+  ## Check for dl-rootname.txt and create it, if possible, if not present
+  VM_NameStart= ; VM_RootName= ; VM_RecordedName=
+  if [[ $(cat "$VM_InstanceName/dl-rootname.txt" 2>/dev/null) ]]; then
+    VM_RecordedName="$(cat "$VM_InstanceName/dl-rootname.txt" | tr -cd '[:graph:]')"
+  fi
+  if [[ ! $VM_RecordedName ]] && [[ ! -e "$VM_InstanceName/dl-rootname.txt" ]]; then
+    VM_ListingFilter="all" ; load_QGW_OS_Array ; VM_ListingFilter=
+    VM_NameStart="$(cut -d '-' -f 1 <<< "$VM_InstanceName")"
+    for N in "${QGW_OS_Array[@]}"; do
+      [[ $N == "$VM_NameStart" ]] && VM_RootName="$N" && break
+    done
+    VM_RecordedName="$(tr -cd '[:graph:]' <<< "$VM_RootName")"
+    # if not found, will set as blank
+    echo "$VM_RecordedName" > "$VM_Conf_Dir/$VM_InstanceName/dl-rootname.txt"
+  fi
+  ## Check older formats, just in case, then, if not, try with 'VM_InstanceName' as best effort
+  if [[ ! $VM_RecordedName ]]; then
+    if [[ $(cat "$VM_InstanceName/qe_new_vm_name.txt" 2>/dev/null) ]]; then
+      source "$VM_InstanceName/qe_new_vm_name.txt"
+      VM_RecordedName="$NewVM_InstanceName"
+    elif [[ $(cat "$VM_InstanceName/QemuVirtHardwareRecord.txt" 2>/dev/null) ]]; then
+      VM_RecordedName="$(grep -sm1 -e '-name' "$VM_InstanceName/QemuVirtHardwareRecord.txt" | cut -d'=' -f2)"
+    else  VM_RecordedName="$VM_InstanceName"
+    fi
+  fi
+  ## Check the name/recorded-name first against any modded INFO entries, and then check the upstream ones, if not found
+  VM_RecordedName="${VM_RecordedName,,}"
+  mapfile -t VM_RecordedNameArr <<< "$(tr '-' '\n' <<< "$VM_RecordedName")"
+  # note grep with space or probs like ubuntu picks (ed)ubuntu first
+  # needs to cope with ubuntu variants, for daily-live, for renamed instances, and for custom ISO installed
+  # and for qMod avoid script start, as that de-listed distros and other bits
+  if [[ $QG_Modpath ]] && grep -qs "  ${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]})" <<< "$(grep -s -A 500 -m 1 'INFO=' "$QG_Modpath")" ; then
+    VM_RecordedName_Listed="${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]}"
+  elif [[ $QG_Modpath ]] && grep -qs "  ${VM_RecordedNameArr[0]})" <<< "$(grep -s -A 500 -m 1 'INFO=' "$QG_Modpath")" ; then
+    VM_RecordedName_Listed="${VM_RecordedNameArr[0]}"
+  elif grep -qs "  ${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]})" "$QG_SourcePath" ; then
+    VM_RecordedName_Listed="${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]}"
+  elif grep -qs "  ${VM_RecordedNameArr[0]})" "$QG_SourcePath" ; then
+    VM_RecordedName_Listed="${VM_RecordedNameArr[0]}"
+  else VM_RecordedName_Listed=
+  fi
+  ## Find Distro HomePage URL, if listed
+  DistroHomePage= ; DistroInfoLine= ; DistroListing= ; DistroLogin=
+  if [[ $VM_RecordedName_Listed ]]; then
+    [[ $QG_Modpath ]] && DistroInfoLine="$(grep -s 'INFO=' "$QG_Modpath" | grep -m 1 "  ${VM_RecordedName_Listed})" )"
+    [[ ! $DistroInfoLine ]] && DistroInfoLine="$(grep -s 'INFO=' "$QG_SourcePath" | grep -m 1 "  ${VM_RecordedName_Listed})" )"
+    if [[ $DistroInfoLine ]]; then
+      DistroListing="$(cut -d'=' -f2 <<< "$DistroInfoLine")"
+      DistroListing="${DistroListing//';;'/}"
+      DistroListing="${DistroListing//'"'/}"
+      DistroListing="$(tr '|' '\n' <<< "$DistroListing")"
+      mapfile -t DistroListing_ARR <<< "$DistroListing"
+      DistroHomePage="${DistroListing_ARR[2]}"
+      DistroLogin="${DistroListing_ARR[1]}"
+      [[ $DistroLogin == "-" ]] && DistroLogin=
+    fi
+  fi
+}
+
 # CHECK the VM disk is not corrupt and that snapshots are present:
 
 check_disk_is_okay () {

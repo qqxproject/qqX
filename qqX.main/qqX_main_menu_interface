@@ -382,51 +382,6 @@ else
         printf "\n\n  [qf] A mount conflict may exist ...  NBD drives may be viewed but must be disconnected before starting the VM \n\n"
       fi
 
-      ## Resolve the original distro OS name so a quickget look up can be made:
-      # qget 4.9.2 onwards - use recorded name as VM can get renamed
-      # with 4.99, and recording of name into 'web_get', as is now in qGetMods
-      if [[ $(cat "$VM_InstanceName/dl-rootname.txt" 2>/dev/null) ]]; then
-        VM_RecordedName="$(cat "$VM_InstanceName/dl-rootname.txt" | tr -cd '[:graph:]')"
-      elif [[ $(cat "$VM_InstanceName/qe_new_vm_name.txt" 2>/dev/null) ]]; then
-        source "$VM_InstanceName/qe_new_vm_name.txt"
-        VM_RecordedName="$NewVM_InstanceName"
-      elif [[ $(cat "$VM_InstanceName/QemuVirtHardwareRecord.txt" 2>/dev/null) ]]; then
-        VM_RecordedName="$(grep -sm1 -e '-name' "$VM_InstanceName/QemuVirtHardwareRecord.txt" | cut -d'=' -f2)"
-      else  VM_RecordedName="$VM_InstanceName"
-      fi
-      VM_RecordedName="${VM_RecordedName,,}"
-      mapfile -t VM_RecordedNameArr <<< "$(tr '-' '\n' <<< "$VM_RecordedName")"
-      # note grep with space or probs like ubuntu picks (ed)ubuntu first
-      # needs to cope with ubuntu variants, for daily-live, for renamed instances, and for custom ISO installed
-      # and for qMod avoid script start, as that de-listed distros and other bits
-      if [[ $QG_Modpath ]] && grep -qs "  ${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]})" <<< "$(grep -s -A 500 -m 1 'INFO=' "$QG_Modpath")" ; then
-        VM_RecordedName_Listed="${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]}"
-      elif [[ $QG_Modpath ]] && grep -qs "  ${VM_RecordedNameArr[0]})" <<< "$(grep -s -A 500 -m 1 'INFO=' "$QG_Modpath")" ; then
-        VM_RecordedName_Listed="${VM_RecordedNameArr[0]}"
-      elif grep -qs "  ${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]})" "$QG_SourcePath" ; then
-        VM_RecordedName_Listed="${VM_RecordedNameArr[0]}-${VM_RecordedNameArr[1]}"
-      elif grep -qs "  ${VM_RecordedNameArr[0]})" "$QG_SourcePath" ; then
-        VM_RecordedName_Listed="${VM_RecordedNameArr[0]}"
-      else VM_RecordedName_Listed=
-      fi
-
-      ## Find Distro HomePage URL
-      DistroHomePage= ; DistroInfoLine= ; DistroListing= ; DistroLogin=
-      if [[ $VM_RecordedName_Listed ]]; then
-        [[ $QG_Modpath ]] && DistroInfoLine="$(grep -s 'INFO=' "$QG_Modpath" | grep -m 1 "  ${VM_RecordedName_Listed})" )"
-        [[ ! $DistroInfoLine ]] && DistroInfoLine="$(grep -s 'INFO=' "$QG_SourcePath" | grep -m 1 "  ${VM_RecordedName_Listed})" )"
-        if [[ $DistroInfoLine ]]; then
-          DistroListing="$(cut -d'=' -f2 <<< "$DistroInfoLine")"
-          DistroListing="${DistroListing//';;'/}"
-          DistroListing="${DistroListing//'"'/}"
-          DistroListing="$(tr '|' '\n' <<< "$DistroListing")"
-          mapfile -t DistroListing_ARR <<< "$DistroListing"
-          DistroHomePage="${DistroListing_ARR[2]}"
-          DistroLogin="${DistroListing_ARR[1]}"
-          [[ $DistroLogin == "-" ]] && DistroLogin=
-        fi
-      fi
-
     fi
 
     ## Auto snapshots will trigger an quiet page refresh (rq)
@@ -441,7 +396,6 @@ else
     else
 
       if [[ $CodingHotSwapShow ]]; then
-
         # DEV NOTE - With quickemu and EMU mods, because the code becomes integrated into qqX, unlike quickGET,
         # there is a theoretical risk that a code function present in one version could remain in memory
         # when not present in another version:
@@ -451,12 +405,12 @@ else
         # in '$QE_SourcePath' and in '$QE_ModPath' before getting qqX to make any critical calls.
         CodingHotSwapShow=
         printf "\n  HotSwaps should be problem free and full reboot not required. To change the bootup version, edit the general settings file. \n\n"
-
-      elif [[ $qqX_LatestNewsTitle ]]; then
-
-        show_latest_news
-
+      elif [[ $qqX_LatestNewsTitle ]]; then show_latest_news
       fi
+
+      ## Resolve the original distro OS name, or std qqX/quickget name, so a look-up can be made:
+      find_distro_homepage_and_info
+
       printColor  "  [enter] refresh   "
       if [[ $DistroHomePage ]]; then printColor "[w] distro homepage  "
       else printf "(no distro webpage listed)  "
