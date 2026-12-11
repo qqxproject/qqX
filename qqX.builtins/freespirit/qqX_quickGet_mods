@@ -181,6 +181,7 @@ function os_info {
         peppermint)       INFO="PeppermintOS|-|https://peppermintos.com/|Bare-bones XFCE, no firewall, browser, office or media player; based on either Devuan or Debian, for EOL older computers";;
         popos)            INFO="Pop!_OS|-|https://pop.system76.com/|System 76's in-house Ubuntu LTS based distro with 24.04 introducing their new 'Cosmic' desktop (Coded in Rust)";;
         slint)            INFO="Slint|-|https://slint.fr/|BLIND-FRIENDLY, easy-to-use, versatile Linux distribution for 64-bit computers. Slint is based on Slackware and borrows tools from Salix. Maintainer: Didier Spaier.";;
+        sparkylinux)      INFO="SparkyLinux|-|https://sparkylinux.org/about/|Lightweight Debian Rolling. Use https://sourceforge.net/projects/sparkylinux/files for Stable, 32bit minimal, gaming and other versions.";;
         spirallinux)      INFO="SpiralLinux|-|https://github.com/SpiralLinux/SpiralLinux-project|Small footprint selection of Linux spins built from Debian GNU/Linux, with a focus on simplicity and out-of-the-box usability.";;
         solus)            INFO="Solus|-|https://getsol.us/|General usage distro and the original home of the Budgie desktop";;
         trisquel)         INFO="Trisquel|-|https://trisquel.info/|The free GNU operating system, with the kernel GNU Linux-libre. Choice of 3 desktops or the 'Sugar' learning environment.";;
@@ -221,7 +222,7 @@ function distro_release_notes {
         popos)            RelNotes="Generic was introduced with 24.04, has newer builds than the older 'Intel' plus features AMD and Nvidia 10";;
         porteus)          RelNotes="07/2026 > Slick distro worth trying, but last release 09/2023 ... " ;;
         rockylinux)       RelNotes="Also available in Server versions. For major release upgrades, run a fresh install. Also see https://wiki.almalinux.org/Comparison.html";;
-        sparkylinux)      RelNotes="07/2025 Older specialist versions: 'gameover' 'multimedia' and 'rescue' are available via manual download";;
+        sparkylinux)      RelNotes="12/2026 Older versions: 'gameover' 'multimedia' and 'rescue' have been recently revived and are available via manual download";;
         spirallinux)      RelNotes="11/2026 Community interest remains BUT no maintainer updates for 3 years ... ";;
         tails)            RelNotes="Checksum not given... only pgp sigs - If security is critical, see https://tails.net/install/expert/index.en.html#install";;
         tinycore)         RelNotes="Core is 32 bit 17Mb CLI, Tiny is 23Mb whilst Plus is up to around 230Mb. Select Pure for 64 bit.";;
@@ -1203,20 +1204,16 @@ function get_solus() {
     echo "${URL} ${HASH}"
 }
 
-## 06/2025  UPDATED and made semi DYNAMIC (note website subject to change)
+## 06/2025 UPDATED and made semi DYNAMIC  12/2026 further UPDATED and selection given more focus and speed,
+    #  as website is changeable and extensive, is also mirrored and can be slow ...
 function releases_sparkylinux() {
-    echo "Rolling Stable"
+    echo "rolling"
 }
 function editions_sparkylinux() {
-    # May 2025 > listing task tends to exceed quickget's capabilities but July 2025 now allows Mods installer notes
-    # Website subject to change, plus older specialist versions still being listed in addition to the newer ones
-    if [[ ! $RELEASE ]]; then  echo "LXQt MATE Xfce KDE MinimalGUI MinimalCLI"
-    elif [[ $RELEASE == "Rolling" ]] ; then echo "LXQt MATE Xfce KDE MinimalGUI MinimalCLI"
-    elif [[ $RELEASE == "Stable" ]] ; then echo "LXQt MATE Xfce KDE MinimalGUI MinimalCLI"
-    fi
+    echo "LXQt MATE Xfce KDE"
 }
 function get_sparkylinux() {
-    local HASH="" ISO=""  URL="" SparkyFolder="" ReleaseNumber=""
+    local HASH="" ISO=""  URL="" ReleaseNumber=""
     # Stable    https://sourceforge.net/projects/sparkylinux/files/lxqt/sparkylinux-7.7-x86_64-lxqt.iso/download
     # Stable    https://sourceforge.net/projects/sparkylinux/files/base/sparkylinux-7.7-x86_64-minimalgui.iso/download
     # Rolling   https://sourceforge.net/projects/sparkylinux/files/lxqt/sparkylinux-2025.03-x86_64-lxqt.iso/download
@@ -1227,16 +1224,8 @@ function get_sparkylinux() {
     # eg.       https://sourceforge.net/projects/sparkylinux/files/kde/sparkylinux-2024.12-x86_64-kde.iso/download
 
     EDITION="${EDITION,,}"
-    case "$EDITION" in
-        minimalcli*)    SparkyFolder="cli" ;;
-        minimalgui*)    SparkyFolder="base" ;;
-                  *)    SparkyFolder="$EDITION" ;;
-    esac
-    URL="https://sourceforge.net/projects/sparkylinux/files/${SparkyFolder}"
-    if [[ $RELEASE == "Rolling" ]]; then ReleaseNumber="$(web_pipe "$URL" | tr '=' '\n' | grep source | cut -d'"' -f2 | grep -v "iso\." | tr -d '-' | fv -c -Q | grep 2'[[:digit:]]' | fv -M )"
-    else ReleaseNumber="$(web_pipe "$URL" | tr '=' '\n' | grep source | cut -d'"' -f2 | grep -v "iso\." | tr -d '-' | fv -c -Q | grep -v 2'[[:digit:]]' | fv -M )"
-    fi
-    # Minimal 32 bit discontinued @ 2025 09 and needs fv -M as sometimes has two editions in archive
+    URL="https://sourceforge.net/projects/sparkylinux/files/${EDITION}"
+    ReleaseNumber="$(web_pipe "$URL" | tr '=' '\n' | grep source | cut -d'"' -f2 | grep -v "iso\." | tr -d '-' | fv -c -Q | grep 2'[[:digit:]]' | fv -M )"
     ISO="sparkylinux-${ReleaseNumber}-x86_64-${EDITION}.iso"
     HASH="$(web_pipe "${URL}/${ISO}.allsums.txt" | head -n 2 | grep 'iso' | cut -d' ' -f1)"
     echo "${URL}/${ISO}" "${HASH}"

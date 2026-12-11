@@ -169,9 +169,9 @@ function  main_menu_actions {
     # Allows easy between stage snapshots before making experimental changes
     # or at the end of lengthy processes, helps avoid repeat downloads and repeat exit sequences
 
-    # Standard 'Do not turn off your computer' restarts will still work
+    # Standard 'Do not turn off your computer' restarts will normally still work
 
-    # Set =\"off\" in main settings, if auto-restart is normally preferred"
+    # Set =\"off\" in main settings, if auto-restart is preferred"
     printf "\n\n  "
     if [[ $ControlledRestart == "on" ]]; then printf "[enter] for 'off'  "; printColor "[c] to continue as is \n\n"
     else printColor "[enter] for 'on'  "; printf "[c] to continue as is \n\n"
