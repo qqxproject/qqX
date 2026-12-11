@@ -779,7 +779,7 @@ function releases_lmde() {
 }
 
 # FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
-    # and thus is breaking the hash check as the name is wrong
+# and thus is breaking the hash check as the name is wrong
 function get_maboxlinux() {
     local HASH= ; local HashFile= ; IsoFile=
     RepoUrl="https://repo.maboxlinux.org/iso"
@@ -796,7 +796,7 @@ function releases_mageia() {
 }
 
 ## FIX manjaro sway (again, 08/2026 and 10/2026) https://github.com/manjaro-sway/manjaro-sway
-    # 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
+# 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
 function editions_manjaro() {
     if [[ $RELEASE == "sway" ]]; then echo full ; else echo full minimal; fi
 }
@@ -960,7 +960,7 @@ function get_opensuse() {
 }
 
 ## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ...
-    # eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
+# eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
 function releases_oraclelinux() {
     floatversion -qs -M 4  "$(web_pipe "https://yum.oracle.com/oracle-linux-isos.html" | grep -s -e '<td><strong>')"
 }
@@ -1113,7 +1113,7 @@ function get_rockylinux() {
 }
 
 ## FIX url and hash, plus make dynamic (if list happens to show up)
-  # 10/2026 UPDATE md5 to sha256
+# 10/2026 UPDATE md5 to sha256
 function releases_siduction() {
     echo latest
 }
@@ -1205,7 +1205,7 @@ function get_solus() {
 }
 
 ## 06/2025 UPDATED and made semi DYNAMIC  12/2026 further UPDATED and selection given more focus and speed,
-    #  as website is changeable and extensive, is also mirrored and can be slow ...
+#  as website is changeable and extensive, is also mirrored and can be slow ...
 function releases_sparkylinux() {
     echo "rolling"
 }
@@ -2637,17 +2637,17 @@ function test_all() {
     fi
     # Prints at end of every distro set - a full test can take half an hour
     # Skip current test would be a nice feature but because tests run in sub-shells this appears to be a bit tricky to do (REVIEW)
-    [[ ! $QuietOps ]] && printf "\n\n"
+    [[ ! $QuietOps ]] && printf "\n"
     OS_TestEndPoint="$(date +%s)"
     OS_TestTimeSecs="$((OS_TestEndPoint - OS_TestStartPoint))"
     OS_TestTimeSecs="$(tr -cd '[:digit:]' <<< "$OS_TestTimeSecs")"
-    printf "# Time for this test set: %s secs \n\n" "$OS_TestTimeSecs" | tee -a "$ChkLog"
+    printf "# Time for %s test set: %s secs \n\n" "$OS" "$OS_TestTimeSecs" | tee -a "$ChkLog"
     [[ $SingleCheck ]] && return
     if [[ $CompactOps || $FullCheckOps ]]; then
         printf "[s] to stop/pause tests (at next distro break point)\n"
-        read -t 0.3 -r  ChkPause
+        read -t 0.5 -r  ChkPause
         if [[ $ChkPause == "s" || $ChkPause == "c" ]]; then
-            ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
+            ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
             printf "\n\nTESTS PAUSED: \n\n[enter] to restart  [c] to conclude \n\n"
             read -rp ">  " ChkStop
             [[ $ChkStop == "c" ]] && exit
@@ -2694,6 +2694,9 @@ print_qqX_test_all_total() {
     printf " End Time: %s  " "$TestAllEndTime"
     printf "Total Time: %dh:%dm:%ds \n" $((TestAllTotalSecs/3600)) $((TestAllTotalSecs%3600/60)) $((TestAllTotalSecs%60))
     } >> "$ChkLog"
+
+    TestAll_TimeSets="$(grep -s 'test set:' "$ChkLog")"
+    printf "\n%s\n\n" "$TestAll_TimeSets" >> "$ChkLog"
 }
 
 while [[ $1 ]]; do
