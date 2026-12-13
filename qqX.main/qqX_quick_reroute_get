@@ -607,18 +607,19 @@ run_distro_tests_UI() {
         printColor "  All Tests Successfully Passed"
         qGet_TestSynopis="All Tests Successfully Passed"
       fi
-      if [[ ! $TestAllMode ]]; then
-        qGet_TestSynopis_File="/tmp/qqX/qGet-test.${1^^}.@$(date +%Y.%b.%d).txt"
-      else
-        qGet_TestSynopis_FileOne="/tmp/qqX/qGet.test.ALL.@$(date +%Y.%b.%d).txt"
+      ## MAKE PRESENTATION LOG FILE
+      # set file name
+      if [[ $TestAllMode ]]; then
+        qGet_TestSynopis_FileOne="/tmp/qqX/qGet.test.ALL.$(date +%Y.%b.%d).#1.txt"
         qGet_TestSynopis_File="$qGet_TestSynopis_FileOne" ; i=2
         while [[ -e "$qGet_TestSynopis_File" ]] ; do
-          qGet_TestSynopis_File="${qGet_TestSynopis_FileOne/@/@$i.}"
-          ((i ++)); ((i > 21)) && break
+          qGet_TestSynopis_File="${qGet_TestSynopis_FileOne/'#1'/#$i}" ; ((i ++))
+          # limit test name iterations to 20, to stop unexpected infinite loop errors
+          ((i > 21)) && break
         done
+      else qGet_TestSynopis_File="/tmp/qqX/qGet-test.${1^^}.$(date +%Y.%b.%d).txt"
       fi
-      ## MAKE PRESENTATION LOG FILE
-      # add header at top
+      # output to file, with header at top
       if [[ $TestAllMode ]]; then
         printf "\n\n%s  %s \n\n%s \n\n" "$QE_SourceVersion" "$(date +'%a %b %d %Y')" "$qGet_TestSynopis"  > "$qGet_TestSynopis_File"
         grep -s 'Total Time' "$TestLog" >> "$qGet_TestSynopis_File"

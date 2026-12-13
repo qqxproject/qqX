@@ -2511,7 +2511,7 @@ function test_result() {
 
 ## 11/2026 IMPROVED plus add extra tests and test output
 function test_all() {
-    local OS="${1}" OPERATION="test" OS_TestStartPoint="" OS_TestEndPoint="" OS_TestTimeSecs=""
+    local OS="${1}" OPERATION="test" OS_TestStartPoint="" OS_TestEndPoint="" OS_TestTimeSecs="" TestCount=""
     OS_TestStartPoint="$(date +%s)"
     printf "" > "/tmp/qqX/qGet_response_code.txt" ; printf "" > "/tmp/qqX/qGet_WebRedirect.log"
     if [[ $QuietOps ]]; then
@@ -2629,7 +2629,7 @@ function test_all() {
             fi
             SECONDS=0
         done
-        if [[ ! $RELEASE ]] && [[ $ChkLog ]] && ! grep -qs "$OS  >  Releases function FAIL" "$ChkLog" ; then
+        if [[ ! $RELEASE ]] && [[ $ChkLog ]] && ! grep -si "$OS" | grep -q "Releases function FAIL" "$ChkLog" ; then
             if [[ $QuietOps ]]; then printf "ERROR: %s  >  Releases function FAIL \n"  "$OS" >> "$ChkLog"
             else printf "ERROR: %s  >  Releases function FAIL \n"  "$OS" | tee -a "$ChkLog"
             fi
@@ -2641,13 +2641,17 @@ function test_all() {
     OS_TestEndPoint="$(date +%s)"
     OS_TestTimeSecs="$((OS_TestEndPoint - OS_TestStartPoint))"
     OS_TestTimeSecs="$(tr -cd '[:digit:]' <<< "$OS_TestTimeSecs")"
-    printf "# Time for %s test set: %s secs \n\n" "$OS" "$OS_TestTimeSecs" | tee -a "$ChkLog"
+    TestCount="$(grep -s -A 100 "${OS^^}" "$ChkLog" | grep -c 'Checksum:')"
+    printf "# Time for %s test set: %s secs \n\n" "$OS" "$OS_TestTimeSecs"
+    #printf "\n# Time for %s test set: %s secs \n\n" "$OS" "$OS_TestTimeSecs" >> "$ChkLog"
+    printf "\n# Time for %s test set: %s secs, " "$OS" "$OS_TestTimeSecs" >> "$ChkLog"
+    printf "for %s test/s \n\n" "$TestCount" >> "$ChkLog"
     [[ $SingleCheck ]] && return
     if [[ $CompactOps || $FullCheckOps ]]; then
         printf "[s] to stop/pause tests (at next distro break point)\n"
-        read -t 0.5 -r  ChkPause
+        read -t 0.6 -r  ChkPause
         if [[ $ChkPause == "s" || $ChkPause == "c" ]]; then
-            ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
+            ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
             printf "\n\nTESTS PAUSED: \n\n[enter] to restart  [c] to conclude \n\n"
             read -rp ">  " ChkStop
             [[ $ChkStop == "c" ]] && exit
@@ -2695,7 +2699,7 @@ print_qqX_test_all_total() {
     printf "Total Time: %dh:%dm:%ds \n" $((TestAllTotalSecs/3600)) $((TestAllTotalSecs%3600/60)) $((TestAllTotalSecs%60))
     } >> "$ChkLog"
 
-    TestAll_TimeSets="$(grep -s 'test set:' "$ChkLog")"
+    TestAll_TimeSets="$(grep -s 'test set:' "$ChkLog" | sort -t: -k2 -nr)"
     printf "\n%s\n\n" "$TestAll_TimeSets" >> "$ChkLog"
 }
 
