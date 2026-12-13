@@ -204,10 +204,18 @@ find_distro_homepage_and_info () {
   fi
   if [[ ! $VM_RecordedName ]] && [[ ! -e "$VM_InstanceName/dl-rootname.txt" ]]; then
     VM_ListingFilter="all" ; load_QGW_OS_Array ; VM_ListingFilter=
-    VM_NameStart="$(cut -d '-' -f 1 <<< "$VM_InstanceName")"
+    # check for hyphenated names first, eg 'tuxedo-os' and 'ubuntu-budgie'
+    VM_NameStart="$(cut -d '-' -f 1,2 <<< "$VM_InstanceName")"
     for N in "${QGW_OS_Array[@]}"; do
       [[ $N == "$VM_NameStart" ]] && VM_RootName="$N" && break
     done
+    VM_RecordedName="$(tr -cd '[:graph:]' <<< "$VM_RootName")"
+    if [[ ! $VM_RecordedName ]]; then
+      VM_NameStart="$(cut -d '-' -f 1 <<< "$VM_InstanceName")"
+      for N in "${QGW_OS_Array[@]}"; do
+        [[ $N == "$VM_NameStart" ]] && VM_RootName="$N" && break
+      done
+    fi
     VM_RecordedName="$(tr -cd '[:graph:]' <<< "$VM_RootName")"
     # if not found, will set as blank
     echo "$VM_RecordedName" > "$VM_Conf_Dir/$VM_InstanceName/dl-rootname.txt"
