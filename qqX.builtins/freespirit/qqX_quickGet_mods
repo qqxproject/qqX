@@ -180,6 +180,7 @@ function os_info {
         openindiana)      INFO="OpenIndiana|-|https://docs.openindiana.org/misc/openindiana|Home to Illumos, a community supported operating system based on OpenSolaris";;
         peppermint)       INFO="PeppermintOS|-|https://peppermintos.com/|Bare-bones XFCE, no firewall, browser, office or media player; based on either Devuan or Debian, for EOL older computers";;
         popos)            INFO="Pop!_OS|-|https://pop.system76.com/|System 76's in-house Ubuntu LTS based distro with 24.04 introducing their new 'Cosmic' desktop (Coded in Rust)";;
+        slackware)        INFO="Slackware|live:live|https://blog.slackware.nl/slackware-live-edition/|Full Linux operating system and repositories, also used by several other distros as a base. The LIVE GUI version is the latest.";;
         slint)            INFO="Slint|-|https://slint.fr/|BLIND-FRIENDLY, easy-to-use, versatile Linux distribution for 64-bit computers. Slint is based on Slackware and borrows tools from Salix. Maintainer: Didier Spaier.";;
         sparkylinux)      INFO="SparkyLinux|-|https://sparkylinux.org/about/|Lightweight Debian Rolling. Use https://sourceforge.net/projects/sparkylinux/files for Stable, 32bit minimal, gaming and other versions.";;
         spirallinux)      INFO="SpiralLinux|-|https://github.com/SpiralLinux/SpiralLinux-project|Small footprint selection of Linux spins built from Debian GNU/Linux, with a focus on simplicity and out-of-the-box usability.";;
@@ -222,6 +223,7 @@ function distro_release_notes {
         popos)            RelNotes="Generic was introduced with 24.04, has newer builds than the older 'Intel' plus features AMD and Nvidia 10";;
         porteus)          RelNotes="07/2026 > Slick distro worth trying, but last release 09/2023 ... " ;;
         rockylinux)       RelNotes="Also available in Server versions. For major release upgrades, run a fresh install. Also see https://wiki.almalinux.org/Comparison.html";;
+        slackware)        RelNotes="The 'live' version is installable and easier. See http://www.slackware.com/ for 'stable' versions BUT they can be quite old and need a lot more setting-up";;
         sparkylinux)      RelNotes="12/2026 Older versions: 'gameover' 'multimedia' and 'rescue' have been recently revived and are available via manual download";;
         spirallinux)      RelNotes="11/2026 Community interest remains BUT no maintainer updates for 3 years ... ";;
         tails)            RelNotes="Checksum not given... only pgp sigs - If security is critical, see https://tails.net/install/expert/index.en.html#install";;
@@ -1133,6 +1135,25 @@ function get_siduction() {
     ISO="$(awk '{print $2}' <<<"$ShaData")" ; ISO="${ISO/'*'/}"
     HASH="$(awk '{print $1}' <<<"$ShaData")"
     echo "${URL}/${ISO} ${HASH}"
+}
+
+## 12/2026 UPDATE and make faster (site connection can be a bit slow)
+function releases_slackware() {
+    echo "latest"
+}
+function get_slackware() {
+    local HASH="" RelName="" IsoLink=""
+    if [[ $EDITION == "xxstable" ]]; then
+        # keep this back, slow site and iso can be very old
+        RelName="$(web_pipe "https://slackware.nl/slackware/slackware-iso/" | grep "slackware-" | tr '-' '\n' | fv -Q -M )"
+        IsoLink="https://slackware.nl/slackware/slackware-iso/slackware64-${RelName}-iso/slackware64-${RelName}-install-dvd.iso"
+        HASH="$(web_pipe "${IsoLink}.md5" | cut -d' ' -f1)"
+    else
+        IsoLink="https://slackware.nl/slackware-live/slackware64-current-live/slackware64-live-current.iso"
+        HASH="$(web_pipe "${IsoLink}.sha256" | cut -d' ' -f1)"
+        [[ ! $HASH ]] && HASH="$(web_pipe "${IsoLink}.md5" | cut -d' ' -f1)"
+    fi
+    echo "${IsoLink} ${HASH}"
 }
 
 ## 11/2026 UPDATE for 2026 release

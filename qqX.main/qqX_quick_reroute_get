@@ -550,8 +550,7 @@ run_distro_tests_UI() {
         printf "\n\n  Expect possible short pauses between distros, and possibly between editions, on slower servers"
         printf "\n\n  A Pass/Fail summary will be supplied"
       fi
-      printf " \n\n  Unlike upstream, which may report success on hard-coded older releases,"
-      printf    "\n  qqX includes checksums and DYNAMIC algorithms to where possible give the actual latest"
+      printf    "\n\n  qqX tests include checksums and DYNAMIC algorithms where possible ..."
       [[ $TestAllMode ]] && printColor  "\n\n  [s] to stop/pause tests " && printf "between distro break points \n"
 
       # NB: 'ChkLog' is the matching qGet_mod var which runs in a separate process, with both using the same log files
