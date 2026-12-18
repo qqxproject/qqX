@@ -73,8 +73,8 @@ QG_ModsNumber="v7.5"  #  for quickGet 4.99.01 at nov/dec 2026
 
 ## 1:  LISTS and FILTERS   (alphabetical, space separated and space isolated at each end)
 
-# osAddList for new qqX listed distros
-osAddList=" aurora athenaos bluefin bluestar devario kde-linux"
+# osAddList for new qqX listed distros or for continued qqX support
+osAddList=" aurora athenaos bluefin bluestar devario kde-linux slitaz"
 #osAddList+=" another "
 
 # osRemoveList for distros that are still listed upstream but are discontinued, problematic or no longer maintained
@@ -181,6 +181,7 @@ function os_info {
         peppermint)       INFO="PeppermintOS|-|https://peppermintos.com/|Bare-bones XFCE, no firewall, browser, office or media player; based on either Devuan or Debian, for EOL older computers";;
         popos)            INFO="Pop!_OS|-|https://pop.system76.com/|System 76's in-house Ubuntu LTS based distro with 24.04 introducing their new 'Cosmic' desktop (Coded in Rust)";;
         slackware)        INFO="Slackware|live:live|https://blog.slackware.nl/slackware-live-edition/|Full Linux operating system and repositories, also used by several other distros as a base. The supplied LIVE GUI versions may also be installed.";;
+        slitaz)           INFO="SliTaz|-|https://www.slitaz.org/en/|Simple, fast and low resource Linux OS for servers & desktops.";;
         slint)            INFO="Slint|-|https://slint.fr/|BLIND-FRIENDLY, easy-to-use, versatile Linux distribution for 64-bit computers. Slint is based on Slackware and borrows tools from Salix. Maintainer: Didier Spaier.";;
         sparkylinux)      INFO="SparkyLinux|-|https://sparkylinux.org/about/|Lightweight Debian Rolling. Use https://sourceforge.net/projects/sparkylinux/files for Stable, 32bit minimal, gaming and other versions.";;
         spirallinux)      INFO="SpiralLinux|-|https://github.com/SpiralLinux/SpiralLinux-project|Small footprint selection of Linux spins built from Debian GNU/Linux, with a focus on simplicity and out-of-the-box usability.";;
@@ -224,6 +225,7 @@ function distro_release_notes {
         porteus)          RelNotes="07/2026 > Slick distro worth trying, but last release 09/2023 ... " ;;
         rockylinux)       RelNotes="Also available in Server versions. For major release upgrades, run a fresh install. Also see https://wiki.almalinux.org/Comparison.html";;
         slackware)        RelNotes="@ 12/2026 Rolling is very up-to-date. Other variants might be also possible eg. xfce and cinnamon, see https://slackware.uk/liveslak/latest  Also see http://www.slackware.com/ for docs and other builds.";;
+        slitaz)           RelNotes="@ 12/2026 Still very up-to-date. See site for docs and details on i486 and 32bit and other builds for older machines.";;
         sparkylinux)      RelNotes="12/2026 Older versions: 'gameover' 'multimedia' and 'rescue' have been recently revived and are available via manual download";;
         spirallinux)      RelNotes="11/2026 Community interest remains BUT no maintainer updates for 3 years ... ";;
         tails)            RelNotes="Checksum not given... only pgp sigs - If security is critical, see https://tails.net/install/expert/index.en.html#install";;
@@ -1199,7 +1201,7 @@ function get_slint() {
     echo "${URL}/${ISO}" "${HASH}"
 }
 
-## FIX releases (08/2026)
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
 function releases_slitaz() {
     web_pipe "https://mirror.slitaz.org/iso/rolling/" | tr ' ' '\n' | grep iso | cut -d'>' -f2 | cut -d'<' -f1 | cut -d'-' -f2- | cut -d'.' -f1 | paste -s -d ' '
 }
