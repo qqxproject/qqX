@@ -336,11 +336,13 @@ else
         # 10/2026 Zsync removed from dailies as too problematic - Also see quick_reroute_get where there is similar
         # 11/2026 re-checked and works for transistion from 'stonking' to 'tenacious' ...
         buntu_daily_live_load_up_chk_and_msgs
+      elif grep -qsi 'daily' "$VM_Conf_Dir/$VM_InstanceName/dl-url.txt" && grep -qsi 'buntu' "$VM_Conf_Dir/$VM_InstanceName/dl-url.txt"; then
+        buntu_daily_live_load_up_chk_and_msgs
       fi
-      if [[ "$VM_InstanceName" == *'rawhide'* ]]; then
+      if [[ "$VM_InstanceName" == *'rawhide'* ]] || grep -qsi 'rawhide' "$VM_Conf_Dir/$VM_InstanceName/dl-url.txt"; then
         rawhide_load_up_chk_and_msgs
       fi
-      if [[ "$VM_InstanceName" == *'slackware'* ]]; then
+      if [[ "$VM_InstanceName" == *'slackware'* ]] || grep -qsi 'slackware' "$VM_Conf_Dir/$VM_InstanceName/dl-url.txt"; then
         slackware_live_load_up_chk_and_msgs
       fi
     fi
