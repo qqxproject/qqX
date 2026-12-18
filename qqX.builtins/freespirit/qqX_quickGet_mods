@@ -756,7 +756,19 @@ function releases_linuxlite() {
     echo "$ReleasesTrue"
 }
 
-## 09/2025  FIX and UPDATE mirror
+## 09/2025  FIX and UPDATE mirror  12/2026 improve major focus
+function releases_linuxmint() {
+    local RelData="" MainRelNums="" SortedRelNums=""
+    RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/stable/")"
+    MainRelNums="$(grep -s href <<< "$RelData" | tr '"' '\n' | grep ^'[[:digit:]]' | tr -d '/' | cut -d '.' -f 1 | sort -ur | head -n 3 | paste -s -d' ')"
+    for N in $MainRelNums; do
+        SortedRelNums+="$(grep -s href <<< "$RelData" | tr '"' '\n' | grep ^'[[:digit:]]' | tr -d '/' | grep "$N" | sort -ur | head -n 1)"" "
+    done
+    echo "$SortedRelNums"
+}
+function editions_linuxmint() {
+    echo cinnamon mate xfce
+}
 function get_linuxmint() {
     local HASH=""
     local ISO="linuxmint-${RELEASE}-${EDITION}-64bit.iso"
