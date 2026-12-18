@@ -131,10 +131,10 @@ buntu_daily_live_load_up_chk_and_msgs () {
       DailyName="${VM_InstanceName/'-daily'/@/}" ; DailyName="$(cut -d '@' -f1 <<< "$DailyName")"
       [[ "$DailyName" == *'-20'* ]] && DailyName="${DailyName/'-20'/@/}" &&  DailyName="$(cut -d '@' -f1 <<< "$DailyName")"
       DailyData="$(curl -qsLf "http://cdimage.ubuntu.com/streams/v1/com.ubuntu.cdimage.daily:${DailyName}.json")"
-      sleep 2
+      sleep 1
       if [[ ! $DailyData ]]; then
         DailyData="$(curl -qsLf "http://cdimage.ubuntu.com/streams/v1/com.ubuntu.cdimage.daily:ubuntu.json")"
-        sleep 2
+        sleep 1
       fi
       if [[ ! $DailyData ]]; then printf " Ubuntu Server not reached ..."
       else
@@ -164,10 +164,10 @@ rawhide_load_up_chk_and_msgs () {
       # unless renamed, should follow std pattern eg. fd-rawhide-2026-Nov-20-COSMIC-Live
       DailyName="$(cut -d '-' -f6- <<< "$VM_InstanceName")"
       DailyData="$(curl -qsLf https://openqa.fedoraproject.org/nightlies.html)"
-      sleep 2
+      sleep 1
       if [[ ! $DailyData ]]; then
         DailyData="$(curl -qsLf https://openqa.fedoraproject.org/nightlies.html)"
-        sleep 2
+        sleep 1
       fi
       if [[ ! $DailyData ]]; then printf " Rawhide Server not reached ..."
       else
@@ -180,6 +180,25 @@ rawhide_load_up_chk_and_msgs () {
       printf "\n\n  Latest dev update is %s " "$LatestDailyUpdate"
       printf "\n  Use [gt] to download a new spin, leave this one here, or [del] to delete ...\n"
     else printf "\n\n  Using latest > more details at https://openqa.fedoraproject.org/nightlies.html \n"
+    fi
+  fi
+}
+
+slackware_live_load_up_chk_and_msgs () {
+  if [[ ! $HideLoadUpNotices ]]; then
+    if [[ ! $DailyDistrosChecker ]]; then
+      # only check once, unless data was not available
+      DailyDistrosChecker="run"
+      local DailyDate=""
+      printf "\n\n\n  Checking for Slackware Live GUI updates ... "
+      DailyDate="$(curl -qsLf "https://slackware.uk/liveslak/slackware64-current-live/LATEST_ADDITION_TO_CURRENT")"
+      sleep 1
+    fi
+    if [[ $DailyDate ]]; then
+      # just check Rolling as stable needs complicated name greps ...
+      printf "\n\n  LATEST ROLLING: %s " "$DailyDate"
+      printf "\n  Use [gt] to download a new spin, leave this one here, or [del] to delete ...\n"
+    else printf "\n\n  Date not found: more details at https://slackware.uk/liveslak or at https://slackware.nl/slackware-live/ \n"
     fi
   fi
 }

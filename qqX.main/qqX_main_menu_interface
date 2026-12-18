@@ -330,13 +330,19 @@ else
       fi
     fi
 
-    if [[ "$VM_InstanceName" == *'daily'* ]] && [[ "$VM_InstanceName" == *'buntu'* ]]; then
-      # 10/2026 Zsync removed from dailies as too problematic - Also see quick_reroute_get where there is similar
-      # 11/2026 re-checked and works for transistion from 'stonking' to 'tenacious' ...
-      buntu_daily_live_load_up_chk_and_msgs
-    fi
-    if [[ "$VM_InstanceName" == *'rawhide'* ]]; then
-      rawhide_load_up_chk_and_msgs
+    if [[ $LiveBoot ]]; then
+      # run a check, as if not installed there won't be update notices ...
+      if [[ "$VM_InstanceName" == *'daily'* ]] && [[ "$VM_InstanceName" == *'buntu'* ]]; then
+        # 10/2026 Zsync removed from dailies as too problematic - Also see quick_reroute_get where there is similar
+        # 11/2026 re-checked and works for transistion from 'stonking' to 'tenacious' ...
+        buntu_daily_live_load_up_chk_and_msgs
+      fi
+      if [[ "$VM_InstanceName" == *'rawhide'* ]]; then
+        rawhide_load_up_chk_and_msgs
+      fi
+      if [[ "$VM_InstanceName" == *'slackware'* ]]; then
+        slackware_live_load_up_chk_and_msgs
+      fi
     fi
 
     if [[ $ShowTxTexts ]]; then printColor  "\n\n  [tx] %s" "$MainTxOptionLine"

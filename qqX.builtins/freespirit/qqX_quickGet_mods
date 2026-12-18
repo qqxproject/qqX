@@ -180,7 +180,7 @@ function os_info {
         openindiana)      INFO="OpenIndiana|-|https://docs.openindiana.org/misc/openindiana|Home to Illumos, a community supported operating system based on OpenSolaris";;
         peppermint)       INFO="PeppermintOS|-|https://peppermintos.com/|Bare-bones XFCE, no firewall, browser, office or media player; based on either Devuan or Debian, for EOL older computers";;
         popos)            INFO="Pop!_OS|-|https://pop.system76.com/|System 76's in-house Ubuntu LTS based distro with 24.04 introducing their new 'Cosmic' desktop (Coded in Rust)";;
-        slackware)        INFO="Slackware|live:live|https://blog.slackware.nl/slackware-live-edition/|Full Linux operating system and repositories, also used by several other distros as a base. The LIVE GUI version is the latest.";;
+        slackware)        INFO="Slackware|live:live|https://blog.slackware.nl/slackware-live-edition/|Full Linux operating system and repositories, also used by several other distros as a base. The supplied LIVE GUI versions may also be installed.";;
         slint)            INFO="Slint|-|https://slint.fr/|BLIND-FRIENDLY, easy-to-use, versatile Linux distribution for 64-bit computers. Slint is based on Slackware and borrows tools from Salix. Maintainer: Didier Spaier.";;
         sparkylinux)      INFO="SparkyLinux|-|https://sparkylinux.org/about/|Lightweight Debian Rolling. Use https://sourceforge.net/projects/sparkylinux/files for Stable, 32bit minimal, gaming and other versions.";;
         spirallinux)      INFO="SpiralLinux|-|https://github.com/SpiralLinux/SpiralLinux-project|Small footprint selection of Linux spins built from Debian GNU/Linux, with a focus on simplicity and out-of-the-box usability.";;
@@ -223,7 +223,7 @@ function distro_release_notes {
         popos)            RelNotes="Generic was introduced with 24.04, has newer builds than the older 'Intel' plus features AMD and Nvidia 10";;
         porteus)          RelNotes="07/2026 > Slick distro worth trying, but last release 09/2023 ... " ;;
         rockylinux)       RelNotes="Also available in Server versions. For major release upgrades, run a fresh install. Also see https://wiki.almalinux.org/Comparison.html";;
-        slackware)        RelNotes="The 'live' version is installable and easier. See http://www.slackware.com/ for 'stable' versions BUT they can be quite old and need a lot more setting-up";;
+        slackware)        RelNotes="@ 12/2026 Rolling is very up-to-date. Other variants might be also possible eg. xfce and cinnamon, see https://slackware.uk/liveslak/latest  Also see http://www.slackware.com/ for docs and other builds.";;
         sparkylinux)      RelNotes="12/2026 Older versions: 'gameover' 'multimedia' and 'rescue' have been recently revived and are available via manual download";;
         spirallinux)      RelNotes="11/2026 Community interest remains BUT no maintainer updates for 3 years ... ";;
         tails)            RelNotes="Checksum not given... only pgp sigs - If security is critical, see https://tails.net/install/expert/index.en.html#install";;
@@ -1137,22 +1137,25 @@ function get_siduction() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## 12/2026 UPDATE and make faster (site connection can be a bit slow)
+## 12/2026 UPDATE to Live-GUI and make faster > 3m to 3s ...
 function releases_slackware() {
-    echo "latest"
+    echo "latest-rolling latest-stable"
 }
 function get_slackware() {
-    local HASH="" RelName="" IsoLink=""
-    if [[ $EDITION == "xxstable" ]]; then
-        # keep this back, slow site and iso can be very old
-        RelName="$(web_pipe "https://slackware.nl/slackware/slackware-iso/" | grep "slackware-" | tr '-' '\n' | fv -Q -M )"
-        IsoLink="https://slackware.nl/slackware/slackware-iso/slackware64-${RelName}-iso/slackware64-${RelName}-install-dvd.iso"
-        HASH="$(web_pipe "${IsoLink}.md5" | cut -d' ' -f1)"
+    local HASH="" BaseUrl="" RelFolder="" ShaFile="" ShaLink="" IsoLink=""
+    # Use live-gui mirror of https://slackware.nl/slackware-live/  (Note: std mirrors only have the build source type stuff)
+    # @ 2026 simplifing to the Live-GUI helps, BUT the UK mirror has a MUCH faster connection than upstream
+    BaseUrl="https://slackware.uk/liveslak"
+    if [[ $RELEASE == "latest-stable" ]]; then
+        RelFolder="$(web_pipe "$BaseUrl" | grep -s href | tr '"' '\n' | grep slackware | grep live | grep -v '>' | grep -vi current | tr -d '/')"
     else
-        IsoLink="https://slackware.nl/slackware-live/slackware64-current-live/slackware64-live-current.iso"
-        HASH="$(web_pipe "${IsoLink}.sha256" | cut -d' ' -f1)"
-        [[ ! $HASH ]] && HASH="$(web_pipe "${IsoLink}.md5" | cut -d' ' -f1)"
+        RelFolder="$(web_pipe "$BaseUrl" | grep -s href | tr '"' '\n' | grep slackware | grep live | grep -v '>' | grep -i current | tr -d '/')"
     fi
+    # name inverts to that used in RelFolder ...
+    ShaFile="$(web_pipe "$BaseUrl/$RelFolder" | grep -s href | tr '"' '\n' | grep sha256 | grep -v '>')"
+    ShaLink="$BaseUrl/$RelFolder/$ShaFile"
+    IsoLink="${ShaLink/'.sha256'/}"
+    HASH="$(web_pipe "$ShaLink" | cut -d' ' -f1)"
     echo "${IsoLink} ${HASH}"
 }
 
