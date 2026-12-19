@@ -1,0 +1,1596 @@
+
+
+FreeSpirit  Sat Dec 19 2026 
+
+All Tests Successfully Passed 
+
+# TEST ALL - Start Time: 16:12:26  End Time: 16:25:09  Total Time: 0h:12m:43s 
+
+
+# qqX tests include the checksums, whilst the ISO algorithms are normally DYNAMIC and normally find the actual latest
+
+
+
+OS > ALMA  @ 16:12 / 16:12:26
+
+## 11/2025 UPDATE and make DYNAMIC
+
+Checksum: PASS   Iso: PASS   alma-10-boot                    https://repo.almalinux.org/almalinux/10/isos/x86_64/AlmaLinux-10-latest-x86_64-boot.iso  d842df0dca98a3bf79c84cfcce49505ba7a7f56f03dcb02639b8377410154f4d 
+Checksum: PASS   Iso: PASS   alma-10-minimal                 https://repo.almalinux.org/almalinux/10/isos/x86_64/AlmaLinux-10-latest-x86_64-minimal.iso  3fa350594c8b3d8200b5bb4c7bda23a8e05607ea482a06f9cc862f6f477c4965 
+Checksum: PASS   Iso: PASS   alma-10-dvd                     https://repo.almalinux.org/almalinux/10/isos/x86_64/AlmaLinux-10-latest-x86_64-dvd.iso  f74ae9c4a8e7e3e70147534856ea276f71649d16c70b7d3ec80d0905a7b93982 
+Checksum: PASS   Iso: PASS   alma-9-boot                     https://repo.almalinux.org/almalinux/9/isos/x86_64/AlmaLinux-9-latest-x86_64-boot.iso  b42da86274caabc56294ab9bc37d1bb8b2298fcf4304dca40c21d4cfb938f651 
+Checksum: PASS   Iso: PASS   alma-9-minimal                  https://repo.almalinux.org/almalinux/9/isos/x86_64/AlmaLinux-9-latest-x86_64-minimal.iso  0a0929bd4bbad481fe30066278aa66534a1d7a219a39c0495f0d51f82511bfd5 
+Checksum: PASS   Iso: PASS   alma-9-dvd                      https://repo.almalinux.org/almalinux/9/isos/x86_64/AlmaLinux-9-latest-x86_64-dvd.iso  e591228288e323e1ca8939f07354d547419c384e3ec83ea5206c9cbe93a88478 
+Checksum: PASS   Iso: PASS   alma-8-boot                     https://repo.almalinux.org/almalinux/8/isos/x86_64/AlmaLinux-8-latest-x86_64-boot.iso  cc3e61faf2dd6c9c80d3beeb47eaaba235ac13fe1b617209c3c1e546528ccb99 
+Checksum: PASS   Iso: PASS   alma-8-minimal                  https://repo.almalinux.org/almalinux/8/isos/x86_64/AlmaLinux-8-latest-x86_64-minimal.iso  e524329700abe47ce1f509bed7e2d3c68b336a54c712daa1b492b2429a64d419 
+Checksum: PASS   Iso: PASS   alma-8-dvd                      https://repo.almalinux.org/almalinux/8/isos/x86_64/AlmaLinux-8-latest-x86_64-dvd.iso  463fa92155b886e31627f6713e1c2824343762245a914715ffd6f2efc300b7a1 
+
+# Time for alma test set: 7 secs, for 9 test/s 
+
+
+
+OS > ALPINE  @ 16:12 / 16:12:33
+
+## 01/2025 made DYNAMIC and 11/2025 add filter for pre-release Alpine dev work
+
+Checksum: PASS   Iso: PASS   alpine-3.25                     https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-virt-3.25.1-x86_64.iso  898a1dbca84095f8d154feb34c190d2e7d0c158057bf4013b41b666212d57352 
+Checksum: PASS   Iso: PASS   alpine-3.24                     https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86_64/alpine-virt-3.24.4-x86_64.iso  157d353f8e54252cad2d9812a0d56bb7fa2231fc154a110e1d180d7480ef8b4f 
+Checksum: PASS   Iso: PASS   alpine-3.23                     https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-virt-3.23.8-x86_64.iso  5e0879304cfbc433bcafd007f5ef88f6c717020bf739a7636b5d5598fd1b4671 
+Checksum: PASS   Iso: PASS   alpine-3.22                     https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/alpine-virt-3.22.8-x86_64.iso  93ccf2243ee4fc19c78063774f92ff3d328390bae76bda5bfeaf42db46ce5059 
+
+# Time for alpine test set: 4 secs, for 4 test/s 
+
+
+
+OS > ANTIX  @ 16:12 / 16:12:38
+
+## 04/2026 Re-ADD due to upstream deletion and reconfigure dynamics
+
+Checksum: PASS   Iso: PASS   antix-latest                    https://sourceforge.net/projects/antix-linux/files/Final/antiX-26.1/antiX-26.1_x64-full.iso  293381af0b7c48399abe015da8f67d41fd34372b73c4aafcf53747fbaed22371 
+
+# Time for antix test set: 4 secs, for 1 test/s 
+
+
+
+OS > ARCHCRAFT  @ 16:12 / 16:12:42
+
+## 12/20206 make FASTER
+
+Checksum: PASS   Iso: PASS   archcraft-latest                https://sourceforge.net/projects/archcraft/files/v26.08/archcraft-2026.08.01-x86_64.iso  fb6c2f1b9c6c6659ff7bf1281213f2b3a1930356711d7f5197de1ed3d86349db 
+
+# Time for archcraft test set: 9 secs, for 1 test/s 
+
+
+
+OS > ARCHLINUX  @ 16:12 / 16:12:52
+
+Checksum: PASS   Iso: PASS   archlinux-latest                https://geo.mirror.pkgbuild.com//iso/2026.12.01/archlinux-2026.12.01-x86_64.iso  f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468 
+
+# Time for archlinux test set: 2 secs, for 1 test/s 
+
+
+
+OS > ARTIXLINUX  @ 16:12 / 16:12:54
+
+## 11/2026 Dynamic UPDATE and FIX
+
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-dinit    https://mirror.math.princeton.edu/pub/artixlinux/artix-base-dinit-20261102-x86_64.iso  24eb7fa5141c185130de21ae63accdaefeebf26fb261f29a07f3f7f3e2787ed3 
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-openrc   https://mirror.math.princeton.edu/pub/artixlinux/artix-base-openrc-20261102-x86_64.iso  073d206b69c92cb3cb12848dce9886873fc868137b6cc2d9a724f4e14121dbc8 
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-runit    https://mirror.math.princeton.edu/pub/artixlinux/artix-base-runit-20261102-x86_64.iso  aa352a020d4b4134560c1a7fb7b3aafa548a4d58aad21c178af9b82a06b08b03 
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-s6       https://mirror.math.princeton.edu/pub/artixlinux/artix-base-s6-20261102-x86_64.iso  beaae76d48ce9b79b84f46902cd7369fe751ab9a8b59f2306a78b8b1c1d855af 
+Checksum: PASS   Iso: PASS   artixlinux-latest-cinnamon-din  https://mirror.math.princeton.edu/pub/artixlinux/artix-cinnamon-dinit-20261102-x86_64.iso  069270ff37b7d2b45dbbc65f225bed8baf4d54fbfb9e1edc23051654186f1471 
+Checksum: PASS   Iso: PASS   artixlinux-latest-cinnamon-ope  https://mirror.math.princeton.edu/pub/artixlinux/artix-cinnamon-openrc-20261102-x86_64.iso  6ed11a92b44dbe8d97e5ad81e41562e2ad33fe35e99bdf873080a5452ff32e60 
+Checksum: PASS   Iso: PASS   artixlinux-latest-community-gt  https://mirror.math.princeton.edu/pub/artixlinux/artix-community-gtk-openrc-20261102-x86_64.iso  9ed5fe11685b910581aad8d3a9add7a70e673d18089eb2e42f85d0dc40842894 
+Checksum: PASS   Iso: PASS   artixlinux-latest-community-qt  https://mirror.math.princeton.edu/pub/artixlinux/artix-community-qt-openrc-20261104-x86_64.iso  3c5a0a0665e7de0228642fb1d3173f70a283d484c2833c6d340f6f742ee260fe 
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxde-dinit    https://mirror.math.princeton.edu/pub/artixlinux/artix-lxde-dinit-20261102-x86_64.iso  ad774dd1b243cc1e2a8a78be44a7c9259c3f17cbc04eb925847b78e32037f023 
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxde-openrc   https://mirror.math.princeton.edu/pub/artixlinux/artix-lxde-openrc-20261102-x86_64.iso  78853654335145a8d17cd27c7b8f2cf0fadecce3f940a3798ddeb2f65024bba0 
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxqt-dinit    https://mirror.math.princeton.edu/pub/artixlinux/artix-lxqt-dinit-20261102-x86_64.iso  98f8318837ef9686308b40c4fe065adb3ec310228a617368f1404f4456641d51 
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxqt-openrc   https://mirror.math.princeton.edu/pub/artixlinux/artix-lxqt-openrc-20261102-x86_64.iso  3248bd20cae3dcaa92476f6d046556c1da018085f7bf8d0660fda4a0e477fd48 
+Checksum: PASS   Iso: PASS   artixlinux-latest-mate-dinit    https://mirror.math.princeton.edu/pub/artixlinux/artix-mate-dinit-20261102-x86_64.iso  95af574e4ff3167a8c6e477ce9ca795668c8d67f692f3d0230d8c726f6c21ee9 
+Checksum: PASS   Iso: PASS   artixlinux-latest-mate-openrc   https://mirror.math.princeton.edu/pub/artixlinux/artix-mate-openrc-20261102-x86_64.iso  d4b212cdf0fed3b78b1fb0dd2cfe2fa0421c0844ae927e38d90b8fb750ad2924 
+Checksum: PASS   Iso: PASS   artixlinux-latest-plasma-dinit  https://mirror.math.princeton.edu/pub/artixlinux/artix-plasma-dinit-20261104-x86_64.iso  de79c14789c6af5e20621a0a92023f74f039634031f6593f8019a68c3eb47561 
+Checksum: PASS   Iso: PASS   artixlinux-latest-plasma-openr  https://mirror.math.princeton.edu/pub/artixlinux/artix-plasma-openrc-20261104-x86_64.iso  682fd6e5a671779e9db00a9f3b4c54b40c895decd7adcaf6d4e2b45d85d1343c 
+Checksum: PASS   Iso: PASS   artixlinux-latest-xfce-dinit    https://mirror.math.princeton.edu/pub/artixlinux/artix-xfce-dinit-20261102-x86_64.iso  cdd1b0186a563b2f99caed4d5bc21fd1d6084222d87778531ccfbb26f0a9ddcb 
+Checksum: PASS   Iso: PASS   artixlinux-latest-xfce-openrc   https://mirror.math.princeton.edu/pub/artixlinux/artix-xfce-openrc-20261102-x86_64.iso  876e3389b64ef8e801316adf9e41e9ced22c74865d4662c204f269cae1a3691a 
+
+# Time for artixlinux test set: 17 secs, for 18 test/s 
+
+
+
+OS > ATHENAOS  @ 16:12 / 16:13:12
+
+## 12/2025 UPDATE to new repo (and add back after upstream removal)
+
+Checksum: PASS   Iso: PASS   athenaos-26.03                  https://github.com/Athena-OS/athena/releases/download/v26.03/athenaos-live-x86_64.iso  15e39ad8ede4fcc0053ea9db89d2be1d0be064fc72160ba8909178795432ce1a 
+Checksum: PASS   Iso: PASS   athenaos-25.11                  https://github.com/Athena-OS/athena/releases/download/v25.11/athenaos-live-x86_64.iso  08149a3f63e5c47950a07aa3148d85de47ecd389ad13ef14109b1dfb2118cfd8 
+
+# Time for athenaos test set: 4 secs, for 2 test/s 
+
+
+
+OS > AURORA  @ 16:12 / 16:13:17
+
+## 11/2026 add distro to qqX
+
+Checksum: PASS   Iso: PASS   aurora-latest                   https://dl.getaurora.dev/aurora-stable-x86_64.iso  9784528288d8e23157b55b450c71b3c0555486bddbc6cb63a8e228a6f2c5f8cd 
+
+# Time for aurora test set: 1 secs, for 1 test/s 
+
+
+
+OS > AZURELINUX  @ 16:12 / 16:13:18
+
+## 02/2026 ADD HASH and ADJUST url fetch  12/2026 UPDATE
+
+Checksum: PASS   Iso: PASS   azurelinux-3.0                  https://aka.ms/azurelinux-3.0-x86_64.iso  c7182e452ffe13351fcaf9308ee2257372fd36102cb32022bf8a050d020118b0 
+Checksum: PASS   Iso: PASS   azurelinux-4.0                  https://aka.ms/azurelinux-4-x86_64.iso  b819351e3ddb7a3b17b92767aadd4c6f8fe6bad1e72157be101f873b309e43ba 
+
+# Time for azurelinux test set: 3 secs, for 2 test/s 
+
+
+
+OS > BATOCERA  @ 16:12 / 16:13:22
+
+## 01/2026 Use CORRECT decompression and space allocation methods
+
+Checksum: n/a    Iso: PASS   batocera-44                     https://mirrors.o2switch.fr/batocera/x86_64/stable/44/batocera-x86_64-44-20261116.img.gz   
+Checksum: n/a    Iso: PASS   batocera-43                     https://mirrors.o2switch.fr/batocera/x86_64/stable/43/batocera-x86_64-43-20260430.img.gz   
+Checksum: n/a    Iso: PASS   batocera-42                     https://mirrors.o2switch.fr/batocera/x86_64/stable/42/batocera-x86_64-42-20251006.img.gz   
+Checksum: n/a    Iso: PASS   batocera-41                     https://mirrors.o2switch.fr/batocera/x86_64/stable/41/batocera-x86_64-41-20250106.img.gz   
+Checksum: n/a    Iso: PASS   batocera-40                     https://mirrors.o2switch.fr/batocera/x86_64/stable/40/batocera-x86_64-40-20240801.img.gz   
+
+# Time for batocera test set: 4 secs, for 5 test/s 
+
+
+
+OS > BAZZITE  @ 16:12 / 16:13:27
+
+Checksum: PASS   Iso: PASS   bazzite-latest-gnome            https://download.bazzite.gg/bazzite-gnome-stable-amd64.iso  aa41f6f1c796c0f583599c5e32745808405f3907008c681df63476738f184a64 
+Checksum: PASS   Iso: PASS   bazzite-latest-plasma           https://download.bazzite.gg/bazzite-stable-amd64.iso  9c8d06cd8e57f2274678edeb14b4b13a79b8117c70571a65199919a66305b5c7 
+Checksum: PASS   Iso: PASS   bazzite-latest-deck-gnome       https://download.bazzite.gg/bazzite-deck-gnome-stable-amd64.iso  770d0b20c970845a5dd05d7372a3b95eac7b821d049976d8994937ce8ac939e2 
+Checksum: PASS   Iso: PASS   bazzite-latest-deck-plasma      https://download.bazzite.gg/bazzite-deck-stable-amd64.iso  f710fb32edb6b3ca319a07cd910d2fcaa9c5a088a3093a0d2508daf9dad660c2 
+
+# Time for bazzite test set: 6 secs, for 4 test/s 
+
+
+
+OS > BIGLINUX  @ 16:12 / 16:13:33
+
+Checksum: PASS   Iso: PASS   biglinux-2026-10-03-k618        https://iso.biglinux.com.br/biglinux_2026-10-03_k618.iso  3df976984b1255aa91683e570d4c154e 
+Checksum: PASS   Iso: PASS   biglinux-2026-10-03-k612        https://iso.biglinux.com.br/biglinux_2026-10-03_k612.iso  6a32954560f43516d96abfa1fcea0078 
+Checksum: PASS   Iso: PASS   biglinux-2026-10-03-k72         https://iso.biglinux.com.br/biglinux_2026-10-03_k72.iso  ca16ee148d3fcc169bd95776a3fb8fd6 
+
+# Time for biglinux test set: 3 secs, for 3 test/s 
+
+
+
+OS > BLENDOS  @ 16:12 / 16:13:37
+
+Checksum: PASS   Iso: PASS   blendos-latest                  https://git.blendos.co/api/v4/projects/32/jobs/artifacts/main/raw/blendOS.iso?job=build-job  b9d5182c0e3e99ebb949ac3cdf32d803f857d90d6b855df9182d7620b70af4e0 
+
+# Time for blendos test set: 1 secs, for 1 test/s 
+
+
+
+OS > BLUEFIN  @ 16:12 / 16:13:39
+
+## 11/2026 add distro to qqX
+
+Checksum: PASS   Iso: PASS   bluefin-latest                  https://download.projectbluefin.io/bluefin-stable-x86_64.iso  e825e4ecc15ac099676400a0e9f7ea68e954a1ced7fb7c98357aa4afea026afe 
+
+# Time for bluefin test set: 1 secs, for 1 test/s 
+
+
+
+OS > BLUESTAR  @ 16:12 / 16:13:41
+
+## 06/2025 ADD new distro
+
+Checksum: PASS   Iso: PASS   bluestar-latest                 https://sourceforge.net/projects/bluestarlinux/files/distro/bslx-plasma-7.3.8-1-2026.12.12-x86_64.iso  3986a33d98bb1fa891a52f714f77dcdb 
+
+# Time for bluestar test set: 4 secs, for 1 test/s 
+
+
+
+OS > BODHI  @ 16:12 / 16:13:46
+
+## 06/2025  FIX bodhi editions and make dynamic and 12/2026 make it a bit faster
+
+Checksum: PASS   Iso: PASS   bodhi-7.0.0-standard            https://sourceforge.net/projects/bodhilinux/files/7.0.0/bodhi-7.0.0-64.iso  0ddfc1d917b496fade58f141ef1b07ab798b41cc2d23c8e1b5ad9b288f27c538 
+Checksum: PASS   Iso: PASS   bodhi-7.0.0-hwe                 https://sourceforge.net/projects/bodhilinux/files/7.0.0/bodhi-7.0.0-64-hwe.iso  55601a03d305159569b77e6a6008aedc59f5e81df1beb35f6224c0eae6efde70 
+Checksum: PASS   Iso: PASS   bodhi-7.0.0-s76                 https://sourceforge.net/projects/bodhilinux/files/7.0.0/bodhi-7.0.0-64-s76.iso  105fc2642c2499f19eb424100289c720d5fb69aa6a9c8cd9d770d9a96445d894 
+
+# Time for bodhi test set: 20 secs, for 3 test/s 
+
+
+
+OS > BUNSENLABS  @ 16:12 / 16:14:06
+
+Checksum: PASS   Iso: PASS   bunsenlabs-boron                https://ddl.bunsenlabs.org/ddl/boron-1-240123-amd64.hybrid.iso  4356bdc2c1927f7f37992ce0c2b9049d0a7b4bbefc790ec4909e2cb8bb845ee0 
+
+# Time for bunsenlabs test set: 1 secs, for 1 test/s 
+
+
+
+OS > CACHYOS  @ 16:12 / 16:14:08
+
+## 10/2024 dynamic FIX for new cdn setup and 11/2026 fix again
+
+Checksum: PASS   Iso: PASS   cachyos-latest-desktop          https://sourceforge.net/projects/cachyos-arch/files//gui-installer/desktop/261122/cachyos-desktop-linux-261122.iso  d9472167efbfa45a0600aa03e6e60c3a919092d6ee7a0f256c8b92ae6a767376 
+Checksum: PASS   Iso: PASS   cachyos-latest-handheld         https://sourceforge.net/projects/cachyos-arch/files//gui-installer/desktop/261122/cachyos-desktop-linux-261122.iso  d9472167efbfa45a0600aa03e6e60c3a919092d6ee7a0f256c8b92ae6a767376 
+
+# Time for cachyos test set: 11 secs, for 2 test/s 
+
+
+
+OS > CENTOS-STREAM  @ 16:12 / 16:14:20
+
+Checksum: PASS   Iso: PASS   centos-stream-10-boot           https://linuxsoft.cern.ch/centos-stream/10-stream/BaseOS/x86_64/iso/CentOS-Stream-10-latest-x86_64-boot.iso  311620accec40721b3e3d57f2feec2d7c782c8581d13091db2f946c6d9438c26 
+Checksum: PASS   Iso: PASS   centos-stream-10-dvd1           https://linuxsoft.cern.ch/centos-stream/10-stream/BaseOS/x86_64/iso/CentOS-Stream-10-latest-x86_64-dvd1.iso  644e0a870f81a7f133b54399ba9eba159c33e53dc3bd6aa3e093d73e63810427 
+Checksum: PASS   Iso: PASS   centos-stream-9-boot            https://linuxsoft.cern.ch/centos-stream/9-stream/BaseOS/x86_64/iso/CentOS-Stream-9-latest-x86_64-boot.iso  e7a3a34732f1ecd4ef55d6d2c3ca43926bb3b9e8342c37f0bab2ce8fdce0a586 
+Checksum: PASS   Iso: PASS   centos-stream-9-dvd1            https://linuxsoft.cern.ch/centos-stream/9-stream/BaseOS/x86_64/iso/CentOS-Stream-9-latest-x86_64-dvd1.iso  e7f1991bdabb6dbb7cb1fdb0a746d6d60b8d45e5e5421a7ba9b4458bc345f160 
+
+# Time for centos-stream test set: 3 secs, for 4 test/s 
+
+
+
+OS > CHIMERALINUX  @ 16:12 / 16:14:24
+
+Checksum: PASS   Iso: PASS   chimeralinux-latest-base        https://repo.chimera-linux.org/live/latest/chimera-linux-x86_64-LIVE-20261103-base.iso  869abe5ac1f2384fe14f06b16673e85ff020a92f8e9d6ec9694d33f4707b2a11 
+Checksum: PASS   Iso: PASS   chimeralinux-latest-gnome       https://repo.chimera-linux.org/live/latest/chimera-linux-x86_64-LIVE-20261103-gnome.iso  f50f1479ddb3d506fb46e5ed6e6f983ac3ad278275b8af2a3bb98e5689a3e55c 
+
+# Time for chimeralinux test set: 2 secs, for 2 test/s 
+
+
+
+OS > CRUNCHBANG++  @ 16:12 / 16:14:26
+
+Checksum: n/a    Iso: PASS   crunchbang++-12.0               https://github.com/CBPP/cbpp/releases/download/v12.0/cbpp-12.0-amd64-20230611.iso   
+Checksum: n/a    Iso: PASS   crunchbang++-11.2               https://github.com/CBPP/cbpp/releases/download/v11.2/cbpp-11.2-amd64-20230514.iso   
+Checksum: n/a    Iso: PASS   crunchbang++-10.1               https://github.com/CBPP/cbpp/releases/download/v10/cbpp-10.1-amd64-20190713.iso   
+Checksum: n/a    Iso: PASS   crunchbang++-9.0                https://github.com/CBPP/cbpp/releases/download/v9/cbpp-9.0-amd64-20170621.iso   
+
+# Time for crunchbang++ test set: 5 secs, for 4 test/s 
+
+
+
+OS > DEBIAN  @ 16:12 / 16:14:32
+
+## 01/2026  FIX - make sure that 'live' is grepped
+
+Checksum: PASS   Iso: PASS   debian-13.8.0-standard          https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-standard.iso  ad6ecd351993f03a5863f73f0cf5a06a43c230a5fa73d6823fe6d11c8dd2eeb6df43da5153a01c6fa1c4356c5c77a22910a81c8d2e47987df5a20138fd31ebcf 
+Checksum: PASS   Iso: PASS   debian-13.8.0-cinnamon          https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-cinnamon.iso  d63c0237199241f16cd7776ee20e2316b322814143bd5b90630c8c0b50e58e0a0d82e3c21dc37568aa4b352d2dd73767cd1ed31ccef30cb986ee5d8d36c3e541 
+Checksum: PASS   Iso: PASS   debian-13.8.0-gnome             https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-gnome.iso  c800e01c1d6e769beda4d3c65f2be68a4f01b3c9b29fd21bc29c9a2310344635f8decd6d9612995493c6c86c5da85c38262308ed26655f8f9cf31e4f18052d02 
+Checksum: PASS   Iso: PASS   debian-13.8.0-kde               https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-kde.iso  056250e7f1b47a789a1fbbbe518a0532f1087ac52b5c75dbe1707d1f739cf2c2264283e9cf8e5e5fb09b68e815f1c91d31ef5a99ccb8c9d014d423e406d67ce4 
+Checksum: PASS   Iso: PASS   debian-13.8.0-lxde              https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-lxde.iso  f6d66673926e842c40236ae6afcc5888356d98a2d8da50ada7948992653909f54440492719da8682e10a06af930311b407f80bce3383c310cca2e9f450a85447 
+Checksum: PASS   Iso: PASS   debian-13.8.0-lxqt              https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-lxqt.iso  5635aca8a02225c2120c799afc47299d300107b4a5892a81fb56a45d21d58f578f75ffcdb5d14ce372088a7f6241315c1156dd55b4cffd85293df029774a1d25 
+Checksum: PASS   Iso: PASS   debian-13.8.0-mate              https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-mate.iso  3c3b360a3090be22223f335517fa769e396dfc63a7336ddc9237fa742e383a4b93a9d74a8efbee792fa20d5a13ec76046ddefafca9ad1789b37a367dbdce6448 
+Checksum: PASS   Iso: PASS   debian-13.8.0-xfce              https://cdimage.debian.org/debian-cd/13.8.0-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-xfce.iso  71e9088e8ed73828d77c28a2f6da8b0d1885c0fe669ef359beb1aa92316358786e1cf15cfa9fe2fc84f1746dc38275acbe56f1aad67496b8e6be73c716fcbd45 
+Checksum: PASS   Iso: PASS   debian-13.8.0-netinst           https://cdimage.debian.org/debian-cd/13.8.0/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso  825d85a068532854f81c2d99a1890d8dfa969beeafd2ace976d86fb22ca5a3b0e4012f8b681682e668db3b883bd5f4e3dcdbdb2685f945a27aef0230558eaadb 
+Checksum: PASS   Iso: PASS   debian-12.15.0-standard         https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-standard.iso  48a2f2bb3db176b079d42c01a4dfc04ccc95f5ca32afdc14517ace5c6e678a86d0f43d0af6caa355e0a63b71ba7ec0fd3890cff872834b6c52ff26e0760da262 
+Checksum: PASS   Iso: PASS   debian-12.15.0-cinnamon         https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-cinnamon.iso  7539193458e7e4ddc8368c66e68e94283559244c3fa88c79a71969eb6c01f51e5554b5e042ce540fb1b363fef2e8c1b01619293c98970e8c08a0943c0e0d9f55 
+Checksum: PASS   Iso: PASS   debian-12.15.0-gnome            https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso  92f6140b1bc6274ea3843abc75e96a5e741b233b08392bfb85db313f76210933f9e8a239a794116b3c1e002fad576e9060cc059c08d9115deb6b609b8c5e4d74 
+Checksum: PASS   Iso: PASS   debian-12.15.0-kde              https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-kde.iso  3bcbf56e2dbb2570f30e0b54a950b56883bfec9cd215f6b17b330fec1dfcab10c195f8599edc1fe47f2600e06802af887164bb637fd8be817d470f74b8976c19 
+Checksum: PASS   Iso: PASS   debian-12.15.0-lxde             https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-lxde.iso  3a4ebe166c4ca340ab164b1d0075eb85e6a3868c65d3bac86495a9798edde581c63f6ba7a01738deb1097b6a021c761d2fb4ab69dfb491f1b46e53e0c0f7fc14 
+Checksum: PASS   Iso: PASS   debian-12.15.0-lxqt             https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-lxqt.iso  f11fbf1595c4a66a4e3e02063aa9ac8fe5945a430d9819cc93f50f58be79cc252f831485c1ece87f21077b543580dfcb2d4d85bfdc99b1ad8b3f31b375cb45ae 
+Checksum: PASS   Iso: PASS   debian-12.15.0-mate             https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-mate.iso  92e3fe3449e10f426f42ef547f3b2257a76ceedb3b9abf861bcfb38e6cd3a464de83f918042d236b9d4ae056ab75ca636b207ee937943dc762af6af6c0023ac6 
+Checksum: PASS   Iso: PASS   debian-12.15.0-xfce             https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-xfce.iso  2929a7e584f0cd9486b7d061c3cfbe76025adad1f24d07dd1e3378d4e131ee263fa8b8d305e38cc7191b17d412c44fc3f3c0ec71ecdbbaa03da62a358744e0d4 
+Checksum: PASS   Iso: PASS   debian-12.15.0-netinst          https://cdimage.debian.org/cdimage/archive/12.15.0/amd64/iso-cd/debian-12.15.0-amd64-netinst.iso  23257fab924026eea247fe5318ca904c0ac51c19d3f3d5123b6ca31d0ac65eaf5f9a87b206873a16d04239dc1a78a3608acaccc529ab4a0f55e856379ba161e7 
+Checksum: PASS   Iso: PASS   debian-11.11.0-standard         https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-standard.iso  21194d01291e1fa36640ca7497729954f61c2ad6664bffea6060cae4df2f19bfea815f5373e50ac4cf7ee13834f7bbabf160c3feb35abcfc386a7a0b2cd9be6f 
+Checksum: PASS   Iso: PASS   debian-11.11.0-cinnamon         https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-cinnamon.iso  60ce66d9b024eafaf4e23eb4606e17b84e6fd0b69c086eeea47b1bb66694d477ead902dd4f365581b8a63cf846adb0caaa2ee481dda3c43dac042957d8b39d48 
+Checksum: PASS   Iso: PASS   debian-11.11.0-gnome            https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-gnome.iso  88335ee47ef8528bcb7fb2f2fb7bc5b500ab16765941b98443281490efd3314e432162e87bb7f95196cc38be05e771e180011dfa3b8877ea30ef026cc4e8a840 
+Checksum: PASS   Iso: PASS   debian-11.11.0-kde              https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-kde.iso  959201b8c5c89f2337ff17fd540392b22de39da9eff988a5ef22e47ff86cde9fda44164e74ed9fd2c8e4721a4ad590675a44e118690e667ab715a8dd3f189989 
+Checksum: PASS   Iso: PASS   debian-11.11.0-lxde             https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-lxde.iso  5a9822a8883fc20f69bd687e7af13b9a347bd90246ed82a963ebf304650cd7dd3518afeee8dcab13959a000d6698f417c9a22e5c60dd0cfb424a0d34afa5b72d 
+Checksum: PASS   Iso: PASS   debian-11.11.0-lxqt             https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-lxqt.iso  eb329355d701a7e72dc2d1aed9ecc725cba238549e1d8ce2a5bea9b18cf1a8036ffb6a6a5234f5b3b97988e7a471753e2a0f9cd510907a090c5a9e01204256d3 
+Checksum: PASS   Iso: PASS   debian-11.11.0-mate             https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-mate.iso  a6342dd49ce4054efdc765265d3e1ba6364f9fa537d2e21c2391bd956a9baea598268f414ebbe73c0c4f497c7a2543a3debe6ab6202c626bdb2827658cf933cf 
+Checksum: PASS   Iso: PASS   debian-11.11.0-xfce             https://cdimage.debian.org/cdimage/archive/11.11.0-live/amd64/iso-hybrid/debian-live-11.11.0-amd64-xfce.iso  e9372d58e4e4fe4dbbae2efec287827bd60ed68ee6fe35e315209cc48567d22a0c5b1382e88cb4adeaaed3c60a23b27eb37f6ddbd88080c65103defd4d2c4d99 
+Checksum: PASS   Iso: PASS   debian-11.11.0-netinst          https://cdimage.debian.org/cdimage/archive/11.11.0/amd64/iso-cd/debian-11.11.0-amd64-netinst.iso  0d3441e9557b6fd7d0ccc3355db20ecb5b047346f7470d735849b5fadd86f87eefb7ea15f0f185945a5a3b79553d9afe8f25d7c27fef24856e2b377cd371032d 
+
+# Time for debian test set: 34 secs, for 27 test/s 
+
+
+
+OS > DEEPIN  @ 16:12 / 16:15:06
+
+## 08/2026  UPDATE and FIX
+
+Checksum: PASS   Iso: PASS   deepin-25.3.0                   https://cdimage.deepin.com/releases/25.3.0/amd64/deepin-desktop-community-25.3.0-amd64.iso  580b40c25ab5c437581db27dbd0fa3157499145e76dfcfefa0ec3c69ff3fe4ef 
+Checksum: PASS   Iso: PASS   deepin-23.1                     https://cdimage.deepin.com/releases/23.1/amd64/deepin-desktop-community-23.1-amd64.iso  9289035fe9fbf0d0c5894b412bcfe86ef79807f061f5ea41a6c93c1d455dceec 
+Checksum: PASS   Iso: PASS   deepin-20.9                     https://cdimage.deepin.com/releases/20.9/deepin-desktop-community-20.9-amd64.iso  da7de4e0314c0eab80c072e3208ef5a051421caf830b02c1a50184c5c52dcb79 
+
+# Time for deepin test set: 4 secs, for 3 test/s 
+
+
+
+OS > DEVARIO  @ 16:12 / 16:15:11
+
+## 11/2026  ADD new (and innovative) distro - worth a look
+
+Checksum: PASS   Iso: PASS   devario-latest                  https://cdn77.seafoam-labs.org/iso/devario-2026.12.18-x86_64.iso  bbb8c8870407692e19b83103ca408c7d7b7288f9a71d9fa35b3175247b7298c2 
+
+# Time for devario test set: 1 secs, for 1 test/s 
+
+
+
+OS > DEVUAN  @ 16:12 / 16:15:13
+
+## 12/2025  FIX and make dynamic - remove hardcoded namings
+
+Checksum: PASS   Iso: PASS   devuan-6.0_Excalibur            https://files.devuan.org/devuan_excalibur/desktop-live/devuan_excalibur_6.1.1_amd64_desktop-live.iso  d0d5fc8d8e0b980ff4ccc9f2653a5d549f3ee227ac4e01f3d194d0ca2fe85886 
+Checksum: PASS   Iso: PASS   devuan-5.0_Daedalus             https://files.devuan.org/devuan_daedalus/desktop-live/devuan_daedalus_5.0.0_amd64_desktop-live.iso  87b9fec4d1e0cc9872c0f3fead82bfe03dc38af1f564ea43a1f7386414c2bdf8 
+Checksum: PASS   Iso: PASS   devuan-4.0_Chimaera             https://files.devuan.org/devuan_chimaera/desktop-live/devuan_chimaera_4.0.3_amd64_desktop-live.iso  f89ac418a70d05a77d0189e938b376ea13d0da19419cec1226306daf084df06c 
+
+# Time for devuan test set: 4 secs, for 3 test/s 
+
+
+
+OS > DRAGONFLYBSD  @ 16:12 / 16:15:18
+
+## 06/2025 REDUCED release count - over 20 is too many, and 10/2026 improve and FIX the grep
+
+Checksum: PASS   Iso: PASS   dragonflybsd-6.4.2              http://mirror-master.dragonflybsd.org/iso-images/dfly-x86_64-6.4.2_REL.iso.bz2  906095312c4a4ac0577fb91d5eb87033 
+Checksum: PASS   Iso: PASS   dragonflybsd-6.4.1              http://mirror-master.dragonflybsd.org/iso-images/dfly-x86_64-6.4.1_REL.iso.bz2  fb47aa23196c12186bb5eae8eee55751 
+Checksum: PASS   Iso: PASS   dragonflybsd-6.4.0              http://mirror-master.dragonflybsd.org/iso-images/dfly-x86_64-6.4.0_REL.iso.bz2  5dbf894d9120664a675030c475f25040 
+Checksum: PASS   Iso: PASS   dragonflybsd-6.2.2              http://mirror-master.dragonflybsd.org/iso-images/dfly-x86_64-6.2.2_REL.iso.bz2  b391a29c8e9c1cc33f2441ff1f0d98a0 
+Checksum: PASS   Iso: PASS   dragonflybsd-6.2.1              http://mirror-master.dragonflybsd.org/iso-images/dfly-x86_64-6.2.1_REL.iso.bz2  6c51bf2b28b9f05f364590a50b1b423f 
+
+# Time for dragonflybsd test set: 9 secs, for 5 test/s 
+
+
+
+OS > EASYOS  @ 16:12 / 16:15:28
+
+## 06/2025  FIX Easy OS release list
+
+Checksum: n/a    Iso: PASS   easyos-5.9                      https://distro.ibiblio.org/easyos/amd64/releases/kirkstone/2025/5.9/easy-5.9-amd64.img   
+Checksum: n/a    Iso: PASS   easyos-5.8.5                    https://distro.ibiblio.org/easyos/amd64/releases/kirkstone/2025/5.8.5/easy-5.8.5-amd64.img   
+
+# Time for easyos test set: 6 secs, for 2 test/s 
+
+
+
+OS > EDUBUNTU  @ 16:12 / 16:15:35
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   edubuntu-24.04                  https://cdimage.ubuntu.com/edubuntu/releases/24.04/release/edubuntu-24.04.5-desktop-amd64.iso  406308c9992a6796a0fc99b74f415a626da7dbb0c14d4447f2d4b547b9857be0 
+Checksum: PASS   Iso: PASS   edubuntu-26.04                  https://cdimage.ubuntu.com/edubuntu/releases/26.04/release/edubuntu-26.04.1-desktop-amd64.iso  1bd6aa9285b4b0f15af69b281c35513305506a7743a6cb32bc22528856b694e2 
+Checksum: PASS   Iso: PASS   edubuntu-26.10                  https://cdimage.ubuntu.com/edubuntu/releases/26.10/release/edubuntu-26.10-desktop-amd64.iso  7e594a5f5dd9d55c34b90baa1069e1c3b633feaac51476733acd50f1953b650d 
+Checksum: PASS   Iso: PASS   edubuntu-daily-live             http://cdimage.ubuntu.com/edubuntu/tenacious/daily-live/current/tenacious-desktop-amd64.iso  fb6450ece04809aa6e401fd41953b38b0345d52504f371386726d255b2df7057 
+
+# Time for edubuntu test set: 3 secs, for 4 test/s 
+
+
+
+OS > ELEMENTARY  @ 16:12 / 16:15:39
+
+## 01/2026 made DYNAMIC and 10/2026 UPDATED for new servers and the base64 naming changes
+
+Checksum: PASS   Iso: PASS   elementary-latest               https://dl.elementaryos.org/MTc5NzY5MzMzOQ==/elementaryos-8.1-stable-amd64.20260219.iso  bda93040d08c05911fb159f8150bf8f4ef2db6567ef6e2acd197cb6f395d3446 
+
+# Time for elementary test set: 1 secs, for 1 test/s 
+
+
+
+OS > ENDEAVOUROS  @ 16:12 / 16:15:41
+
+## 04/2025 made DYNAMIC
+
+Checksum: PASS   Iso: PASS   endeavouros-2026.08.15          https://mirror.alpix.eu/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso  3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa 
+Checksum: n/a    Iso: PASS   endeavouros-2026.04.27          https://mirror.alpix.eu/endeavouros/iso/EndeavourOS_Titan-Neo-2026.04.27.iso   
+Checksum: n/a    Iso: PASS   endeavouros-2026.03.06          https://mirror.alpix.eu/endeavouros/iso/EndeavourOS_Titan-2026.03.06.iso   
+Checksum: PASS   Iso: PASS   endeavouros-2026.01.12          https://mirror.alpix.eu/endeavouros/iso/EndeavourOS_Ganymede-Neo-2026.01.12.iso  4019bfc0175a52316f4e4455b7f78064e7140f3fafc839d3add37d0c20469a6ab3a353f20bfbb1f1a75d2f0e30bd161c95f1d80c76c8995fc674b0b9ec6da4c3 
+
+# Time for endeavouros test set: 5 secs, for 4 test/s 
+
+
+
+OS > ENDLESS  @ 16:12 / 16:15:47
+
+Checksum: n/a    Iso: PASS   endless-6.0.4-base              https://images-dl.endlessm.com/release/6.0.4/eos-amd64-amd64/base/eos-eos6.0-amd64-amd64.241023-183516.base.iso   
+Checksum: n/a    Iso: PASS   endless-6.0.4-en                https://images-dl.endlessm.com/release/6.0.4/eos-amd64-amd64/en/eos-eos6.0-amd64-amd64.241023-200926.en.iso   
+Checksum: n/a    Iso: PASS   endless-6.0.4-fr                https://images-dl.endlessm.com/release/6.0.4/eos-amd64-amd64/fr/eos-eos6.0-amd64-amd64.241023-191212.fr.iso   
+Checksum: n/a    Iso: PASS   endless-6.0.4-pt_BR             https://images-dl.endlessm.com/release/6.0.4/eos-amd64-amd64/pt_BR/eos-eos6.0-amd64-amd64.241023-191427.pt_BR.iso   
+Checksum: n/a    Iso: PASS   endless-6.0.4-es                https://images-dl.endlessm.com/release/6.0.4/eos-amd64-amd64/es/eos-eos6.0-amd64-amd64.241023-184649.es.iso   
+
+# Time for endless test set: 8 secs, for 5 test/s 
+
+
+
+OS > FEDORA  @ 16:12 / 16:15:56
+
+## 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
+    # Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
+
+Checksum: n/a    Iso: PASS   fedora-rawhide-Budgie-Live      https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-Budgie-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-BudgieAtomic-In  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Budgie-Atomic/x86_64/iso/Fedora-BudgieAtomic-Installer-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-Cinnamon-Live    https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-Cinnamon-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-COSMIC-Live      https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-COSMIC-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-CosmicAtomic-In  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/COSMIC-Atomic/x86_64/iso/Fedora-CosmicAtomic-Installer-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-i3-Live          https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-i3-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-KDE-Desktop-Liv  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/KDE/x86_64/iso/Fedora-KDE-Desktop-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-KDE-Mobile-Live  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-KDE-Mobile-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-Kinoite-Install  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Kinoite/x86_64/iso/Fedora-Kinoite-Installer-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-LXDE-Live        https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-LXDE-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-LXQt-Live        https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-LXQt-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-MATE_Compiz-Liv  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-MATE_Compiz-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-MiracleWM-Live   https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-MiracleWM-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-Silverblue-Inst  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Silverblue/x86_64/iso/Fedora-Silverblue-Installer-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-Sway-Live        https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-Sway-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-SwayAtomic-Inst  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Sway-Atomic/x86_64/iso/Fedora-SwayAtomic-Installer-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-Workstation-Liv  https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Workstation/x86_64/iso/Fedora-Workstation-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: n/a    Iso: PASS   fedora-rawhide-Xfce-Live        https://kojipkgs.fedoraproject.org/compose/rawhide/Fedora-Rawhide-20261219.n.0/compose/Spins/x86_64/iso/Fedora-Xfce-Live-Rawhide-20261219.n.0.x86_64.iso   
+Checksum: PASS   Iso: PASS   fedora-45-Budgie                https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Budgie-Live-45-1.4.x86_64.iso  c91160f7d0d6ccd82faa6b8d96bd2e2dbc3ceec9ceabeee1a86ed1e243089375 
+Checksum: PASS   Iso: PASS   fedora-45-Budgie-Atomic         https://download.fedoraproject.org/pub/fedora/linux/releases/45/Budgie-Atomic/x86_64/iso/Fedora-BudgieAtomic-Installer-45-1.4.x86_64.iso  fd14c285d55aee2cfb5d3204318b326fc3edc940eec80ca2fd8892a3c22b46d1 
+Checksum: PASS   Iso: PASS   fedora-45-COSMIC                https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-COSMIC-Live-45-1.4.x86_64.iso  3b3a9d4537b089b9c5f56e9691b65cf1a32398d38366e58499e45d1f50719f84 
+Checksum: PASS   Iso: PASS   fedora-45-COSMIC-Atomic         https://download.fedoraproject.org/pub/fedora/linux/releases/45/COSMIC-Atomic/x86_64/iso/Fedora-CosmicAtomic-Installer-45-1.4.x86_64.iso  a8c0aecb9debfa7273c94c05bc36d75f73751ea203e3f8c5eff7fb355a18980e 
+Checksum: PASS   Iso: PASS   fedora-45-Cinnamon              https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Cinnamon-Live-45-1.4.x86_64.iso  3916445a58bcc66f82851acbd6a689708c3be5fad7120183e94b864f838ffdd5 
+Checksum: PASS   Iso: PASS   fedora-45-KDE                   https://download.fedoraproject.org/pub/fedora/linux/releases/45/KDE/x86_64/iso/Fedora-KDE-Desktop-Live-45-1.4.x86_64.iso  79703d9f3b21a4f7873f2874ec129d6511cb00a08532d8f9b36daacaa96e97a5 
+Checksum: PASS   Iso: PASS   fedora-45-KDE_Mobile            https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-KDE-Mobile-Live-45-1.4.x86_64.iso  5ca0f654993ac86fab58f59eebde58d27353f11eb0c7ae28a9ff9e7339e53785 
+Checksum: PASS   Iso: PASS   fedora-45-Kinoite               https://download.fedoraproject.org/pub/fedora/linux/releases/45/Kinoite/x86_64/iso/Fedora-Kinoite-Installer-45-1.4.x86_64.iso  85a5fb08291c79d33b074126e9f7f2a8e79730a0782903bb590e8f8b4cf881e5 
+Checksum: PASS   Iso: PASS   fedora-45-LXDE                  https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-LXDE-Live-45-1.4.x86_64.iso  bbedd8f300f566f15805b0ef4209272a1a1c88327da65355d28a6e81381db834 
+Checksum: PASS   Iso: PASS   fedora-45-LXQt                  https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-LXQt-Live-45-1.4.x86_64.iso  132d8519235fdc8e8d95aeb0b1a04fd329dc26ba49fae5d88ca393838d40b6cc 
+Checksum: PASS   Iso: PASS   fedora-45-Mate                  https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-MATE_Compiz-Live-45-1.4.x86_64.iso  f7526aca2874e32783f83bca839c37d591f6f216a3101964a6dc416fa5eb2193 
+Checksum: PASS   Iso: PASS   fedora-45-MiracleWM             https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-MiracleWM-Live-45-1.4.x86_64.iso  f059aa2878618643fe51f09de53cffd81f8797b5ea7bd4aae265bafc541ba344 
+Checksum: PASS   Iso: PASS   fedora-45-Server                https://download.fedoraproject.org/pub/fedora/linux/releases/45/Server/x86_64/iso/Fedora-Server-dvd-x86_64-45-1.4.iso  fcc0f623708ddbd7656df152510ba018bad618bfc99879e73809255fb11a48ff 
+Checksum: PASS   Iso: PASS   fedora-45-Silverblue            https://download.fedoraproject.org/pub/fedora/linux/releases/45/Silverblue/x86_64/iso/Fedora-Silverblue-Installer-45-1.4.x86_64.iso  cd221b750b4b74b3d559880bfa37df495d2154cdb9733ff5878f3b4a88032568 
+Checksum: PASS   Iso: PASS   fedora-45-Sway                  https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Sway-Live-45-1.4.x86_64.iso  41b26951ea25552ec68bc4c5b730da6d20d0803db31974cffc3b9424ab717351 
+Checksum: PASS   Iso: PASS   fedora-45-Sway-Atomic           https://download.fedoraproject.org/pub/fedora/linux/releases/45/Sway-Atomic/x86_64/iso/Fedora-SwayAtomic-Installer-45-1.4.x86_64.iso  47290a162cef8feaba7c8cd22dd7507cb473a7bbf8ee17dd3e1b1e8217195e33 
+Checksum: PASS   Iso: PASS   fedora-45-Workstation           https://download.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-Live-45-1.4.x86_64.iso  68338c6bfe4f0d64151f2e47efe9f44a8855ad05b460e56b844fb3fa2c9a3beb 
+Checksum: PASS   Iso: PASS   fedora-45-Xfce                  https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Xfce-Live-45-1.4.x86_64.iso  66e695a5b1f4203822af220e30152c1e4837d640a3aabd51ac41c6ef2cb9180c 
+Checksum: PASS   Iso: PASS   fedora-45-i3                    https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-i3-Live-45-1.4.x86_64.iso  1eb553e22dc4c92f72d7d5ecebd213a80adbe400c5c4713a425f0a0a6e79b0e9 
+Checksum: PASS   Iso: PASS   fedora-44-Budgie                https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-Budgie-Live-44-1.7.x86_64.iso  b6298c8a99530b8a923f43b2bf6fa89065465dee9a00cb6952b10eea45f43592 
+Checksum: PASS   Iso: PASS   fedora-44-COSMIC                https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-COSMIC-Live-44-1.7.x86_64.iso  86ed49a1f0c32ab3e19846b692b0a1b35fa827154069f32b1ec0e08d42bb20e6 
+Checksum: PASS   Iso: PASS   fedora-44-COSMIC-Atomic         https://download.fedoraproject.org/pub/fedora/linux/releases/44/COSMIC-Atomic/x86_64/iso/Fedora-COSMIC-Atomic-ostree-x86_64-44-1.7.iso  c1404826dc878708870c9d7aeb2071fc197793cb03f83f4cfeb6b0baaf875f17 
+Checksum: PASS   Iso: PASS   fedora-44-Cinnamon              https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-Cinnamon-Live-44-1.7.x86_64.iso  fa2dc8d20357d0bd4443b724617498802d3ed772e2f154d3d3690e711595a74b 
+Checksum: PASS   Iso: PASS   fedora-44-KDE                   https://download.fedoraproject.org/pub/fedora/linux/releases/44/KDE/x86_64/iso/Fedora-KDE-Desktop-Live-44-1.7.x86_64.iso  c8295961d4c41adbf785a31a17c21a971d3b7415fda72dcad0c11c49577bf03a 
+Checksum: PASS   Iso: PASS   fedora-44-KDE_Mobile            https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-KDE-Mobile-Live-44-1.7.x86_64.iso  7df24a9e8e9cd82ecd8ca0cbd0ca4cf3bd58fb796430f9ed97216bba8ddfc949 
+Checksum: PASS   Iso: PASS   fedora-44-Kinoite               https://download.fedoraproject.org/pub/fedora/linux/releases/44/Kinoite/x86_64/iso/Fedora-Kinoite-ostree-x86_64-44-1.7.iso  4a944312b4e861ab625fd9786957174ef122a8a406bbb54caba7665e0d9f0e92 
+Checksum: PASS   Iso: PASS   fedora-44-LXDE                  https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-LXDE-Live-44-1.7.x86_64.iso  b30d73a6f687790cd4b43c8910db99d5c93f557d45b91306b356d633f77a1c4a 
+Checksum: PASS   Iso: PASS   fedora-44-LXQt                  https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-LXQt-Live-44-1.7.x86_64.iso  019c11c72df9f4fb47b1524c9d55541c09f7658d54507bc30197729bcd5f7245 
+Checksum: PASS   Iso: PASS   fedora-44-Mate                  https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-MATE_Compiz-Live-44-1.7.x86_64.iso  fe868ae4e85494c9d6c1be0dca69fb4d8b8b4fce657563731ecea21c6ff909bf 
+Checksum: PASS   Iso: PASS   fedora-44-MiracleWM             https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-MiracleWM-Live-44-1.7.x86_64.iso  639bcd27619b79b10eef689956d084129af1650055b2fa9a003609a134801349 
+Checksum: PASS   Iso: PASS   fedora-44-Onyx                  https://download.fedoraproject.org/pub/fedora/linux/releases/44/Onyx/x86_64/iso/Fedora-Onyx-ostree-x86_64-44-1.7.iso  d2bb77c78a80900fe59b8ae5f48c0f940c584cf43b83ef40bf548494c23a836d 
+Checksum: PASS   Iso: PASS   fedora-44-Sericea               https://download.fedoraproject.org/pub/fedora/linux/releases/44/Sericea/x86_64/iso/Fedora-Sericea-ostree-x86_64-44-1.7.iso  acc7de2abc966a3a934a2aaff77f0dec76a2550019b0183bd0be001e3160cdf0 
+Checksum: PASS   Iso: PASS   fedora-44-Server                https://download.fedoraproject.org/pub/fedora/linux/releases/44/Server/x86_64/iso/Fedora-Server-dvd-x86_64-44-1.7.iso  85837793bfa36db6bc709b4cecd2ec116951b87d9c53c3d95eb2fac8dcf7cf1f 
+Checksum: PASS   Iso: PASS   fedora-44-Silverblue            https://download.fedoraproject.org/pub/fedora/linux/releases/44/Silverblue/x86_64/iso/Fedora-Silverblue-ostree-x86_64-44-1.7.iso  9ccec9b075a0a4358a7209b2667156aaeeec3a6a3c8d71cada45b57fca9b4682 
+Checksum: PASS   Iso: PASS   fedora-44-Sway                  https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-Sway-Live-44-1.7.x86_64.iso  d18c6e88661ebf86f99cf939b804c7ad51fdcb4f591f6c732e027d2a418b1f05 
+Checksum: PASS   Iso: PASS   fedora-44-Workstation           https://download.fedoraproject.org/pub/fedora/linux/releases/44/Workstation/x86_64/iso/Fedora-Workstation-Live-44-1.7.x86_64.iso  1620295f6a00c27c3208f0c00b8ece4eab1ec69b9002152d97488bf26a426ddf 
+Checksum: PASS   Iso: PASS   fedora-44-Xfce                  https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-Xfce-Live-44-1.7.x86_64.iso  55ea8cb52ac16e62f436e37f9fdb4e978d7b9f75814a9d42e8b69d05e3b496ad 
+Checksum: PASS   Iso: PASS   fedora-44-i3                    https://download.fedoraproject.org/pub/fedora/linux/releases/44/Spins/x86_64/iso/Fedora-i3-Live-44-1.7.x86_64.iso  f2647f8604e0be0cacc70a2725a99764bd4af4f22fabe4304f6817e246e80964 
+Checksum: PASS   Iso: PASS   fedora-43-Budgie                https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-Budgie-Live-43-1.6.x86_64.iso  8fb077e4e49c7cd7407e8d4048fc9f45863802c40a1c0aadd5693085942e69f0 
+Checksum: PASS   Iso: PASS   fedora-43-COSMIC                https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-COSMIC-Live-43-1.6.x86_64.iso  8cbaacf3ebd6c1da19c01811bbec6f7d4ab9491141634bfa6870ee96ea313e2a 
+Checksum: PASS   Iso: PASS   fedora-43-COSMIC-Atomic         https://download.fedoraproject.org/pub/fedora/linux/releases/43/COSMIC-Atomic/x86_64/iso/Fedora-COSMIC-Atomic-ostree-x86_64-43-1.6.iso  bead8ab21efa8dcfbef509319d6263b79d52ce2a3f0aae81cd40fa0b77a9c33b 
+Checksum: PASS   Iso: PASS   fedora-43-Cinnamon              https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-Cinnamon-Live-x86_64-43-1.6.iso  01baf0238638a3665a2522d6675f0b54730abfc2933ba8a3f5211df54bb536e5 
+Checksum: PASS   Iso: PASS   fedora-43-KDE                   https://download.fedoraproject.org/pub/fedora/linux/releases/43/KDE/x86_64/iso/Fedora-KDE-Desktop-Live-43-1.6.x86_64.iso  181fe3e265fb5850c929f5afb7bdca91bb433b570ef39ece4a7076187435fdab 
+Checksum: PASS   Iso: PASS   fedora-43-KDE_Mobile            https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-KDE-Mobile-Live-43-1.6.x86_64.iso  ffe8c38a9f1316e1664bde3743c4366c03db7df52a36aaafeaca9c54e46b0ae2 
+Checksum: PASS   Iso: PASS   fedora-43-Kinoite               https://download.fedoraproject.org/pub/fedora/linux/releases/43/Kinoite/x86_64/iso/Fedora-Kinoite-ostree-x86_64-43-1.6.iso  7c792ab7ab4a184d0d560cf5c2fc3480cdcadbb69f2b8a1d0999447a8f8062b6 
+Checksum: PASS   Iso: PASS   fedora-43-LXDE                  https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-LXDE-Live-x86_64-43-1.6.iso  e87314f67697a89a8b12cfbb94ec79d6b43efa424dc2c9bb463479f2be341710 
+Checksum: PASS   Iso: PASS   fedora-43-LXQt                  https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-LXQt-Live-43-1.6.x86_64.iso  81187a6fd43e5afd1d4fa3db7aee81b49b8c48f4ea4f247f1c7ffaeb2c8d17df 
+Checksum: PASS   Iso: PASS   fedora-43-Mate                  https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-MATE_Compiz-Live-x86_64-43-1.6.iso  4889d9362143a96f29cfc2edc94565853329d99e3689c9b07789eab06a8b1ad3 
+Checksum: PASS   Iso: PASS   fedora-43-MiracleWM             https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-MiracleWM-Live-43-1.6.x86_64.iso  c736ebeafa024b4f56bba86b1ecd879e06513db4d132099f50f50223d8e53279 
+Checksum: PASS   Iso: PASS   fedora-43-Onyx                  https://download.fedoraproject.org/pub/fedora/linux/releases/43/Onyx/x86_64/iso/Fedora-Onyx-ostree-x86_64-43-1.6.iso  8bb47942c25d210ea3342ba846480167c03dc673c686d0caca2f9fbb1e677d81 
+Checksum: PASS   Iso: PASS   fedora-43-Sericea               https://download.fedoraproject.org/pub/fedora/linux/releases/43/Sericea/x86_64/iso/Fedora-Sericea-ostree-x86_64-43-1.6.iso  c3edc2a63dbf4bfb1d09d3929df2c803989065a3b3bc5d2c3a2dbbbbf6ae0505 
+Checksum: PASS   Iso: PASS   fedora-43-Server                https://download.fedoraproject.org/pub/fedora/linux/releases/43/Server/x86_64/iso/Fedora-Server-dvd-x86_64-43-1.6.iso  aca06983bef83da9b43144c1a2ff4c8483e4745167c17f53725c16a16742e643 
+Checksum: PASS   Iso: PASS   fedora-43-Silverblue            https://download.fedoraproject.org/pub/fedora/linux/releases/43/Silverblue/x86_64/iso/Fedora-Silverblue-ostree-x86_64-43-1.6.iso  d0d84ba4a857faab545f0f5a42ecb239d565bd03518daf39fb3fe0608007cdaa 
+Checksum: PASS   Iso: PASS   fedora-43-Sway                  https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-Sway-Live-x86_64-43-1.6.iso  41d08d2e5b99a9f255eddc9aa7c310fea5436de1cc90085e57f5520c937d8bd6 
+Checksum: PASS   Iso: PASS   fedora-43-Workstation           https://download.fedoraproject.org/pub/fedora/linux/releases/43/Workstation/x86_64/iso/Fedora-Workstation-Live-43-1.6.x86_64.iso  2a4a16c009244eb5ab2198700eb04103793b62407e8596f30a3e0cc8ac294d77 
+Checksum: PASS   Iso: PASS   fedora-43-Xfce                  https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-Xfce-Live-43-1.6.x86_64.iso  81dff1b667055b81707dd419f418422213464c094499673cfefd54a8aa6561e1 
+Checksum: PASS   Iso: PASS   fedora-43-i3                    https://download.fedoraproject.org/pub/fedora/linux/releases/43/Spins/x86_64/iso/Fedora-i3-Live-43-1.6.x86_64.iso  c3b8ae5b03e2407d354e1123da0eac9ddf423914a35a0a32d6dc4fc8a8219f84 
+
+# Time for fedora test set: 84 secs, for 75 test/s 
+
+
+
+OS > FREEBSD  @ 16:12 / 16:17:21
+
+Checksum: PASS   Iso: PASS   freebsd-15.2-disc1              https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.2/FreeBSD-15.2-RELEASE-amd64-disc1.iso  ca434b4ab155ac8d68938ef19bcbbda18041dd7b67e3c9ce2ffa5ac2d5185b7a 
+Checksum: PASS   Iso: PASS   freebsd-15.2-dvd1               https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.2/FreeBSD-15.2-RELEASE-amd64-dvd1.iso  224d357070e6053642c089ac040ec11c0ba7c501851004b3cdb936b0a84ea61a 
+Checksum: PASS   Iso: PASS   freebsd-15.1-disc1              https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-disc1.iso  fa27646f05a1440fd26ffbb85e06a50bc86e128242a4e9cb7bb3ea76e1aa5fd9 
+Checksum: PASS   Iso: PASS   freebsd-15.1-dvd1               https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-dvd1.iso  027504262c65e096d78bd345d74905a8a7216bbb3c6155d55634ae8328f76c5d 
+Checksum: PASS   Iso: PASS   freebsd-15.0-disc1              https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.0/FreeBSD-15.0-RELEASE-amd64-disc1.iso  cc73a14d4b1cfada880b78deb0b94ae0f439167418c32a6708f68f79563cb50c 
+Checksum: PASS   Iso: PASS   freebsd-15.0-dvd1               https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.0/FreeBSD-15.0-RELEASE-amd64-dvd1.iso  8cf8e03d8df16401fd5a507480a3270091aa30b59ecf79a9989f102338e359aa 
+Checksum: PASS   Iso: PASS   freebsd-14.5-disc1              https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/14.5/FreeBSD-14.5-RELEASE-amd64-disc1.iso  a7f360c8dbd4727a8d3213ac85f6eb9b51ee4ed2577a2c31aaebbcae3d921d56 
+Checksum: PASS   Iso: PASS   freebsd-14.5-dvd1               https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/14.5/FreeBSD-14.5-RELEASE-amd64-dvd1.iso  bda03fd9fe0cb09f19043d47a2686deacd495bd43fd620c6033ada3279f731e7 
+Checksum: PASS   Iso: PASS   freebsd-14.4-disc1              https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/14.4/FreeBSD-14.4-RELEASE-amd64-disc1.iso  ade3d84e77fc601d1207ced8d6dd8952c3fb7685afa3cf6b6b44d76ed94b2d8e 
+Checksum: PASS   Iso: PASS   freebsd-14.4-dvd1               https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/14.4/FreeBSD-14.4-RELEASE-amd64-dvd1.iso  953814f2a4dcfc32958902f3b1f30cf34b5ab872f405668793491481abfd177e 
+
+# Time for freebsd test set: 9 secs, for 10 test/s 
+
+
+
+OS > FREEDOS  @ 16:12 / 16:17:30
+
+## 10/2026  FIXED, UPDATED and made dynamic
+
+Checksum: PASS   Iso: PASS   freedos-latest                  https://download.freedos.org/1.4/FD14-LiveCD.zip  2020ff6bb681967fd6eff8f51ad2e5cd5ab4421165948cef4246e4f7fcaf6339 
+
+# Time for freedos test set: 3 secs, for 1 test/s 
+
+
+
+OS > GARUDA  @ 16:12 / 16:17:33
+
+Checksum: PASS   Iso: PASS   garuda-latest-cinnamon          https://iso.builds.garudalinux.org/iso/latest/garuda/cinnamon/latest.iso  41bc490bc1d7cdee8be49d16f0d1fa8ae7f449157da0ed38ab1637068ed21d47 
+Checksum: PASS   Iso: PASS   garuda-latest-dr460nized        https://iso.builds.garudalinux.org/iso/latest/garuda/dr460nized/latest.iso  3dac6b04225fe9577ea0143a1c712e13316dff26985c2c4417f8c5e4af77f7f7 
+Checksum: PASS   Iso: PASS   garuda-latest-dr460nized-gamin  https://iso.builds.garudalinux.org/iso/latest/garuda/dr460nized-gaming/latest.iso  d40fabba6edf25c17001ccd84e66c2f7a6449156e70b0c36431d6995a6caeb11 
+Checksum: PASS   Iso: PASS   garuda-latest-gnome             https://iso.builds.garudalinux.org/iso/latest/garuda/gnome/latest.iso  3660d518955494589d1bbedf0832a3ad3372dcbc658bd605c947f033430d2521 
+Checksum: PASS   Iso: PASS   garuda-latest-hyprland          https://iso.builds.garudalinux.org/iso/latest/garuda/hyprland/latest.iso  d5e18231e8e21ba55b4861d34c850c4d9facdf5d3411c3f8b1dda7afef819d42 
+Checksum: PASS   Iso: PASS   garuda-latest-i3                https://iso.builds.garudalinux.org/iso/latest/garuda/i3/latest.iso  e02954e639fa14fbbd47f3a84690853163a62907df5b7e2498e592727bf15c5a 
+Checksum: PASS   Iso: PASS   garuda-latest-kde-lite          https://iso.builds.garudalinux.org/iso/latest/garuda/kde-lite/latest.iso  686b69d506bcfa105cd09b873e6e6e5b7b5b5a45a72c7ed974f4999d5e682764 
+Checksum: PASS   Iso: PASS   garuda-latest-mokka             https://iso.builds.garudalinux.org/iso/latest/garuda/mokka/latest.iso  1cdfc50f5ffe87d1a294763270e802cb388a510b7fc3365c4a46fb3022e25923 
+Checksum: PASS   Iso: PASS   garuda-latest-sway              https://iso.builds.garudalinux.org/iso/latest/garuda/sway/latest.iso  59e069c699b0b495f0bb0d7f9458d9552c0cd8e4c62e22111313e393adb4530d 
+Checksum: PASS   Iso: PASS   garuda-latest-xfce              https://iso.builds.garudalinux.org/iso/latest/garuda/xfce/latest.iso  97003774eea38a11561120f43dd238023628d2c5d4f7447fa9f2c01dbd48f949 
+
+# Time for garuda test set: 11 secs, for 10 test/s 
+
+
+
+OS > GENTOO  @ 16:12 / 16:17:44
+
+## 08/2026  FIXED and UPDATED to new CDN
+
+Checksum: PASS   Iso: PASS   gentoo-latest-minimal           https://distfiles-cdn-origin.gentoo.org/releases/amd64/autobuilds/current-install-amd64-minimal/install-amd64-minimal-20261217T134558Z.iso  c785ee6454deaa93165499bd65b18a3f78c73ae0b1ffa85782174102db071ca1 
+Checksum: PASS   Iso: PASS   gentoo-latest-livegui           https://distfiles-cdn-origin.gentoo.org/releases/amd64/autobuilds/current-livegui-amd64/livegui-amd64-20261217T134558Z.iso  c319ee15ce81ea78d7d7c9cba444d5bca5e0b60bccb960da67887d3e117bf47e 
+
+# Time for gentoo test set: 6 secs, for 2 test/s 
+
+
+
+OS > GHOSTBSD  @ 16:12 / 16:17:50
+
+Checksum: PASS   Iso: PASS   ghostbsd-26.3.R15.1p6-mate      https://download.ghostbsd.org/releases/amd64/26.3.R15.1p6/GhostBSD-26.3.R15.1p6.iso  2d1b46e7d0d9339ef04d2ee386783a2431f43eecb873b8f11b7109a43c577f7f 
+Checksum: PASS   Iso: PASS   ghostbsd-26.3.R15.1p6-xfce      https://download.ghostbsd.org/releases/amd64/26.3.R15.1p6/GhostBSD-26.3.R15.1p6-XFCE.iso  0852ad540f595b6c45306446236e253921d4a2720bb21c75a31e55c37f99afc0 
+Checksum: PASS   Iso: PASS   ghostbsd-26.2-R15.1p6-mate      https://download.ghostbsd.org/releases/amd64/26.2-R15.1p6/GhostBSD-26.2-R15.1p6.iso  477ff4c7f042ec7e5a6fe5c2b8894b6b805b14738c2d086e9b0163ba6034cff9 
+Checksum: PASS   Iso: PASS   ghostbsd-26.2-R15.1p6-xfce      https://download.ghostbsd.org/releases/amd64/26.2-R15.1p6/GhostBSD-26.2-R15.1p6-XFCE.iso  b7de4847ab88a931e7cab9174e3930d66bb07f53e105a848129da448c8b8e1b9 
+Checksum: PASS   Iso: PASS   ghostbsd-26.1-R15.0p2-mate      https://download.ghostbsd.org/releases/amd64/26.1-R15.0p2/GhostBSD-26.1-R15.0p2.iso  ff6c4df357df412d3b0c87e054204682b7c13e0cb90bcf61dcda58528a4f948e 
+Checksum: PASS   Iso: PASS   ghostbsd-26.1-R15.0p2-xfce      https://download.ghostbsd.org/releases/amd64/26.1-R15.0p2/GhostBSD-26.1-R15.0p2-XFCE.iso  adbcd94f43b88e68beaf9ad70ee16345c2114aaaed368585e0bf2dfc41f339f5 
+
+# Time for ghostbsd test set: 9 secs, for 6 test/s 
+
+
+
+OS > GNOMEOS  @ 16:12 / 16:17:59
+
+## 07/2025 FIXED and UPDATED  @ 12/2026 changed to new 'stable preview' and 'nightly' format
+#  Download site is now GUI access only. Checksums, dates and technical data are now fully hidden ...
+
+Checksum: n/a    Iso: PASS   gnomeos-latest-stable           https://os.gnome.org/download/stable/51/gnome_os_x86_64.iso   
+Checksum: n/a    Iso: PASS   gnomeos-nightly                 https://os.gnome.org/download/latest/gnome_os_nightly_x86_64.iso   
+
+# Time for gnomeos test set: 4 secs, for 2 test/s 
+
+
+
+OS > GUIX  @ 16:12 / 16:18:04
+
+## 07/2025  FIXED url and made dynamic (but no hash available)
+
+Checksum: n/a    Iso: PASS   guix-1.5.0                      https://ftpmirror.gnu.org/gnu/guix/guix-system-install-1.5.0.x86_64-linux.iso   
+Checksum: n/a    Iso: PASS   guix-1.4.0                      https://ftpmirror.gnu.org/gnu/guix/guix-system-install-1.4.0.x86_64-linux.iso   
+
+# Time for guix test set: 6 secs, for 2 test/s 
+
+
+
+OS > HAIKU  @ 16:12 / 16:18:10
+
+Checksum: PASS   Iso: PASS   haiku-r1beta5-x86_64            http://mirror.rit.edu/haiku/r1beta5/haiku-r1beta5-x86_64-anyboot.iso  22ae312a38e98083718b6984186e753d15806bd6ea44542144fdcef42c4dcb69 
+Checksum: PASS   Iso: PASS   haiku-r1beta5-x86_gcc2h         http://mirror.rit.edu/haiku/r1beta5/haiku-r1beta5-x86_gcc2h-anyboot.iso  bd6d5015ce1d94ab2c3fa2f4f685491249938bde9acc55345f76098eb2ea424f 
+Checksum: PASS   Iso: PASS   haiku-r1beta4-x86_64            http://mirror.rit.edu/haiku/r1beta4/haiku-r1beta4-x86_64-anyboot.iso  6e4b33045a0c36efb2b8fe758ef3550bf87298a0c5a7c2fbdf4b155e19397ac7 
+Checksum: PASS   Iso: PASS   haiku-r1beta4-x86_gcc2h         http://mirror.rit.edu/haiku/r1beta4/haiku-r1beta4-x86_gcc2h-anyboot.iso  c184e609a6c0021f9acd2df9fc111c2e12d01107d01f943fbea66c936b063f88 
+Checksum: PASS   Iso: PASS   haiku-r1beta3-x86_64            http://mirror.rit.edu/haiku/r1beta3/haiku-r1beta3-x86_64-anyboot.iso  33c8b58c4bd3d6479554afbd3a9b08709c8f8086e98ad339b866722e9bb1e820 
+Checksum: PASS   Iso: PASS   haiku-r1beta3-x86_gcc2h         http://mirror.rit.edu/haiku/r1beta3/haiku-r1beta3-x86_gcc2h-anyboot.iso  596ac2fb89d66c18d654b33f95cb440c0de2237941933ab893a09412e641c498 
+
+# Time for haiku test set: 7 secs, for 6 test/s 
+
+
+
+OS > KALI  @ 16:12 / 16:18:18
+
+Checksum: PASS   Iso: PASS   kali-current                    https://cdimage.kali.org/current/kali-linux-2026.3-installer-amd64.iso  db9cbed33edb45727d16911813c2434fcd1419585007884153be22a03b30ec2f 
+Checksum: PASS   Iso: PASS   kali-kali-weekly                https://cdimage.kali.org/kali-weekly/kali-linux-2026-W50-installer-amd64.iso  9fc726efde1f8641e8dd45f842519c6f9d23f72447cefc399e1da0ce32fe572d 
+
+# Time for kali test set: 4 secs, for 2 test/s 
+
+
+
+OS > KDE-LINUX  @ 16:12 / 16:18:23
+
+## 11/2026 ADD new distro to qGet list ...
+
+Checksum: PASS   Iso: PASS   kde-linux-testing               https://kde-linux-images.s3.kde.org/testing/kde-linux_202612191159.iso  e1df1f09cfe0cdcad1dd0ea4e0747b3ea62f2705b27a22559740f1bef6e3643d 
+
+# Time for kde-linux test set: 1 secs, for 1 test/s 
+
+
+
+OS > KDENEON  @ 16:12 / 16:18:25
+
+## FIXED iso url, UPDATED releases 08/2026, updated folder naming 10/2026
+
+Checksum: PASS   Iso: PASS   kdeneon-bigscreen               https://files.kde.org/neon/images/big/user/current/neon-user-big-current.iso  daee030d53364a34ff36016ed4a0f9aeeeb180c95462ac1cb09571023c3cf571 
+Checksum: PASS   Iso: PASS   kdeneon-desktop                 https://files.kde.org/neon/images/desk/user/current/neon-user-desk-current.iso  0ed36989556a7a27bb88296c198f305d5629a294d38f5f1b704047265be31015 
+Checksum: PASS   Iso: PASS   kdeneon-dev-unstable            https://files.kde.org/neon/images/dev/unstable/current/neon-unstable-dev-current.iso  2a9c3e8a1b8fbc2afe34f07d3340b38de6661f4c85d16a39c94e22c48fd3f429 
+
+# Time for kdeneon test set: 3 secs, for 3 test/s 
+
+
+
+OS > KOLIBRIOS  @ 16:12 / 16:18:29
+
+Checksum: n/a    Iso: PASS   kolibrios-latest-en_US          http://builds.kolibrios.org/en_US/latest-iso.7z   
+Checksum: n/a    Iso: PASS   kolibrios-latest-es_ES          http://builds.kolibrios.org/es_ES/latest-iso.7z   
+Checksum: n/a    Iso: PASS   kolibrios-latest-ru_RU          http://builds.kolibrios.org/ru_RU/latest-iso.7z   
+
+# Time for kolibrios test set: 3 secs, for 3 test/s 
+
+
+
+OS > KUBUNTU  @ 16:12 / 16:18:32
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   kubuntu-24.04                   https://cdimage.ubuntu.com/kubuntu/releases/24.04/release/kubuntu-24.04.5-desktop-amd64.iso  ae59e59c54337bcd8f8e60825b4a3f58797121ae0e89855524ffc92b8075c1d6 
+Checksum: PASS   Iso: PASS   kubuntu-26.04                   https://cdimage.ubuntu.com/kubuntu/releases/26.04/release/kubuntu-26.04.1-desktop-amd64.iso  831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8 
+Checksum: PASS   Iso: PASS   kubuntu-26.10                   https://cdimage.ubuntu.com/kubuntu/releases/26.10/release/kubuntu-26.10-desktop-amd64.iso  8160b1d6266dfe1998d183b19713680263c09669f101e0e41cbcf11f50b6f785 
+Checksum: PASS   Iso: PASS   kubuntu-daily-live              http://cdimage.ubuntu.com/kubuntu/tenacious/daily-live/current/tenacious-desktop-amd64.iso  c92a632a93e17f5334e30566d240b24994edb8612dd6b0d78b1c79750fc2431a 
+
+# Time for kubuntu test set: 3 secs, for 4 test/s 
+
+
+
+OS > LINUXLITE  @ 16:12 / 16:18:36
+
+## 04/2025 made DYNAMIC and 08/2025 add FIX for omitted dirs only having an RC sub-folder
+
+Checksum: PASS   Iso: PASS   linuxlite-8.2                   https://sourceforge.net/projects/linux-lite/files/8.2/linux-lite-8.2-64bit.iso  c0967038ec23522648285d306021829bf4602327a137ecb1bdc3d4be4026e9b0 
+Checksum: PASS   Iso: PASS   linuxlite-8.0                   https://sourceforge.net/projects/linux-lite/files/8.0/linux-lite-8.0-64bit.iso  7cfc63baf597156a0a5ecac87e860aff3967279694b19fa67fb410a34802857e 
+Checksum: PASS   Iso: PASS   linuxlite-7.8                   https://sourceforge.net/projects/linux-lite/files/7.8/linux-lite-7.8-64bit.iso  b3f1da648c4f5275c311bdb6a33bced758c78fed78a38dcfc693d6b0d099864d 
+
+# Time for linuxlite test set: 15 secs, for 3 test/s 
+
+
+
+OS > LINUXMINT  @ 16:12 / 16:18:52
+
+## 09/2025  FIX and UPDATE mirror  12/2026 improve major focus
+
+Checksum: PASS   Iso: PASS   linuxmint-27-cinnamon           https://mirror.rackspace.com/linuxmint/iso/stable/27/linuxmint-27-cinnamon-64bit.iso  ec7a7bf20016d2fcc571f3ab677a153086d190c2a956fd15d85e822f48aabbec 
+Checksum: PASS   Iso: PASS   linuxmint-27-mate               https://mirror.rackspace.com/linuxmint/iso/stable/27/linuxmint-27-mate-64bit.iso  0c15e6846a78485f371829cbe106545bd4fe76f5e7bfffa42323f04c17abbe18 
+Checksum: PASS   Iso: PASS   linuxmint-27-xfce               https://mirror.rackspace.com/linuxmint/iso/stable/27/linuxmint-27-xfce-64bit.iso  fe25a1fd43be35ca11634d9c4f351900d5dabc31599d89924eada674b9b8ff25 
+Checksum: PASS   Iso: PASS   linuxmint-22.3-cinnamon         https://mirror.rackspace.com/linuxmint/iso/stable/22.3/linuxmint-22.3-cinnamon-64bit.iso  a081ab202cfda17f6924128dbd2de8b63518ac0531bcfe3f1a1b88097c459bd4 
+Checksum: PASS   Iso: PASS   linuxmint-22.3-mate             https://mirror.rackspace.com/linuxmint/iso/stable/22.3/linuxmint-22.3-mate-64bit.iso  7609294da613b75eea89bb918292125e9f06418a368136fb190466e15bf8c373 
+Checksum: PASS   Iso: PASS   linuxmint-22.3-xfce             https://mirror.rackspace.com/linuxmint/iso/stable/22.3/linuxmint-22.3-xfce-64bit.iso  45a835b5dddaf40e84d776549e0b19b3fbd49673b6cc6434ebddbfcd217df776 
+Checksum: PASS   Iso: PASS   linuxmint-21.3-cinnamon         https://mirror.rackspace.com/linuxmint/iso/stable/21.3/linuxmint-21.3-cinnamon-64bit.iso  5aa24abbc616807ab754a6a3b586f24460b0c213b6cacb0bf8b9a80b65013ecc 
+Checksum: PASS   Iso: PASS   linuxmint-21.3-mate             https://mirror.rackspace.com/linuxmint/iso/stable/21.3/linuxmint-21.3-mate-64bit.iso  c7b0c703476fcf7cfcfc66974b60984f35479fe1f2f054b00bc3c4cb97f37687 
+Checksum: PASS   Iso: PASS   linuxmint-21.3-xfce             https://mirror.rackspace.com/linuxmint/iso/stable/21.3/linuxmint-21.3-xfce-64bit.iso  b284afcc298cc6f5da6ab4d483318c453b2074485974b71b16fdfc7256527cb1 
+
+# Time for linuxmint test set: 14 secs, for 9 test/s 
+
+
+
+OS > LMDE  @ 16:12 / 16:19:06
+
+## 01/2026  FIXED, UPDATED mirror and made DYNAMIC
+
+Checksum: PASS   Iso: PASS   lmde-7-cinnamon                 https://mirror.rackspace.com/linuxmint/iso/debian/lmde-7-cinnamon-64bit.iso  520b9de3e06871d69292f0e82a5979b62088ad83fdf4dce1d19100118a7033e4 
+Checksum: PASS   Iso: PASS   lmde-6-cinnamon                 https://mirror.rackspace.com/linuxmint/iso/debian/lmde-6-cinnamon-64bit.iso  96963cac1ac2ad4ba38414e618adbcdf64a6faadc33ddf53889fa3dc74d59df4 
+Checksum: PASS   Iso: PASS   lmde-5-cinnamon                 https://mirror.rackspace.com/linuxmint/iso/debian/lmde-5-cinnamon-64bit.iso  8f351d30e97f3a9c3f3848fde781c7f3758abd0f8ddf120827d98a5832cfa027 
+
+# Time for lmde test set: 4 secs, for 3 test/s 
+
+
+
+OS > LUBUNTU  @ 16:12 / 16:19:11
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   lubuntu-24.04                   https://cdimage.ubuntu.com/lubuntu/releases/24.04/release/lubuntu-24.04.5-desktop-amd64.iso  303a769f681014c801844e33d7918842878067eb644e3c418d699db25f4b4bc6 
+Checksum: PASS   Iso: PASS   lubuntu-26.04                   https://cdimage.ubuntu.com/lubuntu/releases/26.04/release/lubuntu-26.04.1-desktop-amd64.iso  a8038585420f2270845549c6f493e0ec98e68d4b2c49571cbe500a4b5fab3062 
+Checksum: PASS   Iso: PASS   lubuntu-26.10                   https://cdimage.ubuntu.com/lubuntu/releases/26.10/release/lubuntu-26.10-desktop-amd64.iso  fd71fb468451ff2a14914aeb344b530e7eb1d4f7c810f35d855ecbe68330b7eb 
+Checksum: PASS   Iso: PASS   lubuntu-daily-live              http://cdimage.ubuntu.com/lubuntu/tenacious/daily-live/current/tenacious-desktop-amd64.iso  6d19c13055dc2375ef738e86ad04caabf7f1002215ba28e714b3affe9eeaa962 
+
+# Time for lubuntu test set: 3 secs, for 4 test/s 
+
+
+
+OS > MABOXLINUX  @ 16:12 / 16:19:14
+
+# FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
+# and thus is breaking the hash check as the name is wrong
+
+Checksum: PASS   Iso: PASS   maboxlinux-latest               https://repo.maboxlinux.org/iso/mabox-linux-26.11-Istredd-261205-linux73.iso  67f3a4114ba8141389a32b459490fca8 
+
+# Time for maboxlinux test set: 1 secs, for 1 test/s 
+
+
+
+OS > MACOS  @ 16:12 / 16:19:16
+
+Checksum: n/a    Iso: PASS   macos-mojave                    http://oscdn.apple.com/content/downloads/04/36/041-94410/ge73si0bd3fdsdkfibykjgrlcfuzy1q9yx/RecoveryImage/BaseSystem.dmg   
+Checksum: n/a    Iso: PASS   macos-catalina                  http://oscdn.apple.com/content/downloads/59/10/001-43312/oifium3yx72dhc4po3r65zfwblslmce191/RecoveryImage/BaseSystem.dmg   
+Checksum: n/a    Iso: PASS   macos-big-sur                   http://oscdn.apple.com/content/downloads/41/28/071-71279/5djpevqmc2w0ti2c4n1m8mkz7fm791t1ic/RecoveryImage/BaseSystem.dmg   
+Checksum: n/a    Iso: PASS   macos-monterey                  http://oscdn.apple.com/content/downloads/36/25/012-40515/f7fz3ubbup5g6lr4yj1x36xydr0fuwomkl/RecoveryImage/BaseSystem.dmg   
+Checksum: n/a    Iso: PASS   macos-ventura                   http://oscdn.apple.com/content/downloads/28/14/042-23155/4rscm4lvp3084gutfgpkwj5eex0yyxmzkt/RecoveryImage/BaseSystem.dmg   
+Checksum: n/a    Iso: PASS   macos-sonoma                    http://oscdn.apple.com/content/downloads/11/58/062-53943/of12aseueo2jnehp03qh5g3o17lx4139t1/RecoveryImage/BaseSystem.dmg   
+Checksum: n/a    Iso: PASS   macos-sequoia                   http://oscdn.apple.com/content/downloads/04/11/082-33203/orvwro1v8xhjrakr7tvl5hu1s1ew3epxne/RecoveryImage/BaseSystem.dmg   
+Checksum: n/a    Iso: PASS   macos-tahoe                     http://oscdn.apple.com/content/downloads/31/41/140-93589/gufwvz5h0uj267sosxllk2a5nlquc8wcf7/RecoveryImage/BaseSystem.dmg   
+
+# Time for macos test set: 9 secs, for 8 test/s 
+
+
+
+OS > MAGEIA  @ 16:12 / 16:19:26
+
+## 07/2025  UPGRADE only one release ... make dynamic
+
+Checksum: PASS   Iso: PASS   mageia-10-Plasma                https://us.mirrors.cicku.me/mageia/iso/10/Mageia-10-Live-Plasma-x86_64/Mageia-10-Live-Plasma-x86_64.iso  096b7d33bd7aecd26a461cbbec1e5750b7570f22e5eca1529bdde04f612f02964dcd139261b25358aa6b50958ee91412dcd598109f150e53a4cf537d5d0eda6a 
+Checksum: PASS   Iso: PASS   mageia-10-GNOME                 https://us.mirrors.cicku.me/mageia/iso/10/Mageia-10-Live-GNOME-x86_64/Mageia-10-Live-GNOME-x86_64.iso  01d991d5da928fc4700a3495c72e00f7378b5cf66732fad2c753a49295d32c921dffe8f894c48a7e5a62bef8391084bf511544d6b07e16bdd1e5471d9c640676 
+Checksum: PASS   Iso: PASS   mageia-10-Xfce                  https://mirrors.kernel.org/mageia/iso/10/Mageia-10-Live-Xfce-x86_64/Mageia-10-Live-Xfce-x86_64.iso  11ffc1b21ca684fbd0ab42b6da69aee92c1fff65f89f317d9202d7d0f590aabd2b48e65ae6551f0e8009261e8152b3d797b47db07bbe0e865b3af58a10ca24d1 
+
+# Time for mageia test set: 9 secs, for 3 test/s 
+
+
+
+OS > MANJARO  @ 16:12 / 16:19:36
+
+## FIX manjaro sway (again, 08/2026 and 10/2026) https://github.com/manjaro-sway/manjaro-sway
+# 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
+
+Checksum: PASS   Iso: PASS   manjaro-kde-full                https://download.manjaro.org/kde/26.1.0/manjaro-kde-26.1.0-260812-linux71.iso  4ad3c0c2558f1f2e2639afbbe5b6bc108b82758c6ed050a80cf2d08332b8e939ba8b8624112dd1bf978a7b5c6f06ab462cecbe9700f56f64483aeb538de8aa8a 
+Checksum: PASS   Iso: PASS   manjaro-kde-minimal             https://download.manjaro.org/kde/26.1.0/manjaro-kde-26.1.0-260812-linux71.iso  4ad3c0c2558f1f2e2639afbbe5b6bc108b82758c6ed050a80cf2d08332b8e939ba8b8624112dd1bf978a7b5c6f06ab462cecbe9700f56f64483aeb538de8aa8a 
+Checksum: PASS   Iso: PASS   manjaro-xfce-full               https://download.manjaro.org/xfce/26.1.0/manjaro-xfce-26.1.0-260812-linux71.iso  718a45151bacf0eb0d288ee613cb9898fa46b41d4c7b5f7ec36e048afaac28e1393845d0e4b6f14126ee925f66c26628034915ef50d27c4cac1346ae348798d0 
+Checksum: PASS   Iso: PASS   manjaro-xfce-minimal            https://download.manjaro.org/xfce/26.1.0/manjaro-xfce-26.1.0-260812-linux71.iso  718a45151bacf0eb0d288ee613cb9898fa46b41d4c7b5f7ec36e048afaac28e1393845d0e4b6f14126ee925f66c26628034915ef50d27c4cac1346ae348798d0 
+Checksum: PASS   Iso: PASS   manjaro-gnome-full              https://download.manjaro.org/gnome/26.1.0/manjaro-gnome-26.1.0-260812-linux71.iso  1144c234adbf53d24df8194e58dc78d5178e4a1be5e8c5bdba6347d9c1ee7292128f3f93abf031c77b35e61c2688ecbd8c90a879f75eabf58789c8fff3a82049 
+Checksum: PASS   Iso: PASS   manjaro-gnome-minimal           https://download.manjaro.org/gnome/26.1.0/manjaro-gnome-26.1.0-260812-linux71.iso  1144c234adbf53d24df8194e58dc78d5178e4a1be5e8c5bdba6347d9c1ee7292128f3f93abf031c77b35e61c2688ecbd8c90a879f75eabf58789c8fff3a82049 
+Checksum: PASS   Iso: PASS   manjaro-cinnamon-full           https://download.manjaro.org/cinnamon/25.0.3/manjaro-cinnamon-25.0.3-250609-linux612.iso  df01b9c5f3c9c53f0168ec1dcf892d89598532089f3022dea407d7c7d0f84b5b66cae2e4916ea03edbb09e9a45a050c70180571256c4a0e82e6529faf8449c30 
+Checksum: PASS   Iso: PASS   manjaro-cinnamon-minimal        https://download.manjaro.org/cinnamon/25.0.3/manjaro-cinnamon-25.0.3-250609-linux612.iso  df01b9c5f3c9c53f0168ec1dcf892d89598532089f3022dea407d7c7d0f84b5b66cae2e4916ea03edbb09e9a45a050c70180571256c4a0e82e6529faf8449c30 
+Checksum: PASS   Iso: PASS   manjaro-i3-full                 https://download.manjaro.org/i3/25.0.3/manjaro-i3-25.0.3-250609-linux612.iso  44dabf2799b34d3180b0d2f327ff347b0cdbd7634be9c4fded9154ea53a6dcf8e900ee59367e1b47b6e3387fd1d19e977ba9dd4c4a930c889f243dd1cad4094a 
+Checksum: PASS   Iso: PASS   manjaro-i3-minimal              https://download.manjaro.org/i3/25.0.3/manjaro-i3-25.0.3-250609-linux612.iso  44dabf2799b34d3180b0d2f327ff347b0cdbd7634be9c4fded9154ea53a6dcf8e900ee59367e1b47b6e3387fd1d19e977ba9dd4c4a930c889f243dd1cad4094a 
+Checksum: PASS   Iso: PASS   manjaro-sway-full               https://manjaro-sway.download  5ba2290395488abbe3d66d284b1255f6d3f966e4d20fdbee34570a358b16a636 
+
+# Time for manjaro test set: 13 secs, for 11 test/s 
+
+
+
+OS > MXLINUX  @ 16:12 / 16:19:50
+
+## 07/2025 UPDATED to FIX release numbers varying with flavor
+
+Checksum: PASS   Iso: PASS   mxlinux-latest-Xfce             https://sourceforge.net/projects/mx-linux/files/Final/Xfce/MX-25.3_Xfce_x64.iso  25b5ce20caeee1b0e50507291df5ac8a8211b1b9999d8dd7416da9b66ed9fbf9 
+Checksum: PASS   Iso: PASS   mxlinux-latest-KDE              https://sourceforge.net/projects/mx-linux/files/Final/KDE/MX-25.3_KDE_x64.iso  03cb49ebe8b1af0d630a622bddfc4d8cbefd256755663a49c1214933610ccc2a 
+Checksum: PASS   Iso: PASS   mxlinux-latest-Fluxbox          https://sourceforge.net/projects/mx-linux/files/Final/Fluxbox/MX-25.3_fluxbox_x64.iso  01f24095bc417fbf0edcaa0d0d8ef18bb75f5dfa53c525cc71adab4b8d41f51a 
+
+# Time for mxlinux test set: 10 secs, for 3 test/s 
+
+
+
+OS > NETBOOT  @ 16:12 / 16:20:00
+
+Checksum: PASS   Iso: PASS   netboot-latest                  https://boot.netboot.xyz/ipxe/netboot.xyz.iso  c8e9a9258dab53c40942f59c26237e3927793f640a24e0f2365d5313f1af16ec 
+
+# Time for netboot test set: 1 secs, for 1 test/s 
+
+
+
+OS > NETBSD  @ 16:12 / 16:20:02
+
+## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash
+
+Checksum: PASS   Iso: PASS   netbsd-11.0                     https://archive.netbsd.org/pub/NetBSD-archive/images/11.0/NetBSD-11.0-amd64.iso  2b8f15ea6f4012ef962ffd054bead5dcb1c2233ebdf6d41d23be066b2a9e19978378b0f7f588ed6ab9cde8a5ec618ea560e800fe762309aa28bc36b6480e2734 
+Checksum: PASS   Iso: PASS   netbsd-10.1                     https://archive.netbsd.org/pub/NetBSD-archive/images/10.1/NetBSD-10.1-amd64.iso  7a5e5071307e1795885ffc6e1b8aac465082c21c8b79f4c9b4103ef44e4f2da45477299d213ae0093f6534dc99dc2bbf78f41e9dd556c72a02516068bf43fe49 
+Checksum: PASS   Iso: PASS   netbsd-10.0                     https://archive.netbsd.org/pub/NetBSD-archive/images/10.0/NetBSD-10.0-amd64.iso  c28620e3e8be9081ad421701a3eec3535cd88e96c1a3e732cb34523c1838fe51b78d87e35fa40db6c11b1788cfeb0badd7da1548e3f956c80bf7db38121747c0 
+Checksum: PASS   Iso: PASS   netbsd-9.5                      https://archive.netbsd.org/pub/NetBSD-archive/images/9.5/NetBSD-9.5-amd64.iso  6b767b5aa2687f0091efdb6edf7770f84ddfc92e81d210d535276f859e9b6c709e0f5db324bfa546cdb11fedfe346d34f8cdb6ffc86fe8a8a6534aac0c435ad1 
+Checksum: PASS   Iso: PASS   netbsd-9.4                      https://archive.netbsd.org/pub/NetBSD-archive/images/9.4/NetBSD-9.4-amd64.iso  93f0005c4dc46718475729ed76064aecc436491507b75cf29fb686f393e6a79be044e429b4a633ac2b4e26e1be32050667a71b356b7b2b11390524c63aed1a16 
+Checksum: PASS   Iso: PASS   netbsd-9.3                      https://archive.netbsd.org/pub/NetBSD-archive/images/9.3/NetBSD-9.3-amd64.iso  2bfce544f762a579f61478e7106c436fc48731ff25cf6f79b392ba5752e6f5ec130364286f7471716290a5f033637cf56aacee7fedb91095face59adf36300c3 
+
+# Time for netbsd test set: 5 secs, for 6 test/s 
+
+
+
+OS > NITRUX  @ 16:12 / 16:20:08
+
+## 10/2026  FIX hash check and use CORRECT iso
+
+Checksum: PASS   Iso: PASS   nitrux-latest                   https://sourceforge.net/projects/nitruxos/files/Release/ISO/nitrux-contemporary-cachy-mesa-5dbf2755-amd64.iso  1959bc456778c8bd93834bd4248ed42c97b48be06c7b329e144e200607941b62e4db8e42e906d4e2b7fbbce4baabb1d9319d1bb8af6e90fd9c0d4a764b1f7439 
+
+# Time for nitrux test set: 4 secs, for 1 test/s 
+
+
+
+OS > NIXOS  @ 16:12 / 16:20:13
+
+Checksum: PASS   Iso: PASS   nixos-unstable-minimal          https://channels.nixos.org/nixos-unstable/latest-nixos-minimal-x86_64-linux.iso  9e33a178be1afedcb69dc77e3c21812bbdacddc97bbf32c6b5cb6911047564e1 
+Checksum: PASS   Iso: PASS   nixos-unstable-graphical        https://channels.nixos.org/nixos-unstable/latest-nixos-graphical-x86_64-linux.iso  720530eee5617f81bb44dbed94f29d519c0424b3cd4fb7b69d8a36f4ac9fbf6f 
+Checksum: PASS   Iso: PASS   nixos-26.11-minimal             https://channels.nixos.org/nixos-26.11/latest-nixos-minimal-x86_64-linux.iso  ebc594da24955dc96c7caa236c06f639f32a4158a95d8c426d5703b7fb063cd4 
+Checksum: PASS   Iso: PASS   nixos-26.11-graphical           https://channels.nixos.org/nixos-26.11/latest-nixos-graphical-x86_64-linux.iso  2cac7aedf01fb40486d83c8883f30ea495676c2f1095ff9fd151b8d25f5f6816 
+
+# Time for nixos test set: 5 secs, for 4 test/s 
+
+
+
+OS > NOBARA  @ 16:12 / 16:20:18
+
+## qqX added, plus UPDATE 10/2026 and 12/2026
+
+Checksum: PASS   Iso: PASS   nobara-latest-Desktop           https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-11.iso  a52d86db184c71b3ad8e407ee26019b12af4866f00691668213ad8c13d7542af 
+Checksum: PASS   Iso: PASS   nobara-latest-Steam-HTPC        https://nobara-images.nobaraproject.org/Nobara-44-Steam-HTPC-2026-12-11.iso  5f981a86e532fdecc4207939de431af43104b678f0c9f8c2ff6284f9743fe914 
+Checksum: PASS   Iso: PASS   nobara-latest-Steam-Handheld    https://nobara-images.nobaraproject.org/Nobara-44-Steam-Handheld-2026-12-11.iso  efb32dd589fde11dcdec531522ffbe0831a6c5790789037d9dff168d626aadf8 
+
+# Time for nobara test set: 5 secs, for 3 test/s 
+
+
+
+OS > NWG-SHELL  @ 16:12 / 16:20:23
+
+Checksum: PASS   Iso: PASS   nwg-shell-2025.07.01            https://sourceforge.net/projects/nwg-iso/files/nwg-live-2025.07.01-x86_64.iso  67f9d6b7deef4c4bfaeb2b0d78af2c5c 
+Checksum: PASS   Iso: PASS   nwg-shell-2025.06.08            https://sourceforge.net/projects/nwg-iso/files/nwg-live-2025.06.08-x86_64.iso  3073e804b098ce9166083c6f74ae9079 
+
+# Time for nwg-shell test set: 5 secs, for 2 test/s 
+
+
+
+OS > OPENBSD  @ 16:12 / 16:20:29
+
+Checksum: PASS   Iso: PASS   openbsd-8.0                     https://mirror.leaseweb.com/pub/OpenBSD/8.0/amd64/install80.iso  bc85d747c6ee4354d14fbfeee38087500386a2e9d86fa7b5ab13d840d902aa33 
+Checksum: PASS   Iso: PASS   openbsd-7.9                     https://mirror.leaseweb.com/pub/OpenBSD/7.9/amd64/install79.iso  7a4a92e953618035097c796a90b54424a0f3ae775552e1e7d102cf8a5130449f 
+Checksum: PASS   Iso: PASS   openbsd-7.8                     https://mirror.leaseweb.com/pub/OpenBSD/7.8/amd64/install78.iso  a228d0a1ef558b4d9ec84c698f0d3ffd13cd38c64149487cba0f1ad873be07b2a228d0a1ef558b4d9ec84c698f0d3ffd13cd38c64149487cba0f1ad873be07b2 
+Checksum: PASS   Iso: PASS   openbsd-7.7                     https://mirror.leaseweb.com/pub/OpenBSD/7.7/amd64/install77.iso  da0106e39463f015524dca806f407c37a9bdd17e6dfffe533b06a2dd2edd8a27da0106e39463f015524dca806f407c37a9bdd17e6dfffe533b06a2dd2edd8a27 
+Checksum: PASS   Iso: PASS   openbsd-7.6                     https://mirror.leaseweb.com/pub/OpenBSD/7.6/amd64/install76.iso  60cba8cb391b50bba8fa10fc768bd0529636f5345d82133c93e22c798d8e526960cba8cb391b50bba8fa10fc768bd0529636f5345d82133c93e22c798d8e5269 
+Checksum: PASS   Iso: PASS   openbsd-7.5                     https://mirror.leaseweb.com/pub/OpenBSD/7.5/amd64/install75.iso  034435c6e27405d5a7fafb058162943c194eb793dafdc412c08d49bb56b3892a034435c6e27405d5a7fafb058162943c194eb793dafdc412c08d49bb56b3892a 
+Checksum: PASS   Iso: PASS   openbsd-7.4                     https://mirror.leaseweb.com/pub/OpenBSD/7.4/amd64/install74.iso  a1001736ed9fe2307965b5fcdb426ae11f9b80d26eb21e404a705144a0a224a0 
+Checksum: PASS   Iso: PASS   openbsd-7.3                     https://mirror.leaseweb.com/pub/OpenBSD/7.3/amd64/install73.iso  fdf1210ffe87213eeca5f1d317e8b19364cbae83545cdfc7845098a53fc79a60 
+Checksum: PASS   Iso: PASS   openbsd-7.2                     https://mirror.leaseweb.com/pub/OpenBSD/7.2/amd64/install72.iso  0369ef40a3329efcb978c578c7fdc7bda71e502aecec930a74b44160928c91d3 
+Checksum: PASS   Iso: PASS   openbsd-7.1                     https://mirror.leaseweb.com/pub/OpenBSD/7.1/amd64/install71.iso  d3a7c5b9bf890bc404304a1c96f9ee72e1d9bbcf9cc849c1133bdb0d67843396 
+Checksum: PASS   Iso: PASS   openbsd-7.0                     https://mirror.leaseweb.com/pub/OpenBSD/7.0/amd64/install70.iso  1882f9a23c9800e5dba3dbd2cf0126f552605c915433ef4c5bb672610a4ca3a4 
+Checksum: PASS   Iso: PASS   openbsd-6.9                     https://mirror.leaseweb.com/pub/OpenBSD/6.9/amd64/install69.iso  140d26548aec680e34bb5f82295414228e7f61e4f5e7951af066014fda2d6e43 
+Checksum: PASS   Iso: PASS   openbsd-6.8                     https://mirror.leaseweb.com/pub/OpenBSD/6.8/amd64/install68.iso  47e291fcc2d0c1a8ae0b66329f040b33af755b6adbd21739e20bb5ad56f62b6c 
+
+# Time for openbsd test set: 12 secs, for 13 test/s 
+
+
+
+OS > OPENINDIANA  @ 16:12 / 16:20:41
+
+## 02/2026 FIX HASH and 11/2026 FIX for variations in release dates between versions
+
+Checksum: PASS   Iso: PASS   openindiana-latest-gui          https://dlc.openindiana.org/isos/hipster/20261030/OI-hipster-gui-20261030.iso  fed68fdc2334fdaf1b63006b491de364ea008de11b1f048e506ec0d20c6b3c53 
+Checksum: PASS   Iso: PASS   openindiana-latest-text         https://dlc.openindiana.org/isos/hipster/20261030/OI-hipster-text-20261030.iso  c5cd9572219f49975c333ac8339b18989e5477ab2e81844b0b84c3ae776a6e1a 
+Checksum: PASS   Iso: PASS   openindiana-latest-minimal      https://dlc.openindiana.org/isos/hipster/20261030/OI-hipster-minimal-20261030.iso  25f3b56b6c4f2c37791f836d3ecf1dc4075905078d117f93ab00c3782e6e9ea3 
+
+# Time for openindiana test set: 4 secs, for 3 test/s 
+
+
+
+OS > OPENSUSE  @ 16:12 / 16:20:46
+
+## 07/2025  FIX and UPDATE to new folder styles and names
+
+Checksum: PASS   Iso: PASS   opensuse-slowroll-DVD           https://download.opensuse.org/slowroll/iso/openSUSE-Slowroll-DVD-x86_64-Build76.8-Media.iso  1a6287a589ae0d0dbaa468f9e3de0efc1386df5c3a5f563a0b756d7a940bb170 
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-DVD         https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-DVD-x86_64-Current.iso  496f3357d08b55857fb0b942e03b8c92c08c163736108bb95203a22fc12bb9a0 
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-Gnome       https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-GNOME-Live-x86_64-Current.iso  d922ffe0155cbf991b3bb267de9e30bf3c4048b77be77fa81b0b055fc769a6b4 
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-KDE         https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-KDE-Live-x86_64-Current.iso  98b22b098e96bcefafb50623f3fc9c8cacb6517ab3862bdf7d07ae348126b01b 
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-XFCE        https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-XFCE-Live-x86_64-Current.iso  617a8956c43f4f0f5feaf6d698b39ff124e285833805713ab384eb68718a3c3e 
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-Rescue      https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-Rescue-CD-x86_64-Current.iso  6b5e7d005a91d253357b3c3e0b6ac467af0fb0d1ef62bca6db8e96686212eb97 
+
+# Time for opensuse test set: 6 secs, for 6 test/s 
+
+
+
+OS > ORACLELINUX  @ 16:12 / 16:20:53
+
+## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ...
+# eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
+
+Checksum: PASS   Iso: PASS   oraclelinux-10.3                https://yum.oracle.com/ISOS/OracleLinux/OL10/u3/x86_64/OracleLinux-R10-U3-x86_64-dvd.iso  0f2c871bb0499c1ebd051a1111064c727bda58d1116418c475ecc5b4f8257ab3 
+Checksum: PASS   Iso: PASS   oraclelinux-10.2                https://yum.oracle.com/ISOS/OracleLinux/OL10/u2/x86_64/OracleLinux-R10-U2-x86_64-dvd.iso  1ce70064f677e9af4ef6ff3bcd0d2de26e956236b36d2c857b533588aa06958b 
+Checksum: PASS   Iso: PASS   oraclelinux-10.1                https://yum.oracle.com/ISOS/OracleLinux/OL10/u1/x86_64/OracleLinux-R10-U1-x86_64-dvd.iso  82fa2b70a18fb268c5ef013e298f85bba0d0e6c7ae882c49a3f67c02ee6d68de 
+Checksum: PASS   Iso: PASS   oraclelinux-9.9                 https://yum.oracle.com/ISOS/OracleLinux/OL9/u9/x86_64/OracleLinux-R9-U9-x86_64-dvd.iso  d78cbb60d5e3477171006b0e3aa63538481075760cb3992eea4a980490eaade1 
+
+# Time for oraclelinux test set: 6 secs, for 4 test/s 
+
+
+
+OS > PARROTSEC  @ 16:12 / 16:21:00
+
+## 08/2025 and 06/2026  FIX hashes and folder greps
+
+Checksum: PASS   Iso: PASS   parrotsec-7.5-home              https://deb.parrot.sh/parrot/iso/7.5/Parrot-home-7.5_amd64.iso  f712c4ef0e0a47e4b32d67db74fc71d20e1b116a8a6e9f04fb735988a699da8d 
+Checksum: PASS   Iso: PASS   parrotsec-7.5-security          https://deb.parrot.sh/parrot/iso/7.5/Parrot-security-7.5_amd64.iso  37336807e077fa709fb4d8db75ada9dce0316b64e0badb046d21e0e99c369f97 
+Checksum: PASS   Iso: PASS   parrotsec-7.4-home              https://deb.parrot.sh/parrot/iso/7.4/Parrot-home-7.4_amd64.iso  91fc24139e6adca1ea3f8e082f5f1df96a34d8d93eab65c196a7a69300b03ea4 
+Checksum: PASS   Iso: PASS   parrotsec-7.4-security          https://deb.parrot.sh/parrot/iso/7.4/Parrot-security-7.4_amd64.iso  ca241282068701f481d96487dcd1af788bd897cd586ceb38ee16f61e387aa291 
+
+# Time for parrotsec test set: 8 secs, for 4 test/s 
+
+
+
+OS > PCLINUXOS  @ 16:12 / 16:21:09
+
+## FIX hash, update url and make dynamic (update mirror 08/2026)
+
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-kde           https://mirror.math.princeton.edu/pub/pclinuxos/iso/pclinuxos64-kde-2026.12.iso  2ad02e3dbd0cb73de36805a94c48c055 
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-kde-darkstar  https://mirror.math.princeton.edu/pub/pclinuxos/iso/pclinuxos64-kde-darkstar-2026.12.iso  e13e4277c6c47be179f76010d08bc26e 
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-MATE          https://mirror.math.princeton.edu/pub/pclinuxos/iso/pclinuxos64-MATE-2026.12.iso  224aeda4564b68353913e6cf18718e81 
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-XFCE          https://mirror.math.princeton.edu/pub/pclinuxos/iso/pclinuxos64-XFCE-2026.12.iso  b1412894525f332c8efeeb47cf8b9737 
+
+# Time for pclinuxos test set: 5 secs, for 4 test/s 
+
+
+
+OS > PEPPERMINT  @ 16:12 / 16:21:15
+
+## 10/2026 UPDATE and FIX (only xfce now)
+
+Checksum: PASS   Iso: PASS   peppermint-latest-debian-xfce   https://sourceforge.net/projects/peppermintos/files/isos/XFCE/peppermint_debian-amd64.iso  980bd509ae1d0185a64a614048956d1adaac1f4ad5f43894cfc4fdd0c5bae84071d57662540c84abfcacfc573bd584d1585a0d140e71323f1f8a4bae07ddeda1 
+Checksum: PASS   Iso: PASS   peppermint-latest-devuan-xfce   https://sourceforge.net/projects/peppermintos/files/isos/XFCE/peppermint_devuan-amd64.iso  79a0acb217ac341f5dbb08f20be77a18f98dd04d99602d01f50942c947832a9be4a03298569cc70c0fff700ad2c6a98a193536932fd9fda8e66fe09d81ef418c 
+
+# Time for peppermint test set: 7 secs, for 2 test/s 
+
+
+
+OS > POPOS  @ 16:12 / 16:21:22
+
+## UPDATE and tweak (correct @11/2026 but unstable site and not yet dynamic)
+
+Checksum: PASS   Iso: PASS   popos-26.04-generic             https://iso.pop-os.org/26.04/amd64/generic/9/pop-os_26.04_amd64_generic_9.iso  6be1bc1aec9a623d3c2ef766ef6a985eca24915b2f62f3cf4aff5c1032450e11 
+Checksum: PASS   Iso: PASS   popos-26.04-nvidia              https://iso.pop-os.org/26.04/amd64/nvidia/9/pop-os_26.04_amd64_nvidia_9.iso  2c528d7ba2fdad3b1836b90fefc737a0299f814c1d3dc566937264973cf8f292 
+Checksum: PASS   Iso: PASS   popos-24.04-generic             https://iso.pop-os.org/24.04/amd64/generic/29/pop-os_24.04_amd64_generic_29.iso  49567ae95aedbfc0fd238893447df9b2dde3bc6eb7f28653257785a4a067d0b7 
+Checksum: PASS   Iso: PASS   popos-24.04-nvidia              https://iso.pop-os.org/24.04/amd64/nvidia/29/pop-os_24.04_amd64_nvidia_29.iso  e0e5644c274976f7c66314d6c3d20d5d33f3d3bdf420cd0c7c98b3a4c1d5c214 
+Checksum: PASS   Iso: PASS   popos-22.04-intel               https://iso.pop-os.org/22.04/amd64/intel/58/pop-os_22.04_amd64_intel_58.iso  4e1c5e391062c79dc611ce383c2a709fecac36798ebd81444a734fd41252608e 
+Checksum: PASS   Iso: PASS   popos-22.04-nvidia              https://iso.pop-os.org/22.04/amd64/nvidia/58/pop-os_22.04_amd64_nvidia_58.iso  2b622525da3fd4deb913540810ffe68651a529acd57bcf44bb7f69df6161fec0 
+
+# Time for popos test set: 13 secs, for 6 test/s 
+
+
+
+OS > PORTEUS  @ 16:12 / 16:21:35
+
+Checksum: PASS   Iso: PASS   porteus-5.01-cinnamon           https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-CINNAMON-v5.01-x86_64.iso  585bee9c1724f1aba52c4ca1fe85fcb79b423e53a32991de900e31f01c16afc3 
+Checksum: PASS   Iso: PASS   porteus-5.01-gnome              https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-GNOME-v5.01-x86_64.iso  cf11b499e354fe139082ebb7338f0691b0fbdd8f51076b88b667a33431fd649e 
+Checksum: PASS   Iso: PASS   porteus-5.01-kde                https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-KDE-v5.01-x86_64.iso  bc9eb2a7c1d865d8f7c6edf8ab069a830a3ce1782e08dcfd7823dfed471c5610 
+Checksum: PASS   Iso: PASS   porteus-5.01-lxde               https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-LXDE-v5.01-x86_64.iso  1f26185ac86d0f4f58fd9fa517aa6d0473c6d4eadbdc9967fd09cc411fbd02d6 
+Checksum: PASS   Iso: PASS   porteus-5.01-lxqt               https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-LXQT-v5.01-x86_64.iso  724ca5ae920d48a1fd3294ff3ee7fdcebd6a382f299b410b3e4363eaf5ef4eea 
+Checksum: PASS   Iso: PASS   porteus-5.01-mate               https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-MATE-v5.01-x86_64.iso  725bec3a40c9d58cea9914a7352298e6583f3a236716b5fe2ffaacdfaf2fb951 
+Checksum: PASS   Iso: PASS   porteus-5.01-openbox            https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-OPENBOX-v5.01-x86_64.iso  625f8e14c208cdc9a01816630141239b94586db883294fc9ef3715bcd677662f 
+Checksum: PASS   Iso: PASS   porteus-5.01-xfce               https://mirrors.dotsrc.org/porteus/x86_64/Porteus-v5.01/Porteus-XFCE-v5.01-x86_64.iso  e38384ce9bb1d9a679796cbe7c497b2f0503915252936abb965e6a0c56fd51d2 
+
+# Time for porteus test set: 8 secs, for 8 test/s 
+
+
+
+OS > PRIMTUX  @ 16:12 / 16:21:43
+
+Checksum: PASS   Iso: PASS   primtux-7-2022-10               https://sourceforge.net/projects/primtux/files/Distribution/PrimTux7-amd64-2022-10.iso  9a4da4c6f83d65180ca7dcafbd77296a 
+
+# Time for primtux test set: 4 secs, for 1 test/s 
+
+
+
+OS > PROXMOX-VE  @ 16:12 / 16:21:48
+
+## 04/2025 made DYNAMIC
+
+Checksum: PASS   Iso: PASS   proxmox-ve-9.3-1                https://enterprise.proxmox.com/iso/proxmox-ve_9.3-1.iso  cc4fc97b9ac3a5712ad5b665195753571923a18e11f5c2ebb113fdc29a50bd36 
+Checksum: PASS   Iso: PASS   proxmox-ve-9.2-1                https://enterprise.proxmox.com/iso/proxmox-ve_9.2-1.iso  4e88fe416df9b527624a175f24c9aa07c714d3332afb1ee3dbf3879573ef2c6c 
+Checksum: PASS   Iso: PASS   proxmox-ve-9.1-1                https://enterprise.proxmox.com/iso/proxmox-ve_9.1-1.iso  6d8f5afc78c0c66812d7272cde7c8b98be7eb54401ceb045400db05eb5ae6d22 
+
+# Time for proxmox-ve test set: 12 secs, for 3 test/s 
+
+
+
+OS > PUREOS  @ 16:12 / 16:22:01
+
+## UPDATE to new storage  (08/2026)
+
+Checksum: PASS   Iso: PASS   pureos-latest-gnome             https://storage.puri.sm/pureos/images/current/latest/gnome/pureos-11-gnome-live-20260515_amd64.iso  2d27e60b22ffa5a336118817dc4b24a27faa303261768d3634ea4d5ec83b6365 
+Checksum: PASS   Iso: PASS   pureos-latest-plasma            https://storage.puri.sm/pureos/images/current/latest/plasma/pureos-11-plasma-live-20260515_amd64.iso  48bc16adb4043eeede800f19fb017a4f0211ac64927957ff4fc71fc9440b66e4 
+
+# Time for pureos test set: 6 secs, for 2 test/s 
+
+
+
+OS > REACTOS  @ 16:12 / 16:22:07
+
+Checksum: n/a    Iso: PASS   reactos-latest                  https://deac-ams.dl.sourceforge.net/project/reactos/ReactOS/0.4.16/ReactOS-0.4.16-i386.zip?viasf=1&fid=72e272d45031487d&e=1797780128&st=3epfKWVoRYZxNA6BndNV3w   
+
+# Time for reactos test set: 7 secs, for 1 test/s 
+
+
+
+OS > REBORNOS  @ 16:12 / 16:22:15
+
+Checksum: PASS   Iso: PASS   rebornos-latest                 https://cdn.soulharsh007.dev/RebornOS-ISO/rebornos_iso-2026.01.22-x86_64.iso  45b55fcd59821babf18d7130aa2da999 
+
+# Time for rebornos test set: 2 secs, for 1 test/s 
+
+
+
+OS > ROCKYLINUX  @ 16:12 / 16:22:17
+
+## 09/2025 and 12/2025  UPDATE and FIX
+
+Checksum: PASS   Iso: PASS   rockylinux-10.2-Gnome           https://dl.rockylinux.org/vault/rocky/10.2/live/x86_64/Rocky-10-Workstation-x86_64-latest.iso  9a8241ce991398841ab15a1af2e7d66d51a7c675cab639d9b4463e94ec8aa11a 
+Checksum: PASS   Iso: PASS   rockylinux-10.2-KDE             https://dl.rockylinux.org/vault/rocky/10.2/live/x86_64/Rocky-10-KDE-x86_64-latest.iso  78f1208c4c836e51570fc0daccbebf8fa51bb7782de36cf64fb1f760fae16eea 
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Cinnamon         https://dl.rockylinux.org/vault/rocky/9.8/live/x86_64/Rocky-9-Cinnamon-x86_64-latest.iso  b473c5684265deb657463c9d022b28810bb0232ed13f3efc0690f8104d7b4f4e 
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Gnome            https://dl.rockylinux.org/vault/rocky/9.8/live/x86_64/Rocky-9-Workstation-x86_64-latest.iso  1a6d3d5fcfa855d0ded006ea24e112fd5ea3656b74da886ea97724df5772fe87 
+Checksum: PASS   Iso: PASS   rockylinux-9.8-KDE              https://dl.rockylinux.org/vault/rocky/9.8/live/x86_64/Rocky-9-KDE-x86_64-latest.iso  8a3ddc72b30a9b1c25f75300a40dfcffbfe972f26e48533e90717ebb978657d5 
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Mate             https://dl.rockylinux.org/vault/rocky/9.8/live/x86_64/Rocky-9-MATE-x86_64-latest.iso  b2e6339915d0f89331a3f39e316daaa4beaf0f939308f26e77d6d9f3775a2b76 
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Xfce             https://dl.rockylinux.org/vault/rocky/9.8/live/x86_64/Rocky-9-XFCE-x86_64-latest.iso  58bc457a6e0bd601549c0d93630379a271f3094be60bb5abb8a20141966d6ed0 
+Checksum: PASS   Iso: PASS   rockylinux-8.9-Gnome            https://dl.rockylinux.org/vault/rocky/8.9/live/x86_64/Rocky-8-Workstation-x86_64-latest.iso  652b6a31af707fc29bf619fe8c567cc934abf0ed654f0f77c906ae48b811f9c1 
+Checksum: PASS   Iso: PASS   rockylinux-8.9-KDE              https://dl.rockylinux.org/vault/rocky/8.9/live/x86_64/Rocky-8-KDE-x86_64-latest.iso  b178a27082b88ba80578698216789fb92b4e40e8f1951772ffa7b6514c6136b7 
+Checksum: PASS   Iso: PASS   rockylinux-8.9-Mate             https://dl.rockylinux.org/vault/rocky/8.9/live/x86_64/Rocky-8-MATE-x86_64-latest.iso  70c3591615686d5a58efbe019fd449dba146cb2ca297b0e76009edb5cd157457 
+Checksum: PASS   Iso: PASS   rockylinux-8.9-Xfce             https://dl.rockylinux.org/vault/rocky/8.9/live/x86_64/Rocky-8-XFCE-x86_64-latest.iso  c4bdb753c4f5f5c714e54cb324ca4c3fc9c0f3e2b70e007a6635a4da0cea658a 
+
+# Time for rockylinux test set: 11 secs, for 11 test/s 
+
+
+
+OS > SIDUCTION  @ 16:12 / 16:22:28
+
+## FIX url and hash, plus make dynamic (if list happens to show up)
+# 10/2026 UPDATE md5 to sha256
+
+Checksum: PASS   Iso: PASS   siduction-latest-kde            https://mirror.math.princeton.edu/pub/siduction/iso/Big_Crime/kde/siduction-2026.1.0-Big_Crime-kde-amd64-202610181233.iso  787ed5878517cfc3a35b875aa5a99b60a6c5b20bf5fc0cd420e840c0343197bd 
+Checksum: PASS   Iso: PASS   siduction-latest-lxqt           https://mirror.math.princeton.edu/pub/siduction/iso/Big_Crime/lxqt/siduction-2024.1.0-Shine_on-lxqt-amd64-202412261736.iso  46d37489d9c8e4cd0110304ecbf62c7ddb7e7e476aec5f83de324a6fe7125538 
+Checksum: PASS   Iso: PASS   siduction-latest-nox            https://mirror.math.princeton.edu/pub/siduction/iso/Big_Crime/nox/siduction-2026.1.0-Big_Crime-nox-amd64-202610181341.iso  fd3c1b60b4d77627ca9a649538be982441c1ea0717d396f66e3ace5e081d8c1f 
+Checksum: PASS   Iso: PASS   siduction-latest-xfce           https://mirror.math.princeton.edu/pub/siduction/iso/Big_Crime/xfce/siduction-2026.1.0-Big_Crime-xfce-amd64-202610191422.iso  89beb9380a8205ca2c7cf3355cd9c76e99def90af13a5e50f03c535ad2a3a7e2 
+Checksum: PASS   Iso: PASS   siduction-latest-xorg           https://mirror.math.princeton.edu/pub/siduction/iso/Big_Crime/xorg/siduction-2026.1.0-Big_Crime-xorg-amd64-202610181325.iso  9876d7d318f227921223108fd9f565130bbdcfa18dfe35b7a6dedaab13452d72 
+
+# Time for siduction test set: 11 secs, for 5 test/s 
+
+
+
+OS > SLACKWARE  @ 16:12 / 16:22:40
+
+## 12/2026 UPDATE to Live-GUI and make faster > 3m to 3s ...
+
+Checksum: PASS   Iso: PASS   slackware-latest-rolling        https://slackware.uk/liveslak/slackware64-current-live/slackware64-live-current.iso  ead67948d6c2aab20e618a9958831a66e36f0bc31e3605665b5811b93732b789 
+Checksum: PASS   Iso: PASS   slackware-latest-stable         https://slackware.uk/liveslak/slackware64-15.0-live/slackware64-live-15.0.iso  09c96ac2ddad224afa28fcc0bcc702f73d9a30a02b17b440e8bb7465af711171 
+
+# Time for slackware test set: 3 secs, for 2 test/s 
+
+
+
+OS > SLAX  @ 16:12 / 16:22:43
+
+## 11/2026 UPDATE for 2026 release
+
+Checksum: PASS   Iso: PASS   slax-debian2026                 https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026/slax-2026.13-64bit-5.iso  b7cf7c6b03fce3bca7b45af104f953c6088ddda0d2e0183a21bf8422587f3148 
+Checksum: PASS   Iso: PASS   slax-debian2023                 https://ftp.fi.muni.cz/pub/linux/slax/Slax-12.x/slax-64bit-debian-12.2.0.iso  96369071b0eeed78f6bb64b8148cbb34 
+Checksum: PASS   Iso: PASS   slax-slackware2023              https://ftp.fi.muni.cz/pub/linux/slax/Slax-15.x/slax-64bit-slackware-15.0.4.iso  cff979cd5e3972361c2d9ee6e7c5e2f4 
+
+# Time for slax test set: 4 secs, for 3 test/s 
+
+
+
+OS > SLINT  @ 16:12 / 16:22:48
+
+## 06/2025  FIX releases (only 15.0, and hopefully higher, has downloadable iso's)
+
+Checksum: PASS   Iso: PASS   slint-15.0                      https://slackware.uk/slint/x86_64/slint-15.0/iso/slint64-15.0-10.iso  bd551e2b5dd36410a50d7c3ee38fcaa12259d976a6f9b0ebe9e72fd92898179e 
+
+# Time for slint test set: 1 secs, for 1 test/s 
+
+
+
+OS > SLITAZ  @ 16:12 / 16:22:50
+
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
+
+Checksum: PASS   Iso: PASS   slitaz-rolling-core-5in1        http://mirror.slitaz.org/iso/rolling/slitaz-rolling-core-5in1.iso  28ee2904e27ee2f27ba8847bd504a824 
+Checksum: PASS   Iso: PASS   slitaz-rolling-core             http://mirror.slitaz.org/iso/rolling/slitaz-rolling-core.iso  6c31675694a83db594024a809e625a11 
+Checksum: PASS   Iso: PASS   slitaz-rolling-core64           http://mirror.slitaz.org/iso/rolling/slitaz-rolling-core64.iso  a30985eefcdc0ecf269d2327fcb819c7 
+Checksum: PASS   Iso: PASS   slitaz-rolling-loram            http://mirror.slitaz.org/iso/rolling/slitaz-rolling-loram.iso  771f43dc3fe50a760c1bcf5a250fbe96 
+Checksum: PASS   Iso: PASS   slitaz-rolling-preinit          http://mirror.slitaz.org/iso/rolling/slitaz-rolling-preinit.iso  5590c481a24725f1ec263d03576267b7 
+Checksum: PASS   Iso: PASS   slitaz-rolling                  http://mirror.slitaz.org/iso/rolling/slitaz-rolling.iso  fbd81b8d800f314976e9a25a57c33ee6 
+
+# Time for slitaz test set: 5 secs, for 6 test/s 
+
+
+
+OS > SLITAZ  @ 16:12 / 16:22:55
+
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
+
+Checksum: PASS   Iso: PASS   slitaz-rolling-core-5in1        http://mirror.slitaz.org/iso/rolling/slitaz-rolling-core-5in1.iso  28ee2904e27ee2f27ba8847bd504a824 
+Checksum: PASS   Iso: PASS   slitaz-rolling-core             http://mirror.slitaz.org/iso/rolling/slitaz-rolling-core.iso  6c31675694a83db594024a809e625a11 
+Checksum: PASS   Iso: PASS   slitaz-rolling-core64           http://mirror.slitaz.org/iso/rolling/slitaz-rolling-core64.iso  a30985eefcdc0ecf269d2327fcb819c7 
+Checksum: PASS   Iso: PASS   slitaz-rolling-loram            http://mirror.slitaz.org/iso/rolling/slitaz-rolling-loram.iso  771f43dc3fe50a760c1bcf5a250fbe96 
+Checksum: PASS   Iso: PASS   slitaz-rolling-preinit          http://mirror.slitaz.org/iso/rolling/slitaz-rolling-preinit.iso  5590c481a24725f1ec263d03576267b7 
+Checksum: PASS   Iso: PASS   slitaz-rolling                  http://mirror.slitaz.org/iso/rolling/slitaz-rolling.iso  fbd81b8d800f314976e9a25a57c33ee6 
+
+# Time for slitaz test set: 5 secs, for 12 test/s 
+
+
+
+OS > SOLUS  @ 16:12 / 16:23:01
+
+## UPDATE and FIX (again at 08/2026)
+
+Checksum: PASS   Iso: PASS   solus-latest-Budgie             https://downloads.getsol.us/isos/2026-04-18/Solus-Budgie-Release-2026-04-18.iso  b99324e51d20d029f35932770a7d0f43dad64dc9bca11ec34a6b83cea603b579 
+Checksum: PASS   Iso: PASS   solus-latest-GNOME              https://downloads.getsol.us/isos/2026-04-18/Solus-GNOME-Release-2026-04-18.iso  059c6718b461775efb67e21d19d3dc13fcead0b43691e9787e704fbfbe61841c 
+Checksum: PASS   Iso: PASS   solus-latest-Plasma             https://downloads.getsol.us/isos/2026-04-18/Solus-Plasma-Release-2026-04-18.iso  446975fead7202c3e6d748b1833a62b79fedef26c7a96ca76a848bcc5551ed63 
+Checksum: PASS   Iso: PASS   solus-latest-Xfce               https://downloads.getsol.us/isos/2026-04-18/Solus-Xfce-Release-2026-04-18.iso  a3085fa5c0171420e46e1554191fffe66e50dbea70c37e9d6cc4ec79fb557895 
+
+# Time for solus test set: 4 secs, for 4 test/s 
+
+
+
+OS > SPARKYLINUX  @ 16:12 / 16:23:06
+
+## 06/2025 UPDATED and made semi DYNAMIC  12/2026 further UPDATED and selection given more focus and speed,
+#  as website is changeable and extensive, is also mirrored and can be slow ...
+
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-LXQt        https://sourceforge.net/projects/sparkylinux/files/lxqt/sparkylinux-2026.09-x86_64-lxqt.iso  e313c47a522259dc6f1f28415672a6bc 
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-MATE        https://sourceforge.net/projects/sparkylinux/files/mate/sparkylinux-2026.09-x86_64-mate.iso  93d029b1710da0a1450d55d9551ce66e 
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-Xfce        https://sourceforge.net/projects/sparkylinux/files/xfce/sparkylinux-2026.09-x86_64-xfce.iso  bbc3c5cdfcb0cf7215f2263e3c3d0045 
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-KDE         https://sourceforge.net/projects/sparkylinux/files/kde/sparkylinux-2026.09-x86_64-kde.iso  e5b1d5b8b7fe02e327972613ea9cc1a5 
+
+# Time for sparkylinux test set: 20 secs, for 4 test/s 
+
+
+
+OS > SPIRALLINUX  @ 16:12 / 16:23:27
+
+## 04/2025 made semi DYNAMIC, and with 11/2026 update to test_all routine; but to REVIEW for removal due to distro inactivity
+
+Checksum: PASS   Iso: PASS   spirallinux-latest-Plasma       https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_Plasma_12.231120_x86-64.iso  b4e9dfa2a7933f15335c611d56f36c1a 
+Checksum: PASS   Iso: PASS   spirallinux-latest-XFCE         https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_XFCE_12.231120_x86-64.iso  deff3363994506315e9b3af6c617c31e 
+Checksum: PASS   Iso: PASS   spirallinux-latest-Mate         https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_Mate_12.231120_x86-64.iso  394944170f36366f702d4a021980ba34 
+Checksum: PASS   Iso: PASS   spirallinux-latest-LXQt         https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_LXQt_12.231120_x86-64.iso  51c4c2925df942c72f8957f8ddb218ad 
+Checksum: PASS   Iso: PASS   spirallinux-latest-Gnome        https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_Gnome_12.231120_x86-64.iso  77490fa9495430a62cc029b5d64203dc 
+Checksum: PASS   Iso: PASS   spirallinux-latest-Budgie       https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_Budgie_12.231120_x86-64.iso  2553233bcf01123f484ca96d91d16536 
+Checksum: PASS   Iso: PASS   spirallinux-latest-Cinnamon     https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_Cinnamon_12.231120_x86-64.iso  3204fea27d394e6f71fc57d54c0604ff 
+Checksum: PASS   Iso: PASS   spirallinux-latest-Builder      https://sourceforge.net/projects/spirallinux/files/12.231120/SpiralLinux_Builder_12.231120_x86-64.iso  7cf68bfb42ff61113b78b8ef003f8505 
+
+# Time for spirallinux test set: 20 secs, for 8 test/s 
+
+
+
+OS > TAILS  @ 16:12 / 16:23:48
+
+## 10/2026 UPDATE, FIX and make dynamic (no json now)
+
+Checksum: n/a    Iso: PASS   tails-stable                    https://download.tails.net/tails/stable/tails-amd64-7.19.1/tails-amd64-7.19.1.iso   
+
+# Time for tails test set: 1 secs, for 1 test/s 
+
+
+
+OS > TINYCORE  @ 16:12 / 16:23:50
+
+## 12/2025 UPDATED, FIXED and made DYNAMIC
+
+Checksum: PASS   Iso: PASS   tinycore-17.x-Core              http://www.tinycorelinux.net/17.x/x86/release/Core-17.1.iso  8d5efae4cbf4ba463fa012d29e58918e 
+Checksum: PASS   Iso: PASS   tinycore-17.x-TinyCore          http://www.tinycorelinux.net/17.x/x86/release/TinyCore-17.1.iso  42db5663757add090857059c096a6801 
+Checksum: PASS   Iso: PASS   tinycore-17.x-CorePlus          http://www.tinycorelinux.net/17.x/x86/release/CorePlus-17.1.iso  c681af3450c9890b6bd816fb8d8ea491 
+Checksum: PASS   Iso: PASS   tinycore-17.x-CorePure64        http://www.tinycorelinux.net/17.x/x86_64/release/CorePure64-17.1.iso  9e1332dabf3c71435cf5fdf288df81cd 
+Checksum: PASS   Iso: PASS   tinycore-17.x-TinyCorePure64    http://www.tinycorelinux.net/17.x/x86_64/release/TinyCorePure64-17.1.iso  5af84de14af1ec1ad44705dfc55cb8d6 
+Checksum: PASS   Iso: PASS   tinycore-16.x-Core              http://www.tinycorelinux.net/16.x/x86/release/Core-16.2.iso  26a1b47200d4820d46f161b783f5e6eb 
+Checksum: PASS   Iso: PASS   tinycore-16.x-TinyCore          http://www.tinycorelinux.net/16.x/x86/release/TinyCore-16.2.iso  6ec6c722cf9dfac1c65f1977c5ce340b 
+Checksum: PASS   Iso: PASS   tinycore-16.x-CorePlus          http://www.tinycorelinux.net/16.x/x86/release/CorePlus-16.2.iso  51fa3f08b76b36cbbe7d3ce0469332ab 
+Checksum: PASS   Iso: PASS   tinycore-16.x-CorePure64        http://www.tinycorelinux.net/16.x/x86_64/release/CorePure64-16.2.iso  9625854d8ac6156f89e20cfa6d69cc24 
+Checksum: PASS   Iso: PASS   tinycore-16.x-TinyCorePure64    http://www.tinycorelinux.net/16.x/x86_64/release/TinyCorePure64-16.2.iso  439711f6339944989b690819ea299373 
+
+# Time for tinycore test set: 9 secs, for 10 test/s 
+
+
+
+OS > TRISQUEL  @ 16:12 / 16:24:00
+
+## 04/2025 made DYNAMIC  08/2025  FIXED hash checker - updated to sha256
+
+Checksum: PASS   Iso: PASS   trisquel-12.0-mate              https://mirrors.ocf.berkeley.edu/trisquel-images/trisquel_12.0_amd64.iso  ff5a24ef41101868c01389fc215dad72de9874c50e3049e666cd4202f8232235 
+Checksum: PASS   Iso: PASS   trisquel-12.0-lxde              https://mirrors.ocf.berkeley.edu/trisquel-images/trisquel-mini_12.0_amd64.iso  827fb486afb195a6f16cc013273eaaeb5931ecd0a01c0b4d81b3c2fbc0886bb5 
+Checksum: PASS   Iso: PASS   trisquel-12.0-kde               https://mirrors.ocf.berkeley.edu/trisquel-images/triskel_12.0_amd64.iso  3cf04d207568071df58b0a9b05d01c6719f05c85c2d7e9b0ce318352a8536a1c 
+Checksum: PASS   Iso: PASS   trisquel-12.0-sugar             https://mirrors.ocf.berkeley.edu/trisquel-images/trisquel-sugar_12.0_amd64.iso  cd0a2fc6c719019485473e0e4d3ef5dee2e5641e624ceaf1afe1e3752fdf1d6f 
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-mate            https://mirrors.ocf.berkeley.edu/trisquel-images/trisquel_11.0.1_amd64.iso  259e769fda834b14ae38a94543deb7072599cb759b8dde2c4a547e710cb7aea5 
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-lxde            https://mirrors.ocf.berkeley.edu/trisquel-images/trisquel-mini_11.0.1_amd64.iso  2c479104f19f15897817d05aed1a61938103b8b0cd0b862d943735e7af4e2fa4 
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-kde             https://mirrors.ocf.berkeley.edu/trisquel-images/triskel_11.0.1_amd64.iso  a0c9870b22b9fe9579f9e3f8268e7f22ba04f84c999956ab17b4aba9c2c0fef0 
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-sugar           https://mirrors.ocf.berkeley.edu/trisquel-images/trisquel-sugar_11.0.1_amd64.iso  0176ec2eb455e63521ec0b78d1a6f5bd99ab862bf67d8f080bbae8e833497a11 
+
+# Time for trisquel test set: 15 secs, for 8 test/s 
+
+
+
+OS > TUXEDO-OS  @ 16:12 / 16:24:16
+
+Checksum: PASS   Iso: PASS   tuxedo-os-current               https://os.tuxedocomputers.com/TUXEDO-OS_current.iso  25d5db9daceea96d332fea826f166890615abfd5f93b943019330e911bd19f26 
+
+# Time for tuxedo-os test set: 1 secs, for 1 test/s 
+
+
+
+OS > UBUNTU  @ 16:12 / 16:24:17
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-22.04                    https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.iso  bfd1cee02bc4f35db939e69b934ba49a39a378797ce9aee20f6e3e3e728fefbf 
+Checksum: PASS   Iso: PASS   ubuntu-24.04                    https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.iso  4da4a0c9035da8e68a59a838674f403f0a54472c78a83b4fb7f78d03588f85a7 
+Checksum: PASS   Iso: PASS   ubuntu-26.04                    https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso  601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f 
+Checksum: PASS   Iso: PASS   ubuntu-26.10                    https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso  19efc38dde60055b192526bfbba075ac1da23992f1b006ddd41cbd30db0d9b0c 
+Checksum: PASS   Iso: PASS   ubuntu-daily-live               http://cdimage.ubuntu.com/ubuntu/tenacious/daily-live/current/tenacious-desktop-amd64.iso  310732858c0852c114658821573186d3359292be4bb9f2ee36e47d71e5c416de 
+
+# Time for ubuntu test set: 5 secs, for 120 test/s 
+
+
+
+OS > UBUNTU-BUDGIE  @ 16:12 / 16:24:22
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-budgie-24.04             https://cdimage.ubuntu.com/ubuntu-budgie/releases/24.04/release/ubuntu-budgie-24.04.5-desktop-amd64.iso  40435a36706c39844187c660fb6f20ccf23a787fae356dc8b5cb4572b93846fe 
+Checksum: PASS   Iso: PASS   ubuntu-budgie-26.04             https://cdimage.ubuntu.com/ubuntu-budgie/releases/26.04/release/ubuntu-budgie-26.04.1-desktop-amd64.iso  a0a712266e536246786a4e29f6d0d7328326b9b4b54f746202a8575208c23921 
+Checksum: PASS   Iso: PASS   ubuntu-budgie-26.10             https://cdimage.ubuntu.com/ubuntu-budgie/releases/26.10/release/ubuntu-budgie-26.10-desktop-amd64.iso  b9b278b0bd6afe65ceaf75c0e9af44aaab2682bb01513dbae4ec0661fb3a992d 
+Checksum: PASS   Iso: PASS   ubuntu-budgie-daily-live        http://cdimage.ubuntu.com/ubuntu-budgie/tenacious/daily-live/current/tenacious-desktop-amd64.iso  963112545b0066220416f4d4214a6833bf0b4341404ccaeeb5a6f0388b4bdeda 
+
+# Time for ubuntu-budgie test set: 3 secs, for 4 test/s 
+
+
+
+OS > UBUNTUCINNAMON  @ 16:12 / 16:24:26
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntucinnamon-24.04            https://cdimage.ubuntu.com/ubuntucinnamon/releases/24.04/release/ubuntucinnamon-24.04.5-desktop-amd64.iso  7fef6d987a29d2a81e4edac3fc6d640ce533f1d95d82c28119baaefc9fbd4721 
+Checksum: PASS   Iso: PASS   ubuntucinnamon-26.04            https://cdimage.ubuntu.com/ubuntucinnamon/releases/26.04/release/ubuntucinnamon-26.04.1-desktop-amd64.iso  ceb8156f6aabf597da4a98a9794a319d765b39c888a5200ae88f3915d22c8371 
+Checksum: PASS   Iso: PASS   ubuntucinnamon-26.10            https://cdimage.ubuntu.com/ubuntucinnamon/releases/26.10/release/ubuntucinnamon-26.10-desktop-amd64.iso  e0fe999fa11f666df7e9da38c4f90eae85cc8a01416af13e81ad81a22cbc6044 
+Checksum: PASS   Iso: PASS   ubuntucinnamon-daily-live       http://cdimage.ubuntu.com/ubuntucinnamon/tenacious/daily-live/current/tenacious-desktop-amd64.iso  502edc0a8ba4d6c9ba842a5b2c80bbf9c3d9133a132683b85e54ba2ce9d7e19a 
+
+# Time for ubuntucinnamon test set: 2 secs, for 4 test/s 
+
+
+
+OS > UBUNTUKYLIN  @ 16:12 / 16:24:29
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntukylin-24.04               https://cdimage.ubuntu.com/ubuntukylin/releases/24.04/release/ubuntukylin-24.04.5-desktop-amd64.iso  8c3c89a59b50d3fc9d1affd087d19a3a670ecc5b34cc1e3ab05137bd7ec1b553 
+Checksum: PASS   Iso: PASS   ubuntukylin-26.04               https://cdimage.ubuntu.com/ubuntukylin/releases/26.04/release/ubuntukylin-26.04.1-desktop-amd64.iso  53d34c1255a9ba3e83c1e6e69619e494de2ac10e7d01559fd61fb822a25c645e 
+Checksum: PASS   Iso: PASS   ubuntukylin-26.10               https://cdimage.ubuntu.com/ubuntukylin/releases/26.10/release/ubuntukylin-26.10-desktop-amd64.iso  f86a243f71a23a37baa4e5372119ab6fc0adc264db77378ddeef4337ac3e6f0c 
+Checksum: PASS   Iso: PASS   ubuntukylin-daily-live          http://cdimage.ubuntu.com/ubuntukylin/tenacious/daily-live/current/tenacious-desktop-amd64.iso  a9041a9d7dd8dc8b3c1b1d5c0d4e48f79b890183a8caadc05da76b3b324c0105 
+
+# Time for ubuntukylin test set: 3 secs, for 4 test/s 
+
+
+
+OS > UBUNTU-MATE  @ 16:12 / 16:24:33
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-mate-24.04               https://cdimage.ubuntu.com/ubuntu-mate/releases/24.04/release/ubuntu-mate-24.04.5-desktop-amd64.iso  60430d35da5c0bdb3d84a2fdf4052495256fc26ec300d7cd5a9933a534f0422c 
+Checksum: PASS   Iso: PASS   ubuntu-mate-26.10               https://cdimage.ubuntu.com/ubuntu-mate/releases/26.10/release/ubuntu-mate-26.10-desktop-amd64.iso  383a61f97daa07bcc4f0081c99e39c6cfd2d5d4ddaceaa27330c2144b128044e 
+Checksum: PASS   Iso: PASS   ubuntu-mate-daily-live          http://cdimage.ubuntu.com/ubuntu-mate/tenacious/daily-live/current/tenacious-desktop-amd64.iso  fbe9e482744d516dfcc2ed65d51810ef91241f410a5dec9b60d88245edbf70a3 
+
+# Time for ubuntu-mate test set: 2 secs, for 3 test/s 
+
+
+
+OS > UBUNTU-SERVER  @ 16:12 / 16:24:35
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-server-22.04             https://releases.ubuntu.com/22.04/ubuntu-22.04.5-live-server-amd64.iso  9bc6028870aef3f74f4e16b900008179e78b130e6b0b9a140635434a46aa98b0 
+Checksum: PASS   Iso: PASS   ubuntu-server-24.04             https://releases.ubuntu.com/24.04/ubuntu-24.04.5-live-server-amd64.iso  97f3d7ffb032c3eb3b23d2c8be9cc76e60c2c1f2c0146ba5ba9fe01cafae0fd8 
+Checksum: PASS   Iso: PASS   ubuntu-server-26.04             https://releases.ubuntu.com/26.04/ubuntu-26.04.1-live-server-amd64.iso  cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927 
+Checksum: PASS   Iso: PASS   ubuntu-server-26.10             https://releases.ubuntu.com/26.10/ubuntu-26.10-live-server-amd64.iso  c8e9d797f718404bdb1e282f8466fe6f5f2e9f03c814bdf11b31326d45200929 
+Checksum: PASS   Iso: PASS   ubuntu-server-daily-live        http://cdimage.ubuntu.com/ubuntu-server/tenacious/daily-live/current/tenacious-live-server-amd64.iso  67f028818125114e6dbf8c5285884ba72e772237fd34164e66db79e2de45b6fb 
+
+# Time for ubuntu-server test set: 4 secs, for 5 test/s 
+
+
+
+OS > UBUNTUSTUDIO  @ 16:12 / 16:24:40
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntustudio-26.04              https://cdimage.ubuntu.com/ubuntustudio/releases/26.04/release/ubuntustudio-26.04.1-desktop-amd64.iso  2b25d06203c8a2f60da23e20e3afd1fa400f8ff8104fd074c1b7e49fc3768084 
+Checksum: PASS   Iso: PASS   ubuntustudio-26.10              https://cdimage.ubuntu.com/ubuntustudio/releases/26.10/release/ubuntustudio-26.10-desktop-amd64.iso  00d1fb881501101b9f7e9fe5b22c5473f6c96fa4bb2b69f9c00e9ee69f537fe7 
+Checksum: PASS   Iso: PASS   ubuntustudio-daily-live         http://cdimage.ubuntu.com/ubuntustudio/tenacious/daily-live/current/tenacious-desktop-amd64.iso  3f80eab1f7f2a7e117ac3fdf8444381d0694e7a24339b7377adb354304ff3f98 
+
+# Time for ubuntustudio test set: 2 secs, for 3 test/s 
+
+
+
+OS > UBUNTU-UNITY  @ 16:12 / 16:24:43
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-unity-24.04              https://cdimage.ubuntu.com/ubuntu-unity/releases/24.04/release/ubuntu-unity-24.04.5-desktop-amd64.iso  ebed0b0cc60f8e4ff8108cfb435ad9476bf7cd735d0af8e95d76f60b47cc0af6 
+Checksum: PASS   Iso: PASS   ubuntu-unity-26.04              https://cdimage.ubuntu.com/ubuntu-unity/releases/26.04/release/ubuntu-unity-26.04-desktop-amd64.iso  b3c58a21a6936f709b7698d0fbd279489c174488dbba64ad837832d28d8bd5b0 
+Checksum: PASS   Iso: PASS   ubuntu-unity-26.10              https://cdimage.ubuntu.com/ubuntu-unity/releases/26.10/release/ubuntu-unity-26.10-desktop-amd64.iso  9c0b16093b2a77e0f6927bcaea2dbb3455f1b803e604156f9c393e2daf32cdf3 
+Checksum: PASS   Iso: PASS   ubuntu-unity-daily-live         http://cdimage.ubuntu.com/ubuntu-unity/tenacious/daily-live/current/tenacious-desktop-amd64.iso  eb80ca717eb2363fc66e1c02e56cea436671cba738425d9c5870eb6a57e9a9e5 
+
+# Time for ubuntu-unity test set: 3 secs, for 4 test/s 
+
+
+
+OS > VANILLAOS  @ 16:12 / 16:24:46
+
+## 04/2026 made DYNAMIC and 04/2025 updated to new number system
+
+Checksum: PASS   Iso: PASS   vanillaos-3.0                   https://github.com/Vanilla-OS/live-iso/releases/download/3.0/Vanilla-OS-3-stable-amd64.20261106.iso  78e81fc55310edda40c6296b972da1508d76fed8f56ecaf889db311f6f20f70d 
+Checksum: PASS   Iso: PASS   vanillaos-2.0                   https://github.com/Vanilla-OS/live-iso/releases/download/22.10-r8/VanillaOS-22.10-all.20230226.iso  e30d833a78ac2e383270344ba0438665aa37e624d602f17984237029594c87f6 
+
+# Time for vanillaos test set: 5 secs, for 2 test/s 
+
+
+
+OS > VOID  @ 16:12 / 16:24:52
+
+## 06/2025  FIXED invalid VOID folders (use 'current' only as some folders have variants)
+
+Checksum: PASS   Iso: PASS   void-20250202-glibc             https://repo-default.voidlinux.org/live/20250202/void-live-x86_64-20250202-base.iso  0f7439f500740f62dd18972cae448cec7d8a85032c7eb8f1bf946100d9a92161 
+Checksum: PASS   Iso: PASS   void-20250202-musl              https://repo-default.voidlinux.org/live/20250202/void-live-x86_64-musl-20250202-base.iso  0c46bf13a7a019c1fec0b2969201aecf09ff9a7646ef749e04ea63ead0c86404 
+Checksum: PASS   Iso: PASS   void-20250202-xfce-glibc        https://repo-default.voidlinux.org/live/20250202/void-live-x86_64-20250202-xfce.iso  40ff378e6cbc74680b30eb0af0003af0abc750b2589f18d4733f9f30bcc79d5b 
+Checksum: PASS   Iso: PASS   void-20250202-xfce-musl         https://repo-default.voidlinux.org/live/20250202/void-live-x86_64-musl-20250202-xfce.iso  eaf73fabc4256af9f048dd440ae3b707776aebf601d282d2d66a26c50f2bc802 
+
+# Time for void test set: 4 secs, for 4 test/s 
+
+
+
+OS > WINDOWS  @ 16:12 / 16:24:56
+
+## SORT, fix and tidy D/L that goes with main d/l function to work better with qqX
+
+Checksum: n/a    Iso: SKIP   windows-11-Arabic                  
+Checksum: n/a    Iso: SKIP   windows-11-Brazilian Portugues     
+Checksum: n/a    Iso: SKIP   windows-11-Bulgarian               
+Checksum: n/a    Iso: SKIP   windows-11-Chinese (Simplified     
+Checksum: n/a    Iso: SKIP   windows-11-Chinese (Traditiona     
+Checksum: n/a    Iso: SKIP   windows-11-Croatian                
+Checksum: n/a    Iso: SKIP   windows-11-Czech                   
+Checksum: n/a    Iso: SKIP   windows-11-Danish                  
+Checksum: n/a    Iso: SKIP   windows-11-Dutch                   
+Checksum: n/a    Iso: SKIP   windows-11-English (United Sta     
+Checksum: n/a    Iso: SKIP   windows-11-English Internation     
+Checksum: n/a    Iso: SKIP   windows-11-Estonian                
+Checksum: n/a    Iso: SKIP   windows-11-Finnish                 
+Checksum: n/a    Iso: SKIP   windows-11-French                  
+Checksum: n/a    Iso: SKIP   windows-11-French Canadian         
+Checksum: n/a    Iso: SKIP   windows-11-German                  
+Checksum: n/a    Iso: SKIP   windows-11-Greek                   
+Checksum: n/a    Iso: SKIP   windows-11-Hebrew                  
+Checksum: n/a    Iso: SKIP   windows-11-Hungarian               
+Checksum: n/a    Iso: SKIP   windows-11-Italian                 
+Checksum: n/a    Iso: SKIP   windows-11-Japanese                
+Checksum: n/a    Iso: SKIP   windows-11-Korean                  
+Checksum: n/a    Iso: SKIP   windows-11-Latvian                 
+Checksum: n/a    Iso: SKIP   windows-11-Lithuanian              
+Checksum: n/a    Iso: SKIP   windows-11-Norwegian               
+Checksum: n/a    Iso: SKIP   windows-11-Polish                  
+Checksum: n/a    Iso: SKIP   windows-11-Portuguese              
+Checksum: n/a    Iso: SKIP   windows-11-Romanian                
+Checksum: n/a    Iso: SKIP   windows-11-Russian                 
+Checksum: n/a    Iso: SKIP   windows-11-Serbian Latin           
+Checksum: n/a    Iso: SKIP   windows-11-Slovak                  
+Checksum: n/a    Iso: SKIP   windows-11-Slovenian               
+Checksum: n/a    Iso: SKIP   windows-11-Spanish                 
+Checksum: n/a    Iso: SKIP   windows-11-Spanish (Mexico)        
+Checksum: n/a    Iso: SKIP   windows-11-Swedish                 
+Checksum: n/a    Iso: SKIP   windows-11-Thai                    
+Checksum: n/a    Iso: SKIP   windows-11-Turkish                 
+Checksum: n/a    Iso: SKIP   windows-11-Ukrainian               
+Checksum: n/a    Iso: SKIP   windows-10-Arabic                  
+Checksum: n/a    Iso: SKIP   windows-10-Brazilian Portugues     
+Checksum: n/a    Iso: SKIP   windows-10-Bulgarian               
+Checksum: n/a    Iso: SKIP   windows-10-Chinese (Simplified     
+Checksum: n/a    Iso: SKIP   windows-10-Chinese (Traditiona     
+Checksum: n/a    Iso: SKIP   windows-10-Croatian                
+Checksum: n/a    Iso: SKIP   windows-10-Czech                   
+Checksum: n/a    Iso: SKIP   windows-10-Danish                  
+Checksum: n/a    Iso: SKIP   windows-10-Dutch                   
+Checksum: n/a    Iso: SKIP   windows-10-English (United Sta     
+Checksum: n/a    Iso: SKIP   windows-10-English Internation     
+Checksum: n/a    Iso: SKIP   windows-10-Estonian                
+Checksum: n/a    Iso: SKIP   windows-10-Finnish                 
+Checksum: n/a    Iso: SKIP   windows-10-French                  
+Checksum: n/a    Iso: SKIP   windows-10-French Canadian         
+Checksum: n/a    Iso: SKIP   windows-10-German                  
+Checksum: n/a    Iso: SKIP   windows-10-Greek                   
+Checksum: n/a    Iso: SKIP   windows-10-Hebrew                  
+Checksum: n/a    Iso: SKIP   windows-10-Hungarian               
+Checksum: n/a    Iso: SKIP   windows-10-Italian                 
+Checksum: n/a    Iso: SKIP   windows-10-Japanese                
+Checksum: n/a    Iso: SKIP   windows-10-Korean                  
+Checksum: n/a    Iso: SKIP   windows-10-Latvian                 
+Checksum: n/a    Iso: SKIP   windows-10-Lithuanian              
+Checksum: n/a    Iso: SKIP   windows-10-Norwegian               
+Checksum: n/a    Iso: SKIP   windows-10-Polish                  
+Checksum: n/a    Iso: SKIP   windows-10-Portuguese              
+Checksum: n/a    Iso: SKIP   windows-10-Romanian                
+Checksum: n/a    Iso: SKIP   windows-10-Russian                 
+Checksum: n/a    Iso: SKIP   windows-10-Serbian Latin           
+Checksum: n/a    Iso: SKIP   windows-10-Slovak                  
+Checksum: n/a    Iso: SKIP   windows-10-Slovenian               
+Checksum: n/a    Iso: SKIP   windows-10-Spanish                 
+Checksum: n/a    Iso: SKIP   windows-10-Spanish (Mexico)        
+Checksum: n/a    Iso: SKIP   windows-10-Swedish                 
+Checksum: n/a    Iso: SKIP   windows-10-Thai                    
+Checksum: n/a    Iso: SKIP   windows-10-Turkish                 
+Checksum: n/a    Iso: SKIP   windows-10-Ukrainian               
+
+# Time for windows test set: 0 secs, for 76 test/s 
+
+
+
+OS > WINDOWS-SERVER  @ 16:12 / 16:24:57
+
+Checksum: n/a    Iso: SKIP   windows-server-2022-English (U     
+Checksum: n/a    Iso: SKIP   windows-server-2022-Chinese (S     
+Checksum: n/a    Iso: SKIP   windows-server-2022-French         
+Checksum: n/a    Iso: SKIP   windows-server-2022-German         
+Checksum: n/a    Iso: SKIP   windows-server-2022-Italian        
+Checksum: n/a    Iso: SKIP   windows-server-2022-Japanese       
+Checksum: n/a    Iso: SKIP   windows-server-2022-Russian        
+Checksum: n/a    Iso: SKIP   windows-server-2022-Spanish        
+Checksum: n/a    Iso: SKIP   windows-server-2019-English (U     
+Checksum: n/a    Iso: SKIP   windows-server-2019-Chinese (S     
+Checksum: n/a    Iso: SKIP   windows-server-2019-French         
+Checksum: n/a    Iso: SKIP   windows-server-2019-German         
+Checksum: n/a    Iso: SKIP   windows-server-2019-Italian        
+Checksum: n/a    Iso: SKIP   windows-server-2019-Japanese       
+Checksum: n/a    Iso: SKIP   windows-server-2019-Russian        
+Checksum: n/a    Iso: SKIP   windows-server-2019-Spanish        
+Checksum: n/a    Iso: SKIP   windows-server-2016-English (U     
+Checksum: n/a    Iso: SKIP   windows-server-2016-Chinese (S     
+Checksum: n/a    Iso: SKIP   windows-server-2016-French         
+Checksum: n/a    Iso: SKIP   windows-server-2016-German         
+Checksum: n/a    Iso: SKIP   windows-server-2016-Italian        
+Checksum: n/a    Iso: SKIP   windows-server-2016-Japanese       
+Checksum: n/a    Iso: SKIP   windows-server-2016-Russian        
+Checksum: n/a    Iso: SKIP   windows-server-2016-Spanish        
+
+# Time for windows-server test set: 0 secs, for 24 test/s 
+
+
+
+OS > XUBUNTU  @ 16:12 / 16:24:58
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   xubuntu-24.04                   https://cdimage.ubuntu.com/xubuntu/releases/24.04/release/xubuntu-24.04.5-desktop-amd64.iso  4ed869ebf2b9f2f6118c1b60b9ed07576e8fe3d5cdfe10aae06869e669878b81 
+Checksum: PASS   Iso: PASS   xubuntu-26.04                   https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/xubuntu-26.04.1-desktop-amd64.iso  0cd5160f72ae6b7a26be7a29248b60cbd579b9e6aa8fbd274e95264da0ade43d 
+Checksum: PASS   Iso: PASS   xubuntu-26.10                   https://cdimage.ubuntu.com/xubuntu/releases/26.10/release/xubuntu-26.10-desktop-amd64.iso  8f5662cf26f320a8a2cda807f16b4ba66449cf9846946a47fc2e9aa6d1a56690 
+Checksum: PASS   Iso: PASS   xubuntu-daily-live              http://cdimage.ubuntu.com/xubuntu/tenacious/daily-live/current/tenacious-desktop-amd64.iso  75caf08e53870c6b1420f041a185e2e604f5e5488139902e550a3cf48777473e 
+
+# Time for xubuntu test set: 3 secs, for 4 test/s 
+
+
+
+OS > ZORIN  @ 16:12 / 16:25:02
+
+##  11/2025  FIXED repo url and hash check, 12/2026 made DYNAMIC, and FASTER
+
+Checksum: PASS   Iso: PASS   zorin-latest-core               https://ftp.nluug.nl/pub/os/Linux/distr/zorin/18/Zorin-OS-18.2-Core-64-bit.iso  af074bb908490b31a9ccb0ae728b77a0928c8b53b35d0a527e772c94b01bbeac 
+Checksum: PASS   Iso: PASS   zorin-latest-education          https://ftp.nluug.nl/pub/os/Linux/distr/zorin/18/Zorin-OS-18.2-Education-64-bit.iso  f10227c7f8edc97b43a78975e3c88dad66d94ef36bd14bb688a56281015de6ef 
+
+# Time for zorin test set: 6 secs, for 2 test/s 
+
+
+
+
+# TEST ALL - Start Time: 16:12:26  End Time: 16:25:09  Total Time: 0h:12m:43s 
+
+# Time for fedora test set: 84 secs, for 75 test/s 
+# Time for debian test set: 34 secs, for 27 test/s 
+# Time for spirallinux test set: 20 secs, for 8 test/s 
+# Time for sparkylinux test set: 20 secs, for 4 test/s 
+# Time for bodhi test set: 20 secs, for 3 test/s 
+# Time for artixlinux test set: 17 secs, for 18 test/s 
+# Time for trisquel test set: 15 secs, for 8 test/s 
+# Time for linuxlite test set: 15 secs, for 3 test/s 
+# Time for linuxmint test set: 14 secs, for 9 test/s 
+# Time for popos test set: 13 secs, for 6 test/s 
+# Time for manjaro test set: 13 secs, for 11 test/s 
+# Time for proxmox-ve test set: 12 secs, for 3 test/s 
+# Time for openbsd test set: 12 secs, for 13 test/s 
+# Time for siduction test set: 11 secs, for 5 test/s 
+# Time for rockylinux test set: 11 secs, for 11 test/s 
+# Time for garuda test set: 11 secs, for 10 test/s 
+# Time for cachyos test set: 11 secs, for 2 test/s 
+# Time for mxlinux test set: 10 secs, for 3 test/s 
+# Time for tinycore test set: 9 secs, for 10 test/s 
+# Time for mageia test set: 9 secs, for 3 test/s 
+# Time for macos test set: 9 secs, for 8 test/s 
+# Time for ghostbsd test set: 9 secs, for 6 test/s 
+# Time for freebsd test set: 9 secs, for 10 test/s 
+# Time for dragonflybsd test set: 9 secs, for 5 test/s 
+# Time for archcraft test set: 9 secs, for 1 test/s 
+# Time for porteus test set: 8 secs, for 8 test/s 
+# Time for parrotsec test set: 8 secs, for 4 test/s 
+# Time for endless test set: 8 secs, for 5 test/s 
+# Time for reactos test set: 7 secs, for 1 test/s 
+# Time for peppermint test set: 7 secs, for 2 test/s 
+# Time for haiku test set: 7 secs, for 6 test/s 
+# Time for alma test set: 7 secs, for 9 test/s 
+# Time for zorin test set: 6 secs, for 2 test/s 
+# Time for pureos test set: 6 secs, for 2 test/s 
+# Time for oraclelinux test set: 6 secs, for 4 test/s 
+# Time for opensuse test set: 6 secs, for 6 test/s 
+# Time for guix test set: 6 secs, for 2 test/s 
+# Time for gentoo test set: 6 secs, for 2 test/s 
+# Time for easyos test set: 6 secs, for 2 test/s 
+# Time for bazzite test set: 6 secs, for 4 test/s 
+# Time for vanillaos test set: 5 secs, for 2 test/s 
+# Time for ubuntu test set: 5 secs, for 120 test/s 
+# Time for slitaz test set: 5 secs, for 6 test/s 
+# Time for slitaz test set: 5 secs, for 12 test/s 
+# Time for pclinuxos test set: 5 secs, for 4 test/s 
+# Time for nwg-shell test set: 5 secs, for 2 test/s 
+# Time for nobara test set: 5 secs, for 3 test/s 
+# Time for nixos test set: 5 secs, for 4 test/s 
+# Time for netbsd test set: 5 secs, for 6 test/s 
+# Time for endeavouros test set: 5 secs, for 4 test/s 
+# Time for crunchbang++ test set: 5 secs, for 4 test/s 
+# Time for void test set: 4 secs, for 4 test/s 
+# Time for ubuntu-server test set: 4 secs, for 5 test/s 
+# Time for solus test set: 4 secs, for 4 test/s 
+# Time for slax test set: 4 secs, for 3 test/s 
+# Time for primtux test set: 4 secs, for 1 test/s 
+# Time for openindiana test set: 4 secs, for 3 test/s 
+# Time for nitrux test set: 4 secs, for 1 test/s 
+# Time for lmde test set: 4 secs, for 3 test/s 
+# Time for kali test set: 4 secs, for 2 test/s 
+# Time for gnomeos test set: 4 secs, for 2 test/s 
+# Time for devuan test set: 4 secs, for 3 test/s 
+# Time for deepin test set: 4 secs, for 3 test/s 
+# Time for bluestar test set: 4 secs, for 1 test/s 
+# Time for batocera test set: 4 secs, for 5 test/s 
+# Time for athenaos test set: 4 secs, for 2 test/s 
+# Time for antix test set: 4 secs, for 1 test/s 
+# Time for alpine test set: 4 secs, for 4 test/s 
+# Time for xubuntu test set: 3 secs, for 4 test/s 
+# Time for ubuntukylin test set: 3 secs, for 4 test/s 
+# Time for ubuntu-unity test set: 3 secs, for 4 test/s 
+# Time for ubuntu-budgie test set: 3 secs, for 4 test/s 
+# Time for slackware test set: 3 secs, for 2 test/s 
+# Time for lubuntu test set: 3 secs, for 4 test/s 
+# Time for kubuntu test set: 3 secs, for 4 test/s 
+# Time for kolibrios test set: 3 secs, for 3 test/s 
+# Time for kdeneon test set: 3 secs, for 3 test/s 
+# Time for freedos test set: 3 secs, for 1 test/s 
+# Time for edubuntu test set: 3 secs, for 4 test/s 
+# Time for centos-stream test set: 3 secs, for 4 test/s 
+# Time for biglinux test set: 3 secs, for 3 test/s 
+# Time for azurelinux test set: 3 secs, for 2 test/s 
+# Time for ubuntustudio test set: 2 secs, for 3 test/s 
+# Time for ubuntucinnamon test set: 2 secs, for 4 test/s 
+# Time for ubuntu-mate test set: 2 secs, for 3 test/s 
+# Time for rebornos test set: 2 secs, for 1 test/s 
+# Time for chimeralinux test set: 2 secs, for 2 test/s 
+# Time for archlinux test set: 2 secs, for 1 test/s 
+# Time for tuxedo-os test set: 1 secs, for 1 test/s 
+# Time for tails test set: 1 secs, for 1 test/s 
+# Time for slint test set: 1 secs, for 1 test/s 
+# Time for netboot test set: 1 secs, for 1 test/s 
+# Time for maboxlinux test set: 1 secs, for 1 test/s 
+# Time for kde-linux test set: 1 secs, for 1 test/s 
+# Time for elementary test set: 1 secs, for 1 test/s 
+# Time for devario test set: 1 secs, for 1 test/s 
+# Time for bunsenlabs test set: 1 secs, for 1 test/s 
+# Time for bluefin test set: 1 secs, for 1 test/s 
+# Time for blendos test set: 1 secs, for 1 test/s 
+# Time for aurora test set: 1 secs, for 1 test/s 
+# Time for windows-server test set: 0 secs, for 24 test/s 
+# Time for windows test set: 0 secs, for 76 test/s 
+
+
+
+FreeSpirit  Sat Dec 19 2026 
+
+All Tests Successfully Passed 
+

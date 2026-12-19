@@ -1,0 +1,291 @@
+
+
+
+## 11/2025 UPDATE and make DYNAMIC
+function releases_alma() {
+
+
+
+## 04/2026 Re-ADD due to upstream deletion and reconfigure dynamics
+function releases_antix() {
+
+## 12/20206 make FASTER
+function releases_archcraft() {
+
+## 11/2026 Dynamic UPDATE and FIX
+function releases_artixlinux() {
+
+
+
+## 12/2025 UPDATE to new repo (and add back after upstream removal)
+function releases_athenaos() {
+
+
+
+## 11/2026 add distro to qqX
+function releases_aurora() {
+
+
+## 01/2026 Use CORRECT decompression and space allocation methods
+mods_finalize_batocera() {
+
+
+
+## 11/2026 add distro to qqX
+function releases_bluefin() {
+
+
+
+## 06/2025 ADD new distro
+function releases_bluestar() {
+
+
+
+## 06/2025  FIX bodhi editions and make dynamic and 12/2026 make it a bit faster
+function editions_bodhi() {
+
+
+
+## 10/2024 dynamic FIX for new cdn setup and 11/2026 fix again
+function releases_cachyos() {
+
+
+
+## 01/2026  FIX - make sure that 'live' is grepped
+function releases_debian() {
+
+
+
+## 08/2026  UPDATE and FIX
+function releases_deepin() {
+
+
+
+## 11/2026  ADD new (and innovative) distro - worth a look
+function releases_devario() {
+
+
+
+## 12/2025  FIX and make dynamic - remove hardcoded namings
+function releases_devuan() {
+
+
+
+## 06/2025 REDUCED release count - over 20 is too many, and 10/2026 improve and FIX the grep
+function releases_dragonflybsd() {
+
+
+
+## 06/2025  FIX Easy OS release list
+function releases_easyos() {
+
+
+
+## 01/2026 made DYNAMIC and 10/2026 UPDATED for new servers and the base64 naming changes
+function releases_elementary() {
+
+
+
+## 04/2025 made DYNAMIC
+function releases_endeavouros() {
+
+## 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
+    # Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
+function releases_fedora() {
+
+
+
+## 10/2026  FIXED, UPDATED and made dynamic
+function releases_freedos() {
+
+
+
+## 08/2026  FIXED and UPDATED to new CDN
+function get_gentoo() {
+
+## 07/2025 FIXED and UPDATED  @ 12/2026 changed to new 'stable preview' and 'nightly' format
+#  Download site is now GUI access only. Checksums, dates and technical data are now fully hidden ...
+function releases_gnomeos() {
+
+## 07/2025  FIXED url and made dynamic (but no hash available)
+function releases_guix() {
+
+
+
+## 11/2026 ADD new distro to qGet list ...
+function releases_kde-linux() {
+
+
+
+## FIXED iso url, UPDATED releases 08/2026, updated folder naming 10/2026
+function releases_kdeneon() {
+
+
+
+## 04/2025 made DYNAMIC and 08/2025 add FIX for omitted dirs only having an RC sub-folder
+function releases_linuxlite() {
+
+
+
+## 09/2025  FIX and UPDATE mirror  12/2026 improve major focus
+function releases_linuxmint() {
+
+
+
+## 01/2026  FIXED, UPDATED mirror and made DYNAMIC
+function get_lmde() {
+
+# FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
+# and thus is breaking the hash check as the name is wrong
+function get_maboxlinux() {
+
+
+
+## 07/2025  UPGRADE only one release ... make dynamic
+function releases_mageia() {
+
+## FIX manjaro sway (again, 08/2026 and 10/2026) https://github.com/manjaro-sway/manjaro-sway
+# 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
+function editions_manjaro() {
+
+
+
+## 07/2025 UPDATED to FIX release numbers varying with flavor
+function releases_mxlinux() {
+
+
+
+## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash
+function releases_netbsd() {
+
+
+
+## 10/2026  FIX hash check and use CORRECT iso
+function releases_nitrux() {
+
+
+
+## qqX added, plus UPDATE 10/2026 and 12/2026
+function releases_nobara() {
+
+
+
+## 02/2026 FIX HASH and 11/2026 FIX for variations in release dates between versions
+function releases_openindiana() {
+
+
+
+## 07/2025  FIX and UPDATE to new folder styles and names
+function releases_opensuse() {
+
+## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ...
+# eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
+function releases_oraclelinux() {
+
+
+
+## 08/2025 and 06/2026  FIX hashes and folder greps
+function releases_parrotsec() {
+
+
+
+## FIX hash, update url and make dynamic (update mirror 08/2026)
+function releases_pclinuxos() {
+
+
+
+## 10/2026 UPDATE and FIX (only xfce now)
+function releases_peppermint() {
+
+
+## UPDATE and tweak (correct @11/2026 but unstable site and not yet dynamic)
+function releases_popos() {
+
+
+
+## UPDATE to new storage  (08/2026)
+function releases_pureos() {
+
+
+
+## 09/2025 and 12/2025  UPDATE and FIX
+function releases_rockylinux() {
+
+## FIX url and hash, plus make dynamic (if list happens to show up)
+# 10/2026 UPDATE md5 to sha256
+function releases_siduction() {
+
+
+
+## 12/2026 UPDATE to Live-GUI and make faster > 3m to 3s ...
+function releases_slackware() {
+
+
+
+## 11/2026 UPDATE for 2026 release
+function releases_slax() {
+
+## 06/2025  FIX releases (only 15.0, and hopefully higher, has downloadable iso's)
+function releases_slint() {
+
+
+
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
+function releases_slitaz() {
+
+
+
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
+function releases_slitaz() {
+
+
+
+## UPDATE and FIX (again at 08/2026)
+function releases_solus() {
+
+## 06/2025 UPDATED and made semi DYNAMIC  12/2026 further UPDATED and selection given more focus and speed,
+#  as website is changeable and extensive, is also mirrored and can be slow ...
+function releases_sparkylinux() {
+
+
+
+## 04/2025 made semi DYNAMIC, and with 11/2026 update to test_all routine; but to REVIEW for removal due to distro inactivity
+function releases_spirallinux() {
+
+
+
+## 10/2026 UPDATE, FIX and make dynamic (no json now)
+function get_tails() {
+
+
+
+## 12/2025 UPDATED, FIXED and made DYNAMIC
+function releases_tinycore() {
+
+
+
+## 04/2025 made DYNAMIC  08/2025  FIXED hash checker - updated to sha256
+function releases_trisquel() {
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+function releases_ubuntu() {
+
+
+
+## 04/2026 made DYNAMIC and 04/2025 updated to new number system
+function releases_vanillaos() {
+
+
+
+## 06/2025  FIXED invalid VOID folders (use 'current' only as some folders have variants)
+function releases_void() {
+
+
+## SORT, fix and tidy D/L that goes with main d/l function to work better with qqX
+get_windows() {
+
+
+
+##  11/2025  FIXED repo url and hash check, 12/2026 made DYNAMIC, and FASTER
+function releases_zorin() {

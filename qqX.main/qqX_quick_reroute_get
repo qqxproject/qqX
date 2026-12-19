@@ -527,13 +527,15 @@ run_distro_tests_UI() {
     elif [[ $TestDistros == "B" ]]; then ExitTestToMain=1 ; break
     elif [[ $TestDistros == "M" ]]; then
       printf "\n\n"
-      qGet_ModsListFile="/tmp/qqX/qGet.ModsList.@$(date +%Y.%b.%d).txt"
+      qGet_ModsListFile="/tmp/qqX/qGet.ModsList.$(date +%Y.%b.%d).txt"
       printf "" > "$qGet_ModsListFile"
       # checks for modded functions ending with OS name eg. releases_fedora()
       # BUT using 'cat' instead of 'tee' as using tee mashes things up slightly
-      for D in "${QGW_OS_Array[@]}"; do grep -s -m 1 -B 3 "${D}(" "$QG_Modpath" | tr '}' '\n' >> "$qGet_ModsListFile" 2>/dev/null ; done
+      for D in "${QGW_OS_Array[@]}"; do
+        grep -s -m 1 -B 3 "${D}(" "$QG_Modpath" | tr '}' '\n' | grep -v declare >> "$qGet_ModsListFile" 2>/dev/null
+      done
       cat "$qGet_ModsListFile" 2>/dev/null
-      printf "\n\n  Saved to:  %s" "$qGet_ModsListFile"
+      printf "\n\n  Saved to:  '%s'" "$qGet_ModsListFile"
       printf "\n\n"
     else
       test_internet_is_up
