@@ -162,7 +162,6 @@ function os_info {
         bazzite)          INFO="Bazzite|-|https://bazzite.gg/|UniversalBlue/Fedora - Container native gaming and a ready-to-game SteamOS like.";;
         bluefin)           INFO="Bluefin|-|https://projectbluefin.io/|UniversalBlue/Fedora - Atomic Gnome with Auto-Updating";;
         bluestar)         INFO="Blue Star|-|https://sourceforge.net/projects/bluestarlinux/|Arch based, MacOS-like take on KDE Plasma that's easy to use.";;
-        crunchbang++)     INFO="Crunchbangplusplus|-|https://www.crunchbangplusplus.org/|The classic minimal crunchbang feel, now with Debian base.";;
         devario)          INFO="Devario|-|https://www.seafoam-labs.org/|New and Innovative home to Shelly (Pacman replacement) and to the Aqueous docking and scrolling windows manager";;
         elementary)       INFO="Elementary OS|-|https://elementary.io/|Home to the Pantheon desktop, a streamlined Gnome/Vala/Flatpak distro targeting basic needs and new users.";;
         endless)          INFO="Endless OS|-|https://www.endlessos.org/os|Gnome/Fedora/Debian immutable os-tree with Flatpak packaging. English/Spanish/Portuguese focus with special tools for Windows users.";;
@@ -208,6 +207,7 @@ function distro_release_notes {
         alma)             RelNotes="Compare to Rocky/Oracle/Cent etc > see https://wiki.almalinux.org/Comparison.html";;
         athenaos)         RelNotes="https://github.com/Athena-OS/athena/releases";;
         batocera)         RelNotes="01/2026 UPSTREAM PROBLEMS with v42 > use v40 or v41 for now. Also NB, needs around 32G of disk space ...";;
+        crunchbang++)     RelNotes="02/2026 Use https://computermouth.itch.io/crunchbangplusplus/purchase for newer versions. \$Zero also possible, for now. Also consider Bunsenlabs ... ";;
         devario)          RelNotes="11/2026 Very new, still finding its feet, but something to keep an eye on. The docs are struggling to keep up. They also say that it's best on metal. Tests show VMs should generally work.";;
         elementary)       RelNotes="10/2026 Although \$0 is possible, a donation request paywall is also present > See website ....";;
         endless)          RelNotes="08/2025 Difficult to grep for auto-downloads, due JS rendered webpages, so may not be the latest. See website, for more.";;
@@ -469,6 +469,12 @@ function get_cachyos() {
     HASH=$(web_pipe "${URL}.sha256" | cut -d ' ' -f1)
     echo "${URL} ${HASH}"
 }
+
+## 12/2026  OLDER versions only  Version 13 is now behind a donation wall  - REVIEW removal
+function releases_crunchbang++() {
+    web_pipe "https://api.github.com/repos/CBPP/cbpp/releases" | grep 'download_url' | cut -d'-' -f2 | grep '^[0-9]' | sort -gru | head -n 2 | paste -s -d' '
+}
+
 
 ## 01/2026  FIX - make sure that 'live' is grepped
 function releases_debian() {
