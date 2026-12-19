@@ -166,8 +166,9 @@ function os_info {
         elementary)       INFO="Elementary OS|-|https://elementary.io/|Home to the Pantheon desktop, a streamlined Gnome/Vala/Flatpak distro targeting basic needs and new users.";;
         endless)          INFO="Endless OS|-|https://www.endlessos.org/os|Gnome/Fedora/Debian immutable os-tree with Flatpak packaging. English/Spanish/Portuguese focus with special tools for Windows users.";;
         fedora)           INFO="Fedora|-|https://www.fedoraproject.org/|Innovative Linux community distros for desktops, clouds, and containers. Security focused and enterprise funded by RedHat and others ...";;
+        gnomeos)          INFO="GNOME OS|-|https://os.gnome.org/|Flatpak based OS of the latest Gnome Desktop and Apps, as the developers intend it to be";;
         garuda)           INFO="Garuda Linux|-|https://garudalinux.org/|Arch based Linux distribution. Minimal or opinionated Full styling with option packs.";;
-        kdeneon)          INFO="KDE Neon|-|https://neon.kde.org/|The older official KDE development desktop on a Debian Stable base. See 'KDE Linux' for the newer version.";;
+        kdeneon)          INFO="KDE Neon|-|https://neon.kde.org/|The older official KDE development desktop on a Debian Stable base. See 'KDE Linux' for the newer version";;
         kali)             INFO="Kali|-|https://www.kali.org/|Probably the most famous of the available Penetration Testing Distributions ... ";;
         kde-linux)        INFO="KDE Linux|-|https://linux.kde.org/|The new official development KDE desktop and KDE software using KDE's own rolling Arch OS repo base.";;
         kolibrios)        INFO="KolibriOS|-|https://git.kolibrios.org/|Tiny yet incredibly powerful and fast operating system.";;
@@ -658,43 +659,25 @@ function get_gentoo() {
     echo "$BaseUrl/$Branch/${ISO} ${HASH}"
 }
 
-## 07/2025  FIXED and UPDATED to current format
+## 07/2025 FIXED and UPDATED  @ 12/2026 changed to new 'stable preview' and 'nightly' format
+#  Download site is now GUI access only. Checksums, dates and technical data are now fully hidden ...
 function releases_gnomeos() {
-    web_pipe "https://download.gnome.org/gnomeos/" | grep -s href | grep link | fv -M 3 -Q
-}
-function editions_gnomeos() {
-    if [[ ! $RELEASE ]]; then  echo "release rc beta alpha"
-    else
-        local GnomeBase= ; GnomeBase="${RELEASE/%.*}"
-        local GnomeFolder= ; local BaseUrl= ; local ISO= ; local GnomeChk= ; local GnomeEditions=
-        for GnomeChk in release rc beta alpha ; do
-            case $GnomeChk in
-                release)    GnomeFolder="${GnomeBase}.0" ;;
-                rc)         GnomeFolder="${GnomeBase}.rc" ;;
-                beta)       GnomeFolder="${GnomeBase}.beta" ;;
-                alpha)      GnomeFolder="${GnomeBase}.alpha" ;;
-            esac
-            BaseUrl="https://download.gnome.org/gnomeos/${GnomeFolder}"
-            # each folder has the latest only, but alpha may exist without beta and rc etc
-            ISO="$(web_pipe "$BaseUrl" | grep -s href | tr ' ' '\n' | grep title | head -n 1 | cut -d'"' -f2 )"
-            [[ "$ISO" == *'.iso' ]] && GnomeEditions+="$GnomeChk "
-        done
-        echo "$GnomeEditions"
-    fi
+    echo "latest-stable nightly"
 }
 function get_gnomeos() {
-    local GnomeBase= ; GnomeBase="${RELEASE/%.*}" ; local GnomeFolder= ; local BaseUrl= ; local ISO=
-    case $EDITION in
-        release)    GnomeFolder="${GnomeBase}.0" ;;
-        rc)         GnomeFolder="${GnomeBase}.rc" ;;
-        beta)       GnomeFolder="${GnomeBase}.beta" ;;
-        alpha)      GnomeFolder="${GnomeBase}.alpha" ;;
-    esac
-    BaseUrl="https://download.gnome.org/gnomeos/${GnomeFolder}"
-    # each folder has the latest only, plus NO checksum eg. alpha.8.iso  Pick the list top just in case of changes. (REVIEW)
-    ISO="$(web_pipe "$BaseUrl" | grep -s href | tr ' ' '\n' | grep title | head -n 1 | cut -d'"' -f2 )"
-    echo "$BaseUrl/$ISO"
+    local IsoLinks="" StableNum="" Date="" LinksData=""
+    LinksData="$(web_pipe "https://os.gnome.org/")"
+    IsoLinks="$(grep -s href <<< "$LinksData" | grep 'x86_64.iso' | tr '"' '\n' | grep http | sort -u)"
+    if [[ $RELEASE == "latest-stable" ]]; then
+        StableNum="$(grep -s -o 'download/stable/[0-9]*' <<< "$LinksData" | cut -d '/' -f 3 | sort -ru | head -n 1)"
+        echo "$StableNum" > "/tmp/qqX/qGet_GnomeStableNum.txt"
+        grep -s "stable/$StableNum" <<< "$IsoLinks"
+    elif [[ $RELEASE == "nightly" ]]; then
+        grep -s "nightly" <<< "$IsoLinks" | head -n 1
+    else echo "ERROR"
+    fi
 }
+[[ $(declare -F editions_gnomeos) ]] && unset -f editions_gnomeos
 
 ## 07/2025  FIXED url and made dynamic (but no hash available)
 function releases_guix() {
@@ -1497,6 +1480,18 @@ mods_vmpathname_fedora() {
         local  RawDate=""; RawDate="$(date +%Y-%b-%d)"
         VM_PATH="${VM_PATH/'fedora-rawhide'/fd}"
         VM_PATH="${VM_PATH}-${RawDate}-rawhide"
+    fi
+}
+
+mods_vmpathname_gnomeos() {
+    if [[ "$VM_PATH" == *'nightly'* ]]; then
+        # add date to name as none else possible
+        local  RawDate=""; RawDate="$(date +%Y-%b-%d)"
+        VM_PATH="${VM_PATH/'-nightly'/}" ; VM_PATH="${VM_PATH}-${RawDate}"
+    elif [[ "$VM_PATH" == *'stable'* ]]; then
+        # probably will be only one stable but could be more
+        local StableNum="" ; StableNum="$(cat "/tmp/qqX/qGet_GnomeStableNum.txt" 2>/dev/null)"
+        [[ $StableNum ]] && VM_PATH="${VM_PATH/'latest-'/}" && VM_PATH="${VM_PATH}-${StableNum}"
     fi
 }
 
@@ -2478,7 +2473,7 @@ function web_get() {
         echo "Downloading $(pretty_name "${OS}") ${RELEASE} ${EDITION}" ; echo "- URL: ${URL}"
     fi
     # Make a record of the original OS root name, for grepping later on, in case of name changes, eg fedora, manjaro etc
-    printf "\n%s\n" "$OS" > "$DIR/dl-rootname.txt"
+    printf "%s\n" "$OS" > "$DIR/dl-rootname.txt"
 
     # Add retries to the standard Quickemu 4.9.x method:
     # --continue-at -  will continue/resume a previous file transfer but we need to make sure we actually have a connection to start with ...
