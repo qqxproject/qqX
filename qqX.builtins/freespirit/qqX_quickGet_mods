@@ -158,6 +158,7 @@ function os_info {
         archcraft)        INFO="Archcraft|-|https://archcraft.io/|Arch based collection of minimal Linux desktop solutions. Multiversion installer with mixed free and premium options";;
         athenaos)         INFO="Athena OS|-|https://athenaos.org/|NixOS based pentesting distribution using BlackArch package repo";;
         aurora)           INFO="Aurora|-|https://getaurora.dev/|UniversalBlue/Fedora - Atomic KDE with Auto-Updating";;
+        azurelinux)       INFO="Azure Linux|-|https://github.com/microsoft/azurelinux|Fedora based Microsoft internal Linux distribution for cloud infrastructure and edge.";;
         bazzite)          INFO="Bazzite|-|https://bazzite.gg/|UniversalBlue/Fedora - Container native gaming and a ready-to-game SteamOS like.";;
         bluefin)           INFO="Bluefin|-|https://projectbluefin.io/|UniversalBlue/Fedora - Atomic Gnome with Auto-Updating";;
         bluestar)         INFO="Blue Star|-|https://sourceforge.net/projects/bluestarlinux/|Arch based, MacOS-like take on KDE Plasma that's easy to use.";;
@@ -403,13 +404,19 @@ function get_aurora() {
     echo "${ISO} $HASH"
 }
 
-## 02/2026 ADD HASH and ADJUST url fetch
+## 02/2026 ADD HASH and ADJUST url fetch  12/2026 UPDATE
+function releases_azurelinux() {
+    echo "3.0 4.0"
+}
 function get_azurelinux() {
-    local QEMU_ARCH="x86_64" ; local URL= ; local HASH=
-    [ "${ARCH}" == "arm64" ] && QEMU_ARCH="aarch64"
+    local RelName="" URL="" HASH=""
+    if [[ $RELEASE == "4.0" ]]; then RelName="4"
+    elif [[ $RELEASE == "3.0" ]]; then RelName="3.0"
+    fi
     # see https://github.com/microsoft/azurelinux/blob/3.0/toolkit/docs/security/iso-image-verification.md
-    URL="https://aka.ms/azurelinux-${RELEASE}-${QEMU_ARCH}.iso"
-    HASH="https://aka.ms/azurelinux-${RELEASE}-${QEMU_ARCH}-iso-checksum"
+    # and https://github.com/microsoft/azurelinux/blob/4.0/docs/verify-iso-signature-and-checksum.md
+    URL="https://aka.ms/azurelinux-${RelName}-x86_64.iso"
+    HASH="https://aka.ms/azurelinux-${RelName}-x86_64-iso-checksum"
     HASH="$(web_pipe "${HASH}" | cut -d' ' -f1)"
     echo "${URL} $HASH"
 }
