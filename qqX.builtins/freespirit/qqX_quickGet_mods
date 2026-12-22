@@ -906,10 +906,12 @@ function get_mxlinux() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash
+## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash  12/2026 add series peak finder
 function releases_netbsd() {
-   #web_pipe "https://cdn.netbsd.org/pub/NetBSD/iso/" | grep href | fv -Q -M 6
-   web_pipe "https://archive.netbsd.org/pub/NetBSD-archive/images/" | grep href | fv -Q -M 6
+    local Numlist="" SortedRelNums=""
+    NumList="$(web_pipe "https://archive.netbsd.org/pub/NetBSD-archive/images/" | grep -s href | cut -d '"' -f 2 | fv -qs)"
+    SortedRelNums="$(find_series_peaks "$NumList" 3 )"
+    echo "${SortedRelNums//'  '/' '}"
 }
 
 function get_netbsd() {
@@ -2309,7 +2311,7 @@ find_series_peaks() {
     if [[ $2 == "all" ]]; then ShowAll=1 ; [[ $3 ]] && NumSeries="$(tr -cd '[:digit:]' <<< "$3")"
     elif [[ $2 ]]; then NumSeries="$(tr -cd '[:digit:]' <<< "$2")"
     fi
-    MainRelNums="$(cut -d '.' -f 1 <<< "$NumList" | sort -ur)"
+    MainRelNums="$(cut -d '.' -f 1 <<< "$NumList" | sort -unr)"
     [[ $NumSeries ]] &&  MainRelNums="$(head -n "$NumSeries" <<< "$MainRelNums")"
     # if grep extracts only one integer for a main release number, then use just that;
     # otherwise, as any number with contents to the right of a float will be greater than either the root integer,
