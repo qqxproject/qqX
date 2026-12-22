@@ -214,6 +214,7 @@ function distro_release_notes {
         fedora)           RelNotes="11/2026 Only KDE and Workstation/Gnome are official. Rawhide is the testing daily. Use [w] for finding unlisted Spins and Labs editions ....";;
         freedos)          RelNotes="A 'bonus' mountable iso, with extra software, can be dowloaded from the website. Also a legacy boot version, if needed, for older hardware installations.";;
         ghostbsd)         RelNotes="12/2026 Variable Versioning format, of recent. See Guide  https://ghostbsd-documentation-portal.readthedocs.io/en/latest/contributor/maintenance-release/versioning-guide.html";;
+        haiku)            RelNotes="12/2026 Very slow development, still in beta since 2018 ...  32bit versions (gcc2h) are available from website ...";;
         linuxlite)        RelNotes="01/2026 Servers can be slow ...";;
         kali)             RelNotes="11/2026 Current ISO's are installer only - for live-boot iso's use [w] for a torrent link, or below, right-click the ISO to setup a VM with qqX";;
         kde-linux)        RelNotes="11/2026 ISO's are large with possibly large (?) KDE Discover updates. Testing versions only BUT distro is close to official release and very usable.";;
@@ -731,6 +732,18 @@ function get_guix() {
     local URL="https://ftpmirror.gnu.org/gnu/guix"
     echo "${URL}/${ISO}"
 }
+
+## UPDATE and try to make a bit more dynamic
+function releases_haiku() {
+    web_pipe "http://mirror.rit.edu/haiku/" | grep '"r1' | tr '"' '\n' | grep 'r1' | grep -v '>' | tr -d '/' | sort -r | head -n 2
+}
+function get_haiku() {
+    local ISO="haiku-${RELEASE}-x86_64-anyboot.iso"
+    local URL="http://mirror.rit.edu/haiku/${RELEASE}"
+    HASH=$(web_pipe "${URL}/${ISO}.sha256" | grep "${ISO}" | cut -d' ' -f4)
+    echo "${URL}/${ISO} ${HASH}"
+}
+[[ $(declare -F editions_haiku) ]] && unset -f editions_haiku
 
 ## FIXED iso url, UPDATED releases 08/2026, updated folder naming 10/2026
 function releases_kdeneon() {
