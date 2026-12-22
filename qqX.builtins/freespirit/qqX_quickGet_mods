@@ -213,6 +213,7 @@ function distro_release_notes {
         endless)          RelNotes="08/2025 Difficult to grep for auto-downloads, due JS rendered webpages, so may not be the latest. See website, for more.";;
         fedora)           RelNotes="11/2026 Only KDE and Workstation/Gnome are official. Rawhide is the testing daily. Use [w] for finding unlisted Spins and Labs editions ....";;
         freedos)          RelNotes="A 'bonus' mountable iso, with extra software, can be dowloaded from the website. Also a legacy boot version, if needed, for older hardware installations.";;
+        ghostbsd)         RelNotes="12/2026 Variable Versioning format, of recent. See Guide  https://ghostbsd-documentation-portal.readthedocs.io/en/latest/contributor/maintenance-release/versioning-guide.html";;
         linuxlite)        RelNotes="01/2026 Servers can be slow ...";;
         kali)             RelNotes="11/2026 Current ISO's are installer only - for live-boot iso's use [w] for a torrent link, or below, right-click the ISO to setup a VM with qqX";;
         kde-linux)        RelNotes="11/2026 ISO's are large with possibly large (?) KDE Discover updates. Testing versions only BUT distro is close to official release and very usable.";;
@@ -694,6 +695,11 @@ function get_gentoo() {
             find_data ;;
     esac
     echo "$BaseUrl/$Branch/${ISO} ${HASH}"
+}
+
+## 12/2026 Adjust grep for new versioning format (yet to be stable)
+function releases_ghostbsd() {
+    web_pipe "https://download.ghostbsd.org/releases/amd64/" | grep "href" | cut -d'"' -f2 | cut -d'/' -f1 | sort -r | grep ^'[[:digit:]]' | head -n 2
 }
 
 ## 07/2025 FIXED and UPDATED  @ 12/2026 changed to new 'stable preview' and 'nightly' format
