@@ -561,9 +561,12 @@ function get_devuan() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## 06/2025 REDUCED release count - over 20 is too many, and 10/2026 improve and FIX the grep
+## 06/2025 REDUCED release count - over 20 is too many, and 10/2026, 12/2026 improve and FIX the grep
 function releases_dragonflybsd() {
-   web_pipe "https://mirror-master.dragonflybsd.org/iso-images/" | grep x86_64 | grep iso.bz2 | fv -M 5 -qs
+   local Numlist="" SortedRelNums=""
+   NumList="$(web_pipe "https://mirror-master.dragonflybsd.org/iso-images/" | grep x86_64 | grep iso.bz2 | fv -qs)"
+    SortedRelNums="$(find_series_peaks "$NumList" 3)"
+    echo "${SortedRelNums//'  '/' '}"
 }
 
 ## 06/2025  FIX Easy OS release list
