@@ -2340,12 +2340,12 @@ find_series_peaks() {
     # otherwise, as any number with contents to the right of a float will be greater than either the root integer,
     # send rest of list instead to 'fv' for semantic series check and find the top series number,
     # but initially ignoring anything to the right as a point may not exist if it's a plain integer,
-    # and making sure to grep only for "N." when sending for second stage checks, so eg. 20.20 would not be excluded from the 20's list
+    # and making sure to grep only for starts with $N when sending for second stage checks, so eg. 20.20 would not be excluded from the 20's list
     for N in $MainRelNums; do
-        GreppedRelNumCount="$(grep -s "$N" <<< "$NumList" | grep -v "\.$N" | grep -c . )"
-        if ((GreppedRelNumCount==1)); then SortedRelNums+="$(grep -s "$N" <<< "$NumList" | grep -v "\.$N")"" "
-        elif [[ $ShowAll ]]; then  SortedRelNums+="$(grep -s "$N\." <<< "$NumList" | fv --full -Q -M)""  "
-        else SortedRelNums+="$(grep -s "$N\." <<< "$NumList" | fv -Q -M)"" "
+        GreppedRelNumCount="$(grep -s ^"$N" <<< "$NumList" | grep -c . )"
+        if ((GreppedRelNumCount==1)); then SortedRelNums+="$(grep -s ^"$N" <<< "$NumList")"" "
+        elif [[ $ShowAll ]]; then  SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv --full -Q -M)""  "
+        else SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv -Q -M)"" "
         fi
     done
     # returns human readable string by default; use SortedRelNums="${SortedRelNums//'  '/' '}" or similar,
