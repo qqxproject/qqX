@@ -814,12 +814,12 @@ function get_linuxmint() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## 01/2026  FIXED, UPDATED mirror and made DYNAMIC
+## 01/2026  FIXED, UPDATED mirror and made DYNAMIC and 12/2026 a bit less archived
 function releases_lmde() {
     local RelData= ; local Releases=
     RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/debian/sha256sum.txt" | grep -s iso)"
     echo "$RelData" > "$ReleaseDataLog"
-    Releases="$(cut -d'*' -f2 <<< "$RelData" | cut -d '-' -f2 | sort -nru | head -n 3 | paste -d ' ' -s )"
+    Releases="$(cut -d'*' -f2 <<< "$RelData" | cut -d '-' -f2 | sort -nru | head -n 2 | paste -d ' ' -s )"
     echo "$Releases"
 }
 function get_lmde() {
