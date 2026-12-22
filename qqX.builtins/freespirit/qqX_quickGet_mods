@@ -600,18 +600,24 @@ function releases_endeavouros() {
     floatversion -qs -M 4 "$(web_pipe "https://mirrors.gigenet.com/endeavouros/iso/" | grep -s href | grep -s iso)"
 }
 
-## 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
-    # Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
+# 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
+# Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
 function releases_fedora() {
     # d/l json once only per routine set
-    local FedJsonData=""
+    local FedJsonData="" RelString="rawhide"
     FedJsonData="$(web_pipe_json "https://getfedora.org/releases.json" | tee "/tmp/qqX/qGet_FedJsonData.json" )"
     mapfile -t RelArray <<< "$(jq -r 'map(.version) | unique | .[]' <<< "$FedJsonData" | sort -nr | tr ' ' '-' )"
     # From ver 41, the json naming of Beta with a space is problematic. By replacing this with an hyphen
     # we make the VM name look prettier than with an underscore but we need to add a space back later when doing searches
-    [[ "${RelArray[0]}" == *'Beta'* ]] && grep -qs "${RelArray[1]}" <<< "${RelArray[1]}" && unset "RelArray[0]"
+    [[ "${RelArray[0]}" == *'eta'* ]] && grep -qs "${RelArray[1]}" <<< "${RelArray[1]}" && unset "RelArray[0]"
     # eg. for 45-Beta 45 44 43 the beta is not needed as the release is now out, so make an array and unset the beta if a match is found
-    echo "rawhide ${RelArray[*]}"
+    # also 12/2026 reduce number of main entries to two
+    n=1
+    for R in "${RelArray[@]}"; do
+        [[ $R ]] && RelString+=" $R" && [[ "$R" != *'eta'* ]] && ((n++))
+        ((n==3)) && break
+    done
+    echo "$RelString"
 }
 function editions_fedora() {
     if [[ ! $RELEASE ]]; then
