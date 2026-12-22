@@ -767,15 +767,13 @@ function releases_linuxlite() {
     echo "$ReleasesTrue"
 }
 
-## 09/2025  FIX and UPDATE mirror  12/2026 improve major focus
+## 09/2025  FIX and UPDATE mirror  12/2026 add series peak finder
 function releases_linuxmint() {
-    local RelData="" MainRelNums="" SortedRelNums=""
+    local RelData="" NumList="" MainRelNums="" SortedRelNums=""
     RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/stable/")"
-    MainRelNums="$(grep -s href <<< "$RelData" | tr '"' '\n' | grep ^'[[:digit:]]' | tr -d '/' | cut -d '.' -f 1 | sort -ur | head -n 3 | paste -s -d' ')"
-    for N in $MainRelNums; do
-        SortedRelNums+="$(grep -s href <<< "$RelData" | tr '"' '\n' | grep ^'[[:digit:]]' | tr -d '/' | grep "$N" | sort -ur | head -n 1)"" "
-    done
-    echo "$SortedRelNums"
+    NumList="$(grep -s href <<< "$RelData" | tr '"' '\n' | grep ^'[[:digit:]]' | tr -d '/')"
+    SortedRelNums="$(find_series_peaks "$NumList" 3)"
+    echo "${SortedRelNums//'  '/' '}"
 }
 function editions_linuxmint() {
     echo cinnamon mate xfce
@@ -789,20 +787,19 @@ function get_linuxmint() {
 }
 
 ## 01/2026  FIXED, UPDATED mirror and made DYNAMIC
-function get_lmde() {
-    local HASH=""
-    local ISO="lmde-${RELEASE}-${EDITION}-64bit.iso"
-    local URL="https://mirror.rackspace.com/linuxmint/iso/debian"
-    #HASH=$(web_pipe "${URL}/sha256sum.txt" | grep "${ISO}" | cut -d' ' -f1)
-    HASH=$(grep -s "${ISO}" "$ReleaseDataLog" | cut -d' ' -f1)
-    echo "${URL}/${ISO} ${HASH}"
-}
 function releases_lmde() {
     local RelData= ; local Releases=
     RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/debian/sha256sum.txt" | grep -s iso)"
     echo "$RelData" > "$ReleaseDataLog"
     Releases="$(cut -d'*' -f2 <<< "$RelData" | cut -d '-' -f2 | sort -nru | head -n 3 | paste -d ' ' -s )"
     echo "$Releases"
+}
+function get_lmde() {
+    local HASH=""
+    local ISO="lmde-${RELEASE}-${EDITION}-64bit.iso"
+    local URL="https://mirror.rackspace.com/linuxmint/iso/debian"
+    HASH=$(grep -s "${ISO}" "$ReleaseDataLog" | cut -d' ' -f1)
+    echo "${URL}/${ISO} ${HASH}"
 }
 
 # FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
@@ -2266,15 +2263,51 @@ function validate_release() {
 
 ## ADD (qqX mods only)
 
-## where HTTP/ 200 = success (with size data etc as readable) and 404 = not found = fail
-# --location-trusted means extend secure connection to the mirror or to the CDN otherwise 302 redirects will lose https.
-# --no-keepalive/--keepalive-time as we don't need much, and so we then move on cleanly and can drop any cookies, if possible
-# In earlier REVIEW 'no-keepalive' can possibly clash with 'location-trusted' and @ 11/2026 curl now documents caching improvements:
+find_series_peaks() {
+    # Reduces a quoted string of release numbers, either space, multi-space or line separated,
+    # and outputs as a double-space separated string of the top number of each series,
+    # eg "19.3 20.1 20.2 20.3 20.11 20.20 20 21.1 21.2 21.3 21.22 21 22.1 22.2 22.3 22 27"  4
+    # reduces to the top four  27  22.3  21.22  20.20  and where optional $2 will reduce the maximum number of series to show
+    # Additionally accepts 'all' as $2  and max as optional $3, where 'all' will show all release types
+    # eg "19.3 20.1 20.2 20.3 20.11 20.20 20 21.1 21.2 21.3 21.22 21 22.1 22.2-rc1 22.3 22.3-rc1 22.4-rc1 22 27" all 4
+    # shows 27  22.4-rc1  21.22  20.20 and without 'all' shows 27  22.3  21.22  20.20
+    local NumSeries="" NumList="" MainRelNums="" SortedRelNums="" ShowAll=""
+    # make sure list is in a sanitized columnar format
+    if [[ $1 ]]; then
+        NumList="$(tr ' ' '\n' <<< "$1" | grep ^'[[:digit:]]' | tr -d ';' | tr -d '$' | tr -d '/')"
+        [[ ! $NumList ]] && echo "Data ERROR: find_series_peaks" && return
+    else echo "Data ERROR: find_series_peaks" ; return
+    fi
+    if [[ $2 == "all" ]]; then ShowAll=1 ; [[ $3 ]] && NumSeries="$(tr -cd '[:digit:]' <<< "$3")"
+    elif [[ $2 ]]; then NumSeries="$(tr -cd '[:digit:]' <<< "$2")"
+    fi
+    MainRelNums="$(cut -d '.' -f 1 <<< "$NumList" | sort -ur)"
+    [[ $NumSeries ]] &&  MainRelNums="$(head -n "$NumSeries" <<< "$MainRelNums")"
+    # if grep extracts only one integer for a main release number, then use just that;
+    # otherwise, as any number with contents to the right of a float will be greater than either the root integer,
+    # send rest of list instead to 'fv' for semantic series check and find the top series number,
+    # but initially ignoring anything to the right as a point may not exist if it's a plain integer,
+    # and making sure to grep only for "N." when sending for second stage checks, so eg. 20.20 would not be excluded from the 20's list
+    for N in $MainRelNums; do
+        GreppedRelNumCount="$(grep -s "$N" <<< "$NumList" | grep -v "\.$N" | grep -c . )"
+        if ((GreppedRelNumCount==1)); then SortedRelNums+="$(grep -s "$N" <<< "$NumList" | grep -v "\.$N")"" "
+        elif [[ $ShowAll ]]; then  SortedRelNums+="$(grep -s "$N\." <<< "$NumList" | fv --full -Q -M)""  "
+        else SortedRelNums+="$(grep -s "$N\." <<< "$NumList" | fv -Q -M)"" "
+        fi
+    done
+    # returns human readable string by default; use SortedRelNums="${SortedRelNums//'  '/' '}" or similar,
+    # on returned output to reduce string to single space, if machine processing is required
+    echo "$SortedRelNums"
+}
+
+## RETURN for  FINAL HTTP RESPONSE CODE eg. 200 all-good, 404 not-found etc:
+# 11/2026 Tests show the qqX function 'web_response_code' to be faster and more reliable than upstream methods,
+# where HTTP/ 200 = success (with size data etc as readable) and 404 = not found = fail
+# Parameter --location-trusted means extend secure connection to the mirror or to the CDN otherwise 302 redirects will lose https
+# The use of parameter --no-keepalive/--keepalive-time is intended for moving on cleanly and dropping any cookies, if possible
+# However, in earlier tests 'no-keepalive' could clash with 'location-trusted' and @ 11/2026 curl now documents caching improvements:
 # See https://everything.curl.dev/transfers/conn/reuse.html and https://everything.curl.dev/transfers/conn/keepalive.html
 
-
-# RETURNS FINAL HTTP RESPONSE CODE eg. 200 all-good, 404 not-found etc
-# 11/2026 Tests show this qqX function 'web_response_code' to be faster and more reliable than upstream methods
 function web_response_code() {
     local WebResponse=""
     if [[ ! "$1" ]]; then
