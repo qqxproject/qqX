@@ -913,7 +913,6 @@ function releases_netbsd() {
     SortedRelNums="$(find_series_peaks "$NumList" 3 )"
     echo "${SortedRelNums//'  '/' '}"
 }
-
 function get_netbsd() {
     local HASH=""
     local ISO="NetBSD-${RELEASE}-amd64.iso"
@@ -955,6 +954,22 @@ function get_nobara() {
     HASH="$(web_pipe "$ShaLink" | cut -d' ' -f1)"
     URL="${ShaLink/'.sha256sum'/}"
     echo "${URL} ${HASH}"
+}
+
+## 12/2026 Update, make more DYNAMIC and add series peak finder
+function releases_openbsd() {
+    local Numlist="" SortedRelNums=""
+    # @ Dec 22 a tidy-up left some mirrors with the two latest, some with 3, previously was 13, so add the series finder as they might build up
+    NumList="$(web_pipe "https://mirror.leaseweb.com/pub/OpenBSD/" | grep -s href | grep class | tr '"' '\n' | grep ^'[[:digit:]]' | fv -qs -r)"
+    SortedRelNums="$(find_series_peaks "$NumList" 3 )"
+    echo "${SortedRelNums//'  '/' '}"
+}
+function get_openbsd() {
+    local HASH=""
+    local ISO="install${RELEASE//\./}.iso"
+    local URL="https://mirror.leaseweb.com/pub/OpenBSD/${RELEASE}/amd64"
+    HASH=$(web_pipe "${URL}/SHA256" | grep "${ISO}" | cut -d' ' -f4)
+    echo "${URL}/${ISO} ${HASH}"
 }
 
 ## 02/2026 FIX HASH and 11/2026 FIX for variations in release dates between versions
