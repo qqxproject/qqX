@@ -663,6 +663,14 @@ function get_fedora() {
     fi
 }
 
+## 12/2026 add series peak finder
+function releases_freebsd() {
+    local Numlist="" SortedRelNums=""
+    NumList="$(web_pipe "https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/" | grep -s href | grep class | tr '"' '\n' | grep ^'[[:digit:]]' | fv -qs -r)"
+    SortedRelNums="$(find_series_peaks "$NumList" 2 )"
+    echo "${SortedRelNums//'  '/' '}"
+}
+
 ## 10/2026  FIXED, UPDATED and made dynamic
 function releases_freedos() {
     echo latest
