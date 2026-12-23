@@ -1022,10 +1022,10 @@ function get_opensuse() {
     echo "$URL/${ISO} $HASH"
 }
 
-## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ...
+## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ... 12/2026 add series finder
 # eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
 function releases_oraclelinux() {
-    floatversion -qs -M 4  "$(web_pipe "https://yum.oracle.com/oracle-linux-isos.html" | grep -s -e '<td><strong>')"
+    find_series_peaks "$(web_pipe "https://yum.oracle.com/oracle-linux-isos.html" | grep -s -e '<td><strong>' | fv -qs )" 3
 }
 function get_oraclelinux() {
     local HASH="" ; local ISO="" ; local VER_MAJ= ; local VER_MIN=
