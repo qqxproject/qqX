@@ -60,20 +60,21 @@
 ## 1: LISTS and FILTERS
 ## 2: INFO and NOTES (distro oneliners)
 ## 3: RELEASES, EDITIONS and DOWNLOAD URLS
-## 4: GUEST TYPES
-## 5: CONFIGURATION
-## 6: FINALIZING
-## 7: DOWNLOAD XL (special cases)
+## 4: NAME TWEAKS
+## 5: GUEST TYPES
+## 6: CONFIGURATION
+## 7: FINALIZING
+## 8: DOWNLOAD XL (special cases)
 ##    OTHER FUNCTIONS
 
 ##########################################
 
-QG_ModsNumber="v7.5"  #  for quickGet 4.99.01 at nov/dec 2026
+QG_ModsNumber="v7.6"  #  for quickGet 4.99.02 at nov/dec 2026
 
 ## 1:  LISTS and FILTERS   (alphabetical, space separated and space isolated at each end)
 
-# osAddList for new qqX listed distros
-osAddList=" athenaos bluestar kde-linux"
+# osAddList for new qqX listed distros or for continued qqX support
+osAddList=" aurora athenaos bluefin bluestar devario kde-linux slitaz"
 #osAddList+=" another "
 
 # osRemoveList for distros that are still listed upstream but are discontinued, problematic or no longer maintained
@@ -154,16 +155,20 @@ function os_info {
     case "$1" in
         #name)            INFO="PrettyName|Credentials|Homepage|Info";;
         archlinux)        INFO="Arch Linux|-|https://archlinux.org/|The definitive rolling release, the base of so many other Linux distros, or as the base of your own ...";;
-        archcraft)        INFO="Archcraft|-|https://archcraft.io/|Arch based collection of minimal Linux desktop solutions";;
+        archcraft)        INFO="Archcraft|-|https://archcraft.io/|Arch based collection of minimal Linux desktop solutions. Multiversion installer with mixed free and premium options";;
         athenaos)         INFO="Athena OS|-|https://athenaos.org/|NixOS based pentesting distribution using BlackArch package repo";;
+        aurora)           INFO="Aurora|-|https://getaurora.dev/|UniversalBlue/Fedora - Atomic KDE with Auto-Updating";;
+        azurelinux)       INFO="Azure Linux|-|https://github.com/microsoft/azurelinux|Fedora based Microsoft internal Linux distribution for cloud infrastructure and edge.";;
+        bazzite)          INFO="Bazzite|-|https://bazzite.gg/|UniversalBlue/Fedora - Container native gaming and a ready-to-game SteamOS like.";;
+        bluefin)           INFO="Bluefin|-|https://projectbluefin.io/|UniversalBlue/Fedora - Atomic Gnome with Auto-Updating";;
         bluestar)         INFO="Blue Star|-|https://sourceforge.net/projects/bluestarlinux/|Arch based, MacOS-like take on KDE Plasma that's easy to use.";;
-        crunchbang++)     INFO="Crunchbangplusplus|-|https://www.crunchbangplusplus.org/|The classic minimal crunchbang feel, now with Debian base.";;
-        edubuntu)         INFO="Edubuntu|-|https://www.edubuntu.org/|Stable, secure and privacy conscious option for schools.";;
-        elementary)       INFO="Elementary OS|-|https://elementary.io/| Home to the Pantheon desktop, a streamlined Gnome/Vala/Flatpak distro targeting basic needs and new users.";;
+        devario)          INFO="Devario|-|https://www.seafoam-labs.org/|New and Innovative home to Shelly (Pacman replacement) and to the Aqueous docking and scrolling windows manager";;
+        elementary)       INFO="Elementary OS|-|https://elementary.io/|Home to the Pantheon desktop, a streamlined Gnome/Vala/Flatpak distro targeting basic needs and new users.";;
         endless)          INFO="Endless OS|-|https://www.endlessos.org/os|Gnome/Fedora/Debian immutable os-tree with Flatpak packaging. English/Spanish/Portuguese focus with special tools for Windows users.";;
         fedora)           INFO="Fedora|-|https://www.fedoraproject.org/|Innovative Linux community distros for desktops, clouds, and containers. Security focused and enterprise funded by RedHat and others ...";;
+        gnomeos)          INFO="GNOME OS|-|https://os.gnome.org/|Flatpak based OS of the latest Gnome Desktop and Apps, as the developers intend it to be";;
         garuda)           INFO="Garuda Linux|-|https://garudalinux.org/|Arch based Linux distribution. Minimal or opinionated Full styling with option packs.";;
-        kdeneon)          INFO="KDE Neon|-|https://neon.kde.org/|The older official KDE development desktop on a Debian Stable base. See 'KDE Linux' for the newer version.";;
+        kdeneon)          INFO="KDE Neon|-|https://neon.kde.org/|The older official KDE development desktop on a Debian Stable base. See 'KDE Linux' for the newer version";;
         kali)             INFO="Kali|-|https://www.kali.org/|Probably the most famous of the available Penetration Testing Distributions ... ";;
         kde-linux)        INFO="KDE Linux|-|https://linux.kde.org/|The new official development KDE desktop and KDE software using KDE's own rolling Arch OS repo base.";;
         kolibrios)        INFO="KolibriOS|-|https://git.kolibrios.org/|Tiny yet incredibly powerful and fast operating system.";;
@@ -173,12 +178,19 @@ function os_info {
         mxlinux)          INFO="MX Linux|-|https://mxlinux.org/|Medium weight Debian Stable based distro with Systemd or sysVinit";;
         netboot)          INFO="netboot.xyz|-|https://netboot.xyz/|Bootable Iso with collection distro net-installation boots.";;
         nitrux)           INFO="Nitrux|-|https://nxos.org/|Innovative immutable with KDE Maui, Hyprland, Cachy kernel and optional Steam installer. Robust system protections and Flatpak software focus.";;
+        openindiana)      INFO="OpenIndiana|-|https://docs.openindiana.org/misc/openindiana|Home to Illumos, a community supported operating system based on OpenSolaris";;
         peppermint)       INFO="PeppermintOS|-|https://peppermintos.com/|Bare-bones XFCE, no firewall, browser, office or media player; based on either Devuan or Debian, for EOL older computers";;
         popos)            INFO="Pop!_OS|-|https://pop.system76.com/|System 76's in-house Ubuntu LTS based distro with 24.04 introducing their new 'Cosmic' desktop (Coded in Rust)";;
+        slackware)        INFO="Slackware|live:live|https://blog.slackware.nl/slackware-live-edition/|Full Linux operating system and repositories, also used by several other distros as a base. The supplied LIVE GUI versions may also be installed.";;
+        slitaz)           INFO="SliTaz|-|https://www.slitaz.org/en/|Simple, fast and low resource Linux OS for servers & desktops.";;
         slint)            INFO="Slint|-|https://slint.fr/|BLIND-FRIENDLY, easy-to-use, versatile Linux distribution for 64-bit computers. Slint is based on Slackware and borrows tools from Salix. Maintainer: Didier Spaier.";;
+        sparkylinux)      INFO="SparkyLinux|-|https://sparkylinux.org/about/|Lightweight Debian Rolling. Use https://sourceforge.net/projects/sparkylinux/files for Stable, 32bit minimal, gaming and other versions.";;
+        spirallinux)      INFO="SpiralLinux|-|https://github.com/SpiralLinux/SpiralLinux-project|Small footprint selection of Linux spins built from Debian GNU/Linux, with a focus on simplicity and out-of-the-box usability.";;
+        solus)            INFO="Solus|-|https://getsol.us/|General usage distro and the original home of the Budgie desktop";;
         trisquel)         INFO="Trisquel|-|https://trisquel.info/|The free GNU operating system, with the kernel GNU Linux-libre. Choice of 3 desktops or the 'Sugar' learning environment.";;
         tinycore)         INFO="Tiny Core Linux|-|http://www.tinycorelinux.net/|Nomadic ultra small graphical desktop operating system capable of booting from cdrom, pendrive, or frugally from a hard drive.";;
         void)             INFO="Void Linux|anon:voidlinux|https://voidlinux.org/|Non-Systemd desktop operating system based on Runit. Software is provided in binary packages or can be built directly from sources.";;
+        zorin)            INFO="Zorin OS|-|https://zorin.com/os/|Irish based alternative for Windows and macOS, \"designed to make your computer faster, more powerful, secure, and privacy-respecting\"";;
     esac
     # The upstream function will echo instead, if needed
 	if [[ $INFO ]]; then echo "$INFO"; else os_info_QG "$1"; fi
@@ -195,12 +207,16 @@ function distro_release_notes {
         alma)             RelNotes="Compare to Rocky/Oracle/Cent etc > see https://wiki.almalinux.org/Comparison.html";;
         athenaos)         RelNotes="https://github.com/Athena-OS/athena/releases";;
         batocera)         RelNotes="01/2026 UPSTREAM PROBLEMS with v42 > use v40 or v41 for now. Also NB, needs around 32G of disk space ...";;
+        crunchbang++)     RelNotes="02/2026 Use https://computermouth.itch.io/crunchbangplusplus/purchase for newer versions. \$Zero also possible, for now. Also consider Bunsenlabs ... ";;
+        devario)          RelNotes="11/2026 Very new, still finding its feet, but something to keep an eye on. The docs are struggling to keep up. They also say that it's best on metal. Tests show VMs should generally work.";;
         elementary)       RelNotes="10/2026 Although \$0 is possible, a donation request paywall is also present > See website ....";;
         endless)          RelNotes="08/2025 Difficult to grep for auto-downloads, due JS rendered webpages, so may not be the latest. See website, for more.";;
-        fedora)           RelNotes="Only KDE and Workstation/Gnome are official: use [w] for Beta versions and for finding any unlisted Spins .... (04/2026)";;
+        fedora)           RelNotes="11/2026 Only KDE and Workstation/Gnome are official. Rawhide is the testing daily. Use [w] for finding unlisted Spins and Labs editions ....";;
         freedos)          RelNotes="A 'bonus' mountable iso, with extra software, can be dowloaded from the website. Also a legacy boot version, if needed, for older hardware installations.";;
+        ghostbsd)         RelNotes="12/2026 Variable Versioning format, of recent. See Guide  https://ghostbsd-documentation-portal.readthedocs.io/en/latest/contributor/maintenance-release/versioning-guide.html";;
+        haiku)            RelNotes="12/2026 Very slow development, still in beta since 2018 ...  32bit versions (gcc2h) are available from website ...";;
         linuxlite)        RelNotes="01/2026 Servers can be slow ...";;
-        kali)             RelNotes="11/2026 Current ISO's are installer only - for live-boot iso's use [w] for a torrent link, then qqX right-click on the ISO to setup an instance menu";;
+        kali)             RelNotes="11/2026 Current ISO's are installer only - for live-boot iso's use [w] for a torrent link, or below, right-click the ISO to setup a VM with qqX";;
         kde-linux)        RelNotes="11/2026 ISO's are large with possibly large (?) KDE Discover updates. Testing versions only BUT distro is close to official release and very usable.";;
         macos)            RelNotes="06/2026 Sequoia and general macOS CPU speed is now a lot better, due to qqX code improvements. Tahoe is still having issues with installation and slow running. See qqX issue #9";;
         manjaro)          RelNotes="Plasma(KDE), XFCE and Gnome are official, others community. Sway is git 'unstable' at https://github.com/manjaro-sway";;
@@ -212,11 +228,15 @@ function distro_release_notes {
         popos)            RelNotes="Generic was introduced with 24.04, has newer builds than the older 'Intel' plus features AMD and Nvidia 10";;
         porteus)          RelNotes="07/2026 > Slick distro worth trying, but last release 09/2023 ... " ;;
         rockylinux)       RelNotes="Also available in Server versions. For major release upgrades, run a fresh install. Also see https://wiki.almalinux.org/Comparison.html";;
-        sparkylinux)      RelNotes="07/2025 Older specialist versions: 'gameover' 'multimedia' and 'rescue' are available via manual download";;
+        slackware)        RelNotes="@ 12/2026 Rolling is very up-to-date. Other variants might be also possible eg. xfce and cinnamon, see https://slackware.uk/liveslak/latest  Also see http://www.slackware.com/ for docs and other builds.";;
+        slitaz)           RelNotes="@ 12/2026 Still very up-to-date. See site for docs and details on i486 and 32bit and other builds for older machines.";;
+        sparkylinux)      RelNotes="12/2026 Older versions: 'gameover' 'multimedia' and 'rescue' have been recently revived and are available via manual download";;
+        spirallinux)      RelNotes="11/2026 Community interest remains BUT no maintainer updates for 3 years ... ";;
         tails)            RelNotes="Checksum not given... only pgp sigs - If security is critical, see https://tails.net/install/expert/index.en.html#install";;
         tinycore)         RelNotes="Core is 32 bit 17Mb CLI, Tiny is 23Mb whilst Plus is up to around 230Mb. Select Pure for 64 bit.";;
         *buntu*)          RelNotes="Even number .04's are Long Term Support for Ubuntu supported software.  Daily-live is development from the latest version. See Archives for older versions.";;
         void)             RelNotes="To install the packages for the desktop environment, DON'T choose 'install from network' choose the 'local install' option.";;
+        zorin)            RelNotes="Core is the current lightweight GUI edition whilst Education has added school software. @ 12/2026 the Pro version is \$49 and Lite is being replaced by Core.";;
     esac
     echo "$RelNotes"
 }
@@ -266,16 +286,27 @@ function distro_release_notes {
 # Place standard sized 'get' functions here, next to releases and editions, and any oversized ones in section 7.
 # Downloads may occasionally need a special tidy-up and finalization. See sections 4 to 6.
 
-# For testing code, run './quickget --check distroname' from a terminal opened in the relevant builtin folder.
+# For testing code, either run './quickget --check distroname' from a terminal opened in the relevant builtin folder,
+# or, in later versions, use the qqX TUI menu system
+
+# NB from ver 1.16.02, make sure that entries follow the upstream function format of close-coupled bracketing,
+# to help with grepping consistency. Even if brackets are not needed with a keyworded 'function' declaration.
 
 ##########################################
 
-## UPDATE and make DYNAMIC
+## qqX > this function moved here to control possible upstream overwrites
+function handle_missing() {
+    case "${OS}" in
+        xxfedora) true ;;
+    esac
+}
+
+## 11/2025 UPDATE and make DYNAMIC
 function releases_alma() {
     web_pipe "https://repo.almalinux.org/almalinux/" | grep -s -e 'href="[[:digit:]]' | grep -v "\." | cut -d'"' -f2 | tr -d '/' | sort -nr | paste -d' ' -s
 }
 
-## FIX the original FreeSpirit mod to stop pre-release Alpine dev work getting listed
+## 01/2025 made DYNAMIC and 11/2025 add filter for pre-release Alpine dev work
 function releases_alpine() {
     CurrAlp="$(web_pipe "https://alpinelinux.org/downloads/" | grep -s 'Current Alpine' | fv -M -Q | cut -d '.' -f 1,2)"
     ListAlp="$(web_pipe "https://dl-cdn.alpinelinux.org/alpine/" | fv -M 6 -Q --col)"
@@ -301,13 +332,10 @@ function get_alpine() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## Re-ADD upstream deletion
+## 04/2026 Re-ADD due to upstream deletion and reconfigure dynamics
 function releases_antix() {
     echo latest
 }
-
-[[ $(declare -F editions_antix) ]] && unset -f editions_antix
-
 function get_antix() {
     local HASH= ; ISO= ; ReadMe=
     local BaseUrl="https://sourceforge.net/projects/antix-linux/files"
@@ -316,20 +344,46 @@ function get_antix() {
     HASH=$(web_pipe "$ReadMe" | grep 'x64-full' | tail -n 1 | cut -d' ' -f1)
     echo "${BaseUrl}${ISO} ${HASH}"
 }
+[[ $(declare -F editions_antix) ]] && unset -f editions_antix
 
-## FIX artix community editions and hash grep
+## 12/20206 make FASTER
+function releases_archcraft() {
+    echo latest
+}
+function get_archcraft() {
+    local HASH="" ISO="" BaseUrl="" Data="" RelFolder=""
+    BaseUrl="https://sourceforge.net/projects/archcraft/files"
+    Data="$(web_pipe "$BaseUrl" | grep -s green | grep title | cut -d'=' -f4 | cut -d':' -f1)"
+    RelFolder="$(cut -d'/' -f2 <<< "$Data")"
+    ISO="$(cut -d'/' -f3 <<< "$Data")"
+    HASH=$(web_pipe "https://sourceforge.net/projects/archcraft/files/${RelFolder}/${ISO}.sha256sum" | cut -d' ' -f1)
+    echo "$BaseUrl/$RelFolder/$ISO ${HASH}"
+}
+[[ $(declare -F editions_archcraft) ]] && unset -f editions_archcraft
+
+## 11/2026 Dynamic UPDATE and FIX
+function releases_artixlinux() {
+    echo latest
+}
+function editions_artixlinux() {
+    # Extract edition-init combinations (e.g., base-dinit, plasma-openrc, community-gtk-openrc)
+    local ArtixList="" EditionsList=""
+    #ArtixList="$(web_pipe "https://download.artixlinux.org" | grep -A 50 SHA256 | grep -B 50 sha256sums | tr  '>' '\n' | grep iso | grep -v sig)"
+    ArtixList="$(web_pipe "https://mirror.math.princeton.edu/pub/artixlinux/sha256sums"| grep -v sha256sums | grep -v sig)"
+    printf "\n%s\n" "$ArtixList" > "/tmp/qqX/qGet_ArtixList.txt"
+    EditionsList="$(cut -d ' ' -f2- <<< "$ArtixList" | cut -d '-' -f2- | cut -d '2' -f1  | awk '{print substr($1, 1, length($1)-1)}' | paste -s -d ' ')"
+    echo "$EditionsList"
+}
 function get_artixlinux() {
-    local HASH="" ; local ISO=""
-    local URL="https://download.artixlinux.org/iso"
-    if [[ $EDITION == "community-gtk" ]]; then ISO="artix-community-gtk-openrc-${RELEASE}-x86_64.iso"
-    elif [[ $EDITION == "community-qt" ]]; then ISO="artix-community-qt-openrc-${RELEASE}-x86_64.iso"
-    else ISO="artix-${EDITION}-${RELEASE}-x86_64.iso"
-    fi
-    HASH=$(web_pipe "${URL}/sha256sums" | grep -s "${ISO}" | cut -d' ' -f1)
-    echo "${URL}/${ISO} ${HASH}"
+    local HASH="" ISO="" BaseUrl=""
+    #BaseUrl="https://download.artixlinux.org"
+    BaseUrl="https://mirror.math.princeton.edu/pub/artixlinux"
+    ISO="$(grep -e "$EDITION" "/tmp/qqX/qGet_ArtixList.txt" | awk '{print $2}')"
+    HASH=$(grep -e "$ISO" "/tmp/qqX/qGet_ArtixList.txt" | awk '{print $1}')
+    echo "${BaseUrl}/${ISO} ${HASH}"
 }
 
-## UPDATE to new repo (and add back after upstream removal)
+## 12/2025 UPDATE to new repo (and add back after upstream removal)
 function releases_athenaos() {
     web_pipe "https://github.com/Athena-OS/athena/releases" | grep 's/tag' | fv -Q -M 2
 }
@@ -341,22 +395,50 @@ function get_athenaos() {
     echo "${URL} ${HASH}"
 }
 
-## ADD HASH and ADJUST url fetch
+## 11/2026 add distro to qqX
+function releases_aurora() {
+    echo latest
+}
+function get_aurora() {
+    local ISO="" HASH=""
+    ISO="https://dl.getaurora.dev/aurora-stable-x86_64.iso"
+    HASH="$(web_pipe "${ISO}-CHECKSUM" | cut -d' ' -f1)"
+    echo "${ISO} $HASH"
+}
+
+## 02/2026 ADD HASH and ADJUST url fetch  12/2026 UPDATE
+function releases_azurelinux() {
+    echo "3.0 4.0"
+}
 function get_azurelinux() {
-    local QEMU_ARCH="x86_64" ; local URL= ; local HASH=
-    [ "${ARCH}" == "arm64" ] && QEMU_ARCH="aarch64"
+    local RelName="" URL="" HASH=""
+    if [[ $RELEASE == "4.0" ]]; then RelName="4"
+    elif [[ $RELEASE == "3.0" ]]; then RelName="3.0"
+    fi
     # see https://github.com/microsoft/azurelinux/blob/3.0/toolkit/docs/security/iso-image-verification.md
-    URL="https://aka.ms/azurelinux-${RELEASE}-${QEMU_ARCH}.iso"
-    HASH="https://aka.ms/azurelinux-${RELEASE}-${QEMU_ARCH}-iso-checksum"
+    # and https://github.com/microsoft/azurelinux/blob/4.0/docs/verify-iso-signature-and-checksum.md
+    URL="https://aka.ms/azurelinux-${RelName}-x86_64.iso"
+    HASH="https://aka.ms/azurelinux-${RelName}-x86_64-iso-checksum"
     HASH="$(web_pipe "${HASH}" | cut -d' ' -f1)"
     echo "${URL} $HASH"
 }
 
-## ADD new distro
-function releases_bluestar {
+## 11/2026 add distro to qqX
+function releases_bluefin() {
+    echo latest
+}
+function get_bluefin() {
+    local ISO="" HASH=""
+    ISO="https://download.projectbluefin.io/bluefin-stable-x86_64.iso"
+    HASH="$(web_pipe "${ISO}-CHECKSUM" | cut -d' ' -f1)"
+    echo "${ISO} $HASH"
+}
+
+## 06/2025 ADD new distro
+function releases_bluestar() {
     echo "latest"
 }
-function get_bluestar {
+function get_bluestar() {
     BlueStarRelease="$(web_pipe https://sourceforge.net/projects/bluestarlinux/files/distro/ \
     | grep green | grep title | cut -d'=' -f4 | cut -d':' -f1 | cut -d'/' -f3)"
     BlueStarIso="https://sourceforge.net/projects/bluestarlinux/files/distro/${BlueStarRelease}"
@@ -365,50 +447,64 @@ function get_bluestar {
     echo "$BlueStarIso $BlueStarHash"
 }
 
-## FIX bodhi editions
+## 06/2025  FIX bodhi editions and make dynamic and 12/2026 make it a bit faster
 function editions_bodhi() {
-    if [[ ! $RELEASE ]]; then echo "standard hwe s76"
-    elif  fv -Q --gt "$RELEASE 6.9" ; then echo "standard hwe s76"
-    else echo "standard hwe"
-    fi
+    echo "standard hwe s76"
+}
+function releases_bodhi() {
+    floatversion -M -Q "$(web_pipe "https://sourceforge.net/projects/bodhilinux/files/" | grep -s 'class="name')"
 }
 
-## FIX - make sure that 'live' is grepped (changes at jan 11 2026)
+## 10/2024 dynamic FIX for new cdn setup and 11/2026 and 12/2026 fix again for new sourceforge javascript
+function releases_cachyos() {
+    echo latest
+}
+function editions_cachyos() {
+    # desktop version now installs different desktop environments
+    echo desktop handheld
+}
+function get_cachyos() {
+    local HASH="" URL="" ISO="" BaseUrl="" Latest=""
+    BaseUrl="https://sourceforge.net/projects/cachyos-arch/files/gui-installer"
+    Latest="$(web_pipe "$BaseUrl/$EDITION" | tr '{' '\n' | grep name | tr ':' '\n' | grep '"path"' | cut -d',' -f1 | tr -d '"' | sort -nr | head -n 1)"
+    URL="$BaseUrl/$EDITION/$Latest"
+    # eg https://sourceforge.net/projects/cachyos-arch/files/gui-installer/desktop/261122/cachyos-desktop-linux-261122.iso
+    ISO="cachyos-${EDITION}-linux-${Latest}.iso"
+    HASH=$(web_pipe "${URL}/${ISO}.sha256" | cut -d ' ' -f1)
+    echo "${URL}/$ISO ${HASH}"
+}
+
+## 12/2026  OLDER versions only  Version 13 is now behind a donation wall  - REVIEW removal
+function releases_crunchbang++() {
+    web_pipe "https://api.github.com/repos/CBPP/cbpp/releases" | grep 'download_url' | cut -d'-' -f2 | grep '^[0-9]' | sort -gru | head -n 2 | paste -s -d' '
+}
+
+## 01/2026  FIX - make sure that 'live' is grepped  12/2026 add series peak finder
 function releases_debian() {
-    local ARCHIVE="" ; local MAJ="" ; local CUR="" ; local NEW="" ; local OLD=""
-    NEW=$(web_pipe "https://cdimage.debian.org/debian-cd/" | tr '"' '\n' | grep -s live | fv --full -M -Q)
-    NEW="${NEW/-live/}"
-    echo -n "${NEW}"
-    echo "${NEW}" > "$ReleaseDataLog"
-    MAJ=$(echo "${NEW}" | cut -d'.' -f 1)
-    ARCHIVE="$(web_pipe "https://cdimage.debian.org/cdimage/archive/" | tr '"' '\n' | grep -s live | fv --full -Q -M 36)"
-    ARCHIVE="${ARCHIVE//'-live'/}"
-    ARCHIVE="$(tr ' ' '\n' <<< "$ARCHIVE")"
-    for i in {1..2}; do
-        CUR=$((MAJ - i))
-        OLD=$(grep ^"${CUR}"  <<< "${ARCHIVE}" | fv -M -Q)
-        echo -n " ${OLD}"
-    done
-    echo
+    local ArchiveList="" CurrRel="" SortedRelNums=""
+    CurrRel=$(web_pipe "https://cdimage.debian.org/debian-cd/" | tr '"' '\n' | grep -s live | grep ^'[[:digit:]]' | cut -d '-' -f 1 | fv -Q -M)
+    echo "$CurrRel" > "$ReleaseDataLog"
+    ArchiveList="$(web_pipe "https://cdimage.debian.org/cdimage/archive/" | tr '"' '\n' | grep -s live | grep ^'[[:digit:]]' | cut -d '-' -f 1 | fv -qs -M 50)"
+    find_series_peaks "$CurrRel $ArchiveList" 3
+}
+function editions_debian() {
+    echo standard cinnamon gnome kde lxde lxqt mate xfce netinst
 }
 function get_debian() {
-    local DEBCURRENT="" ; local HASH=""
-    local ISO="debian-live-${RELEASE}-amd64-${EDITION}.iso"
-    local URL="https://cdimage.debian.org/cdimage/archive/${RELEASE}-live/amd64/iso-hybrid"
-    DEBCURRENT="$(cat -s "$ReleaseDataLog" 2>/dev/null)"
-    case "${RELEASE}" in
-        "${DEBCURRENT}") URL="https://cdimage.debian.org/debian-cd/${RELEASE}-live/amd64/iso-hybrid";;
-    esac
+    local HASH="" ISO="" URL=""
+    ISO="debian-live-${RELEASE}-amd64-${EDITION}.iso"
+    URL="https://cdimage.debian.org/cdimage/archive/${RELEASE}-live/amd64/iso-hybrid"
+    if [[ $RELEASE == "$(cat -s "$ReleaseDataLog" 2>/dev/null)" ]]; then
+        URL="https://cdimage.debian.org/debian-cd/${RELEASE}-live/amd64/iso-hybrid"
+    fi
     if [ "${EDITION}" == "netinst" ]; then
-        URL="${URL/-live/}"
-        URL="${URL/hybrid/cd}"
-        ISO="${ISO/-live/}"
+        URL="${URL/-live/}"; URL="${URL/hybrid/cd}" ; ISO="${ISO/-live/}"
     fi
     HASH=$(web_pipe "${URL}/SHA512SUMS" | grep "${ISO}" | cut -d' ' -f1 | head -n 1)
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## UPDATE and FIX (08/2026)
+## 08/2026  UPDATE and FIX
 function releases_deepin() {
    # web_pipe "https://cdimage.deepin.com/releases/" | grep -s href | tr '"' '\n' | fv -Q -M 5
    web_pipe "https://www.deepin.org/en/download/" | grep -s href | tr '"' '\n' | grep cdimage | grep -v live | fv -Q -M 3
@@ -424,7 +520,20 @@ function get_deepin() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX and make dynamic - remove hardcoded namings
+## 11/2026  ADD new (and innovative) distro - worth a look
+function releases_devario() {
+    echo latest
+}
+function get_devario() {
+local HASH="" ISO="" URL="" Data=""
+    Data="$(web_pipe https://www.seafoam-labs.org/)"
+    URL="$(tr '"' '\n' <<<"$Data" | grep -s '64.iso' | grep -v sha256)"
+    ISO="$(basename "$URL")"
+    HASH=$(web_pipe "${URL}.sha256" | cut -d ' ' -f1)
+    echo "${URL} ${HASH}"
+}
+
+## 12/2025  FIX and make dynamic - remove hardcoded namings
 function releases_devuan() {
     local ReadMeTxt= ; ReadMeTxt=$(web_pipe "https://files.devuan.org/README.txt")
     mapfile -t  Dlist <<< "$(grep -s Devuan <<< "$ReadMeTxt" | grep -v archived | fv -c -M 3 -Q)"
@@ -445,12 +554,14 @@ function get_devuan() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## REDUCE release count - over 20 is too many, and 10/2026 improve and FIX the grep
+## 06/2025 REDUCED release count - over 20 is too many, and 10/2026, 12/2026 improve and FIX the grep
 function releases_dragonflybsd() {
-   web_pipe "https://mirror-master.dragonflybsd.org/iso-images/" | grep x86_64 | grep iso.bz2 | fv -M 5 -qs
+   local Numlist="" SortedRelNums=""
+   NumList="$(web_pipe "https://mirror-master.dragonflybsd.org/iso-images/" | grep x86_64 | grep iso.bz2 | fv -qs)"
+    find_series_peaks "$NumList" 3
 }
 
-## FIX Easy OS release list
+## 06/2025  FIX Easy OS release list
 function releases_easyos() {
     local ALL_RELEASES="" ; local YEAR=""
     # get the latest 2 years of releases so that when we hit next year we still have the latest 2 years
@@ -462,8 +573,7 @@ function releases_easyos() {
     echo "${ALL_RELEASES}"
 }
 
-## make dynamic for latest (and fix hash)
-  # @ 10/2026 updated for new servers and add a tweak for the base64 changes that crept in
+## 01/2026 made DYNAMIC and 10/2026 UPDATED for new servers and the base64 naming changes
 function releases_elementary() {
     echo latest
 }
@@ -477,28 +587,80 @@ function get_elementary() {
     echo "${BaseUrl}/$Base64Bit/${ISO} ${HASH}"
 }
 
-## FIX Cosmic Atomic - tested as ALL working @ 09/2025 but there are possibly new unlisted editions, see https://fedoraproject.org/
-  # FIX beta server variants are too problematic  # TODO add Rawhide
-function get_fedora() {
-    local HASH="" ; local ISO="" ; local JSON="" ; local URL="" ; local VARIANT=""
-    case ${EDITION} in
-        KDE) if [[ "${RELEASE}" == *"_Beta" ]] || [[ $RELEASE -ge 42 ]]; then VARIANT="${EDITION}"; else VARIANT="Spins"; fi ;;
-        Server|Kinoite|Onyx|Silverblue|Sericea|Workstation|COSMIC-Atomic) VARIANT="${EDITION}";;
-        *) VARIANT="Spins";;
-    esac
-    # The naming of 41 Beta with a space is problematic so we replaced it with an underscore but we need to convert it back to a space
-    # for the URL search in the JSON if RELEASE contains an underscore, replace it with a space
-    [[ "${RELEASE}" == *"_"* ]] && RELEASE="${RELEASE/_/ }"
-    # shellcheck disable=SC2086
-    JSON=$(web_pipe_json "https://getfedora.org/releases.json" | jq '.[] | select(.variant=="'${VARIANT}'" and .subvariant=="'"${EDITION}"'" and .arch=="x86_64" and .version=="'"${RELEASE}"'" and (.link | endswith(".iso")))')
-    URL=$(echo "${JSON}" | jq -r '.link' | head -n1)
-    HASH=$(echo "${JSON}" | jq -r '.sha256' | head -n1)
-    echo "${URL} ${HASH}"
+## 04/2025 made DYNAMIC
+function releases_endeavouros() {
+    floatversion -qs -M 4 "$(web_pipe "https://mirrors.gigenet.com/endeavouros/iso/" | grep -s href | grep -s iso)"
 }
+
+# 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
+# Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
 function releases_fedora() {
-    web_pipe_json "https://getfedora.org/releases.json" | jq -r 'map(.version) | unique | .[]' | grep -vi beta |sort -nr | paste -s -d' '
+    # d/l json once only per routine set
+    local FedJsonData="" RelString="rawhide"
+    FedJsonData="$(web_pipe_json "https://getfedora.org/releases.json" | tee "/tmp/qqX/qGet_FedJsonData.json" )"
+    mapfile -t RelArray <<< "$(jq -r 'map(.version) | unique | .[]' <<< "$FedJsonData" | sort -nr | tr ' ' '-' )"
+    # From ver 41, the json naming of Beta with a space is problematic. By replacing this with an hyphen
+    # we make the VM name look prettier than with an underscore but we need to add a space back later when doing searches
+    [[ "${RelArray[0]}" == *'eta'* ]] && grep -qs "${RelArray[1]}" <<< "${RelArray[1]}" && unset "RelArray[0]"
+    # eg. for 45-Beta 45 44 43 the beta is not needed as the release is now out, so make an array and unset the beta if a match is found
+    # also 12/2026 reduce number of main entries to two
+    n=1
+    for R in "${RelArray[@]}"; do
+        [[ $R ]] && RelString+=" $R" && [[ "$R" != *'eta'* ]] && ((n++))
+        ((n==3)) && break
+    done
+    echo "$RelString"
 }
-## FIX & UPDATE and make dynamic 10/2026
+function editions_fedora() {
+    if [[ ! $RELEASE ]]; then
+        jq -r 'map(select(.arch=="x86_64" and .variant!="Labs" and .variant!="IoT"
+        and .variant!="Container" and .variant!="Cloud" and .variant!="Everything"  and .subvariant!="Security"
+        and .subvariant!="Server_KVM" and .subvariant!="SoaS")) | map(.subvariant) | unique | .[]' < "/tmp/qqX/qGet_FedJsonData.json" | paste -s -d' '
+        # 11/2026 Budgie Budgie-Atomic COSMIC COSMIC-Atomic Cinnamon KDE KDE_Mobile Kinoite LXDE LXQt Mate MiracleWM
+        # Onyx Sericea Server Silverblue Sway Sway-Atomic Workstation Xfce i3
+    elif [[ $RELEASE == "rawhide" ]]; then
+        local Data=""
+        Data="$(web_pipe https://openqa.fedoraproject.org/nightlies.html | tee "/tmp/qqX/qGet_RawhideData.txt")"
+        tr '"' '\n' <<< "$Data" | grep -vi labs | grep -vi server | grep -vi every | grep -vi soas \
+        | grep -vi iot | grep -vi cloud | grep -vi container | tr '/' '\n' | grep -s 'x86_64.iso' \
+        | cut -d 'R' -f1 | cut -d '-' -f 2- | sort -uf | awk '{print substr($1, 1, length($1)-1)}' | paste -s -d' '
+    else
+        [[ "$RELEASE" == *"-"* ]] && RelSearch="${RELEASE/-/' '}" || RelSearch="$RELEASE"
+        jq -r 'map(select(.arch=="x86_64" and .version=="'"${RelSearch}"'"
+        and .variant!="Labs" and .variant!="IoT" and .variant!="Container" and .variant!="Cloud" and .variant!="Everything"
+        and .subvariant!="Security" and .subvariant!="Server_KVM"
+        and .subvariant!="SoaS")) | map(.subvariant) | unique | .[]' < "/tmp/qqX/qGet_FedJsonData.json" | paste -s -d' '
+        # 11/2026 ver 45 > Budgie Budgie-Atomic COSMIC COSMIC-Atomic Cinnamon KDE KDE_Mobile Kinoite LXDE LXQt Mate MiracleWM
+        # Server Silverblue Sway Sway-Atomic Workstation Xfce i3
+        # ver 44 >  Budgie COSMIC COSMIC-Atomic Cinnamon KDE KDE_Mobile Kinoite LXDE LXQt Mate MiracleWM
+        # Onyx Sericea Server Silverblue Sway Workstation Xfce i3
+    fi
+}
+function get_fedora() {
+    local HASH="" ISO="" JSON="" URL="" RelSearch="" RawDate=""
+    if [[ $RELEASE == "rawhide" ]]; then
+        tr '"' '\n' < "/tmp/qqX/qGet_RawhideData.txt" | grep -v Labs | grep -vi server | grep -vi every | grep -vi soas | grep 'x86_64.iso' \
+        | grep -m 1 -E "$EDITION"
+    else
+        [[ "$RELEASE" == *"-"* ]] && RelSearch="${RELEASE/-/' '}" || RelSearch="$RELEASE"
+        JSON="$(jq '.[] | select(.version=="'"${RelSearch}"'" and .arch=="x86_64" and .subvariant=="'"${EDITION}"'" and (.link | endswith(".iso")))' < "/tmp/qqX/qGet_FedJsonData.json" )"
+        # jq '.[] | select(.version=="'"${RelSearch}"'" and .arch=="x86_64" and (.variant=="'"${EDITION}"'" or .subvariant=="'"${EDITION}"'") and (.link | endswith(".iso")))' <  "/tmp/qqX/qGet_FedJsonData.json"
+        # Using an 'or' removes the need for the upstream case VARIANT routine, but @2026 it seems that only subvariant is needed
+        # and now probably doesn't need the head -n 1 below either ...
+        URL=$(echo "${JSON}" | jq -r '.link' | head -n 1)
+        HASH=$(echo "${JSON}" | jq -r '.sha256' | head -n 1)
+        echo "${URL} ${HASH}"
+    fi
+}
+
+## 12/2026 add series peak finder
+function releases_freebsd() {
+    local Numlist="" SortedRelNums=""
+    NumList="$(web_pipe "https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/" | grep -s href | grep class | tr '"' '\n' | grep ^'[[:digit:]]' | fv -qs -r)"
+    find_series_peaks "$NumList" 2
+}
+
+## 10/2026  FIXED, UPDATED and made dynamic
 function releases_freedos() {
     echo latest
 }
@@ -512,7 +674,7 @@ function get_freedos() {
     echo "${URL} ${HASH}"
 }
 
-## FIX & UPDATE to new cdn (08/2026)
+## 08/2026  FIXED and UPDATED to new CDN
 function get_gentoo() {
     local HASH= ; local ISO= ; local Branch= ; local RelDataTarget= ; local RelData=
     local BaseUrl="https://distfiles-cdn-origin.gentoo.org/releases/amd64/autobuilds"
@@ -533,45 +695,32 @@ function get_gentoo() {
     echo "$BaseUrl/$Branch/${ISO} ${HASH}"
 }
 
-## FIX & UPDATE to current format
-function releases_gnomeos() {
-    web_pipe "https://download.gnome.org/gnomeos/" | grep -s href | grep link | fv -M 3 -Q
-}
-function editions_gnomeos() {
-    if [[ ! $RELEASE ]]; then  echo "release rc beta alpha"
-    else
-        local GnomeBase= ; GnomeBase="${RELEASE/%.*}"
-        local GnomeFolder= ; local BaseUrl= ; local ISO= ; local GnomeChk= ; local GnomeEditions=
-        for GnomeChk in release rc beta alpha ; do
-            case $GnomeChk in
-                release)    GnomeFolder="${GnomeBase}.0" ;;
-                rc)         GnomeFolder="${GnomeBase}.rc" ;;
-                beta)       GnomeFolder="${GnomeBase}.beta" ;;
-                alpha)      GnomeFolder="${GnomeBase}.alpha" ;;
-            esac
-            BaseUrl="https://download.gnome.org/gnomeos/${GnomeFolder}"
-            # each folder has the latest only, but alpha may exist without beta and rc etc
-            ISO="$(web_pipe "$BaseUrl" | grep -s href | tr ' ' '\n' | grep title | head -n 1 | cut -d'"' -f2 )"
-            [[ "$ISO" == *'.iso' ]] && GnomeEditions+="$GnomeChk "
-        done
-        echo "$GnomeEditions"
-    fi
-}
-function get_gnomeos() {
-    local GnomeBase= ; GnomeBase="${RELEASE/%.*}" ; local GnomeFolder= ; local BaseUrl= ; local ISO=
-    case $EDITION in
-        release)    GnomeFolder="${GnomeBase}.0" ;;
-        rc)         GnomeFolder="${GnomeBase}.rc" ;;
-        beta)       GnomeFolder="${GnomeBase}.beta" ;;
-        alpha)      GnomeFolder="${GnomeBase}.alpha" ;;
-    esac
-    BaseUrl="https://download.gnome.org/gnomeos/${GnomeFolder}"
-    # each folder has the latest only, plus NO checksum eg. alpha.8.iso  Pick the list top just in case of changes. (REVIEW)
-    ISO="$(web_pipe "$BaseUrl" | grep -s href | tr ' ' '\n' | grep title | head -n 1 | cut -d'"' -f2 )"
-    echo "$BaseUrl/$ISO"
+## 12/2026 Adjust grep for new versioning format (yet to be stable)
+function releases_ghostbsd() {
+    web_pipe "https://download.ghostbsd.org/releases/amd64/" | grep "href" | cut -d'"' -f2 | cut -d'/' -f1 | sort -r | grep ^'[[:digit:]]' | head -n 2
 }
 
-## FIX url and make dynamic (no hash available)
+## 07/2025 FIXED and UPDATED  @ 12/2026 changed to new 'stable preview' and 'nightly' format
+#  Download site is now GUI access only. Checksums, dates and technical data are now fully hidden ...
+function releases_gnomeos() {
+    echo "latest-stable nightly"
+}
+function get_gnomeos() {
+    local IsoLinks="" StableNum="" Date="" LinksData=""
+    LinksData="$(web_pipe "https://os.gnome.org/")"
+    IsoLinks="$(grep -s href <<< "$LinksData" | grep 'x86_64.iso' | tr '"' '\n' | grep http | sort -u)"
+    if [[ $RELEASE == "latest-stable" ]]; then
+        StableNum="$(grep -s -o 'download/stable/[0-9]*' <<< "$LinksData" | cut -d '/' -f 3 | sort -ru | head -n 1)"
+        echo "$StableNum" > "/tmp/qqX/qGet_GnomeStableNum.txt"
+        grep -s "stable/$StableNum" <<< "$IsoLinks"
+    elif [[ $RELEASE == "nightly" ]]; then
+        grep -s "nightly" <<< "$IsoLinks" | head -n 1
+    else echo "ERROR"
+    fi
+}
+[[ $(declare -F editions_gnomeos) ]] && unset -f editions_gnomeos
+
+## 07/2025  FIXED url and made dynamic (but no hash available)
 function releases_guix() {
     web_pipe "https://ftpmirror.gnu.org/gnu/guix" | grep -s -e 'system-install' | tr '<' '\n' | grep href | fv -M 2 -Q
 }
@@ -581,7 +730,19 @@ function get_guix() {
     echo "${URL}/${ISO}"
 }
 
-## FIX iso url, update releases 08/2026, update folder naming 10/2026
+## UPDATE and try to make a bit more dynamic
+function releases_haiku() {
+    web_pipe "http://mirror.rit.edu/haiku/" | grep '"r1' | tr '"' '\n' | grep 'r1' | grep -v '>' | tr -d '/' | sort -r | head -n 2
+}
+function get_haiku() {
+    local ISO="haiku-${RELEASE}-x86_64-anyboot.iso"
+    local URL="http://mirror.rit.edu/haiku/${RELEASE}"
+    HASH=$(web_pipe "${URL}/${ISO}.sha256" | grep "${ISO}" | cut -d' ' -f4)
+    echo "${URL}/${ISO} ${HASH}"
+}
+[[ $(declare -F editions_haiku) ]] && unset -f editions_haiku
+
+## FIXED iso url, UPDATED releases 08/2026, updated folder naming 10/2026
 function releases_kdeneon() {
     echo "bigscreen desktop dev-unstable"
 }
@@ -618,7 +779,7 @@ function get_kde-linux() {
     echo "${BaseUrl}/${ISO} ${HASH}"
 }
 
-## FIX omit dirs only having an RC sub-folder
+## 04/2025 made DYNAMIC and 08/2025 add FIX for omitted dirs only having an RC sub-folder
 function releases_linuxlite() {
     local ReleasesList="" ReleasesTrue="" i="0" c="0"  Url=""
     ReleasesList="$(web_pipe "https://sourceforge.net/projects/linux-lite/files/" | grep -s 'class="name' | floatversion -M 5 -qs)"
@@ -631,7 +792,16 @@ function releases_linuxlite() {
     echo "$ReleasesTrue"
 }
 
-## FIX update mirror
+## 09/2025  FIX and UPDATE mirror  12/2026 add series peak finder
+function releases_linuxmint() {
+    local RelData="" NumList="" MainRelNums="" SortedRelNums=""
+    RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/stable/")"
+    NumList="$(grep -s href <<< "$RelData" | tr '"' '\n' | grep ^'[[:digit:]]' | tr -d '/')"
+    find_series_peaks "$NumList" 3
+}
+function editions_linuxmint() {
+    echo cinnamon mate xfce
+}
 function get_linuxmint() {
     local HASH=""
     local ISO="linuxmint-${RELEASE}-${EDITION}-64bit.iso"
@@ -640,25 +810,24 @@ function get_linuxmint() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX update mirror and make dynamic
-function get_lmde() {
-    local HASH=""
-    local ISO="lmde-${RELEASE}-${EDITION}-64bit.iso"
-    local URL="https://mirror.rackspace.com/linuxmint/iso/debian"
-    #HASH=$(web_pipe "${URL}/sha256sum.txt" | grep "${ISO}" | cut -d' ' -f1)
-    HASH=$(grep -s "${ISO}" "$ReleaseDataLog" | cut -d' ' -f1)
-    echo "${URL}/${ISO} ${HASH}"
-}
+## 01/2026  FIXED, UPDATED mirror and made DYNAMIC and 12/2026 a bit less archived
 function releases_lmde() {
     local RelData= ; local Releases=
     RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/debian/sha256sum.txt" | grep -s iso)"
     echo "$RelData" > "$ReleaseDataLog"
-    Releases="$(cut -d'*' -f2 <<< "$RelData" | cut -d '-' -f2 | sort -nru | head -n 3 | paste -d ' ' -s )"
+    Releases="$(cut -d'*' -f2 <<< "$RelData" | cut -d '-' -f2 | sort -nru | head -n 2 | paste -d ' ' -s )"
     echo "$Releases"
+}
+function get_lmde() {
+    local HASH=""
+    local ISO="lmde-${RELEASE}-${EDITION}-64bit.iso"
+    local URL="https://mirror.rackspace.com/linuxmint/iso/debian"
+    HASH=$(grep -s "${ISO}" "$ReleaseDataLog" | cut -d' ' -f1)
+    echo "${URL}/${ISO} ${HASH}"
 }
 
 # FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
-  # and thus is breaking the hash check as the name is wrong
+# and thus is breaking the hash check as the name is wrong
 function get_maboxlinux() {
     local HASH= ; local HashFile= ; IsoFile=
     RepoUrl="https://repo.maboxlinux.org/iso"
@@ -669,13 +838,13 @@ function get_maboxlinux() {
     echo "$RepoUrl/$IsoFile ${HASH}"
 }
 
-## UPGRADE only one release ... make dynamic
+## 07/2025  UPGRADE only one release ... make dynamic
 function releases_mageia() {
     web_pipe "https://www.mageia.org/en/downloads" | grep Download | grep strong | cut -d'M' -f2 | cut -d' ' -f2
 }
 
 ## FIX manjaro sway (again, 08/2026 and 10/2026) https://github.com/manjaro-sway/manjaro-sway
-  # 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
+# 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
 function editions_manjaro() {
     if [[ $RELEASE == "sway" ]]; then echo full ; else echo full minimal; fi
 }
@@ -709,7 +878,7 @@ function get_manjaro() {
     echo "${URL} ${HASH}"
 }
 
-## UPDATE to FIX release numbers varying with flavor (07/2025)
+## 07/2025 UPDATED to FIX release numbers varying with flavor
 function releases_mxlinux() {
     echo latest
 }
@@ -733,12 +902,12 @@ function get_mxlinux() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash
+## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash  12/2026 add series peak finder
 function releases_netbsd() {
-   #web_pipe "https://cdn.netbsd.org/pub/NetBSD/iso/" | grep href | fv -Q -M 6
-   web_pipe "https://archive.netbsd.org/pub/NetBSD-archive/images/" | grep href | fv -Q -M 6
+    local Numlist="" SortedRelNums=""
+    NumList="$(web_pipe "https://archive.netbsd.org/pub/NetBSD-archive/images/" | grep -s href | cut -d '"' -f 2 | fv -qs)"
+    find_series_peaks "$NumList" 3
 }
-
 function get_netbsd() {
     local HASH=""
     local ISO="NetBSD-${RELEASE}-amd64.iso"
@@ -747,7 +916,10 @@ function get_netbsd() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX hash check and use CORRECT iso
+## 10/2026  FIX hash check and use CORRECT iso
+function releases_nitrux() {
+    echo latest
+}
 function get_nitrux() {
     local HASH="" URLBASE="" URL="" ISO="" IsoLink=""
     URLBASE="https://sourceforge.net/projects/nitruxos/files/Release"
@@ -759,33 +931,58 @@ function get_nitrux() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## qqX added, plus UPDATE 10/2026
+## qqX added, plus UPDATE 10/2026 and 12/2026
 function releases_nobara() {
     echo "latest"
 }
 function editions_nobara() {
-    echo "Official GNOME KDE Steam-HTPC Steam-Handheld"
+    echo "Desktop Steam-HTPC Steam-Handheld"
 }
 function get_nobara() {
-    local HASH= ; local URL= ; local IsoRefs="" ShaLink=""
+    local HASH= ; local URL= ; local Data="" ShaLink=""
     # eg https://nobara-images.nobaraproject.org/Nobara-44-Official-2026-10-13.iso.sha256sum
-    IsoRefs="$(web_pipe "https://nobaraproject.org/download.html#standard" | grep sha | cut -d'"' -f2)"
-    ShaLink="$(grep "$EDITION" <<<"$IsoRefs")"
+    # at 12/2026 changes to release names:
+    # https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-04.iso.sha256sum
+    # to consider a dynamic release name grep, if site were more stable, possibly 'echo "$Data" | grep h3 | head -n 5 | sort -u' ?
+    Data="$(web_pipe "https://nobaraproject.org/download.html" | grep 'iso.sha' | cut -d'"' -f2)"
+    ShaLink="$(grep "$EDITION" <<<"$Data")"
     HASH="$(web_pipe "$ShaLink" | cut -d' ' -f1)"
     URL="${ShaLink/'.sha256sum'/}"
     echo "${URL} ${HASH}"
 }
 
-## FIX HASH
-function get_openindiana() {
-    local HASH="" ; local ISO="" ; local URL=""
-    URL="https://dlc.openindiana.org/isos/hipster/${RELEASE}"
-    ISO="OI-hipster-${EDITION}-${RELEASE}.iso"
-    HASH=$(web_pipe "${URL}/${ISO}.sha256sum" |cut -d' ' -f1)
+## 12/2026 Update, make more DYNAMIC and add series peak finder
+function releases_openbsd() {
+    local Numlist="" SortedRelNums=""
+    # @ Dec 22 a tidy-up left some mirrors with the two latest, some with 3, previously was 13, so add the series finder as they might build up
+    NumList="$(web_pipe "https://mirror.leaseweb.com/pub/OpenBSD/" | grep -s href | grep class | tr '"' '\n' | grep ^'[[:digit:]]' | fv -qs -r)"
+    find_series_peaks "$NumList" 3
+}
+function get_openbsd() {
+    local HASH=""
+    local ISO="install${RELEASE//\./}.iso"
+    local URL="https://mirror.leaseweb.com/pub/OpenBSD/${RELEASE}/amd64"
+    HASH=$(web_pipe "${URL}/SHA256" | grep "${ISO}" | cut -d' ' -f4)
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX and UPDATE to new folder styles and names
+## 02/2026 FIX HASH and 11/2026 FIX for variations in release dates between versions
+function releases_openindiana() {
+    echo "latest"
+}
+function editions_openindiana() {
+    echo "gui text minimal"
+}
+function get_openindiana() {
+    local HASH="" URL="" HashUrl="" Data=""
+    Data="$(web_pipe https://openindiana.org/downloads/ | tr '>' '\n' | grep 'iso.sha256sum' | tr '"' '\n' | grep iso)"
+    HashUrl="https:""$(grep -s "$EDITION" <<< "$Data")"
+    URL="${HashUrl/'.sha256sum'/}"
+    HASH="$(web_pipe "$HashUrl" | cut -d' ' -f1)"
+    echo "${URL} ${HASH}"
+}
+
+## 07/2025  FIX and UPDATE to new folder styles and names
 function releases_opensuse() {
     #echo "leap leap-micro slowroll tumbleweed"  @ 11/2025 leap has become inconsistent and/or absent
     echo "slowroll tumbleweed"
@@ -825,11 +1022,10 @@ function get_opensuse() {
     echo "$URL/${ISO} $HASH"
 }
 
-## FIX - make sure integers -gt 9 can be used ...
+## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ... 12/2026 add series finder
 # eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
 function releases_oraclelinux() {
-    #echo 9.3 9.2 9.1 9.0 8.9 8.8 8.7 8.6 8.5 8.4 7.9 7.8 7.7
-    floatversion -qs -M 4  "$(web_pipe "https://yum.oracle.com/oracle-linux-isos.html" | grep -s -e '<td><strong>')"
+    find_series_peaks "$(web_pipe "https://yum.oracle.com/oracle-linux-isos.html" | grep -s -e '<td><strong>' | fv -qs )" 3
 }
 function get_oraclelinux() {
     local HASH="" ; local ISO="" ; local VER_MAJ= ; local VER_MIN=
@@ -844,7 +1040,7 @@ function get_oraclelinux() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX hashes and folders
+## 08/2025 and 06/2026  FIX hashes and folder greps
 function releases_parrotsec() {
     # July 2025 > only latest folder has iso's  But @ Feb 2026 content is variable, so folder grep becomes needed.
     local Latest= ; local ReleaseList= ; local ReleasesTrue=
@@ -915,13 +1111,19 @@ function get_peppermint() {
 
 ## UPDATE and tweak (correct @11/2026 but unstable site and not yet dynamic)
 function releases_popos() {
-    echo "24.04 22.04"
+    echo "26.04 24.04 22.04"
 }
 function editions_popos() {
-    if [[ $RELEASE == "24.04" ]]; then echo "generic nvidia"
+    if [[ $RELEASE == "26.04" ]]; then echo "generic nvidia"
+    elif [[ $RELEASE == "24.04" ]]; then echo "generic nvidia"
     elif [[ $RELEASE == "22.04" ]]; then echo "intel nvidia"
     else echo "generic intel nvidia"
    fi
+}
+
+## 04/2025 made DYNAMIC
+function releases_proxmox-ve() {
+    floatversion -M 3 -qs "$(web_pipe "https://enterprise.proxmox.com/iso/" | grep -s proxmox-ve)"
 }
 
 ## UPDATE to new storage  (08/2026)
@@ -942,7 +1144,7 @@ function get_pureos() {
     echo "${BaseUrl}${IsoTrimmed} ${HASH}"
 }
 
-## UPDATE and FIX
+## 09/2025 and 12/2025  UPDATE and FIX
 function releases_rockylinux() {
     local BaseGrep= ; local ReleasesList=
     BaseGrep="$(web_pipe "https://dl.rockylinux.org/vault/rocky/" | tr ':' '\n' | grep link)"
@@ -974,7 +1176,7 @@ function get_rockylinux() {
 }
 
 ## FIX url and hash, plus make dynamic (if list happens to show up)
-  # 10/2026 UPDATE md5 to sha256
+# 10/2026 UPDATE md5 to sha256
 function releases_siduction() {
     echo latest
 }
@@ -996,7 +1198,56 @@ function get_siduction() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX releases (only 15.0, and hopefully higher, has downloadable iso's)
+## 12/2026 UPDATE to Live-GUI and make faster > 3m to 3s ...
+function releases_slackware() {
+    echo "latest-rolling latest-stable"
+}
+function get_slackware() {
+    local HASH="" BaseUrl="" RelFolder="" ShaFile="" ShaLink="" IsoLink=""
+    # Use live-gui mirror of https://slackware.nl/slackware-live/  (Note: std mirrors only have the build source type stuff)
+    # @ 2026 simplifing to the Live-GUI helps, BUT the UK mirror has a MUCH faster connection than upstream
+    BaseUrl="https://slackware.uk/liveslak"
+    if [[ $RELEASE == "latest-stable" ]]; then
+        RelFolder="$(web_pipe "$BaseUrl" | grep -s href | tr '"' '\n' | grep slackware | grep live | grep -v '>' | grep -vi current | tr -d '/')"
+    else
+        RelFolder="$(web_pipe "$BaseUrl" | grep -s href | tr '"' '\n' | grep slackware | grep live | grep -v '>' | grep -i current | tr -d '/')"
+    fi
+    # name inverts to that used in RelFolder ...
+    ShaFile="$(web_pipe "$BaseUrl/$RelFolder" | grep -s href | tr '"' '\n' | grep sha256 | grep -v '>')"
+    ShaLink="$BaseUrl/$RelFolder/$ShaFile"
+    IsoLink="${ShaLink/'.sha256'/}"
+    HASH="$(web_pipe "$ShaLink" | cut -d' ' -f1)"
+    echo "${IsoLink} ${HASH}"
+}
+
+## 11/2026 UPDATE for 2026 release
+function releases_slax() {
+    echo debian2026 debian2023 slackware2023
+}
+function get_slax() {
+    local HASH="" ISO="" URL=""
+    case ${RELEASE} in
+        debian2026)
+            URL="https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026"
+            ISO="$(web_pipe "${URL}/" | tr '>' '\n' | grep 'iso<' | cut -d '<' -f1 | sort | tail -n 1)"
+            HASH="$(web_pipe "${URL}/${ISO}.sha256sum.txt" | cut -d ' ' -f1 )"
+            ;;
+        debian2023)
+            URL="https://ftp.fi.muni.cz/pub/linux/slax/Slax-12.x"
+            ISO="$(web_pipe "${URL}/md5.txt" | grep '64bit-' | cut -d ' ' -f3 | tail -n 1)"
+            HASH="$(web_pipe "${URL}/md5.txt" | grep '64bit-' | cut -d ' ' -f1 | tail -n 1)"
+            ;;
+        slackware2023)
+            URL="https://ftp.fi.muni.cz/pub/linux/slax/Slax-15.x"
+            ISO="$(web_pipe "${URL}/md5.txt" | grep '64bit-' | cut -d ' ' -f3 | tail -n 1)"
+            HASH="$(web_pipe "${URL}/md5.txt" | grep '64bit-' | cut -d ' ' -f1 | tail -n 1)"
+            ;;
+    esac
+    echo "${URL}/${ISO} ${HASH}"
+}
+[[ $(declare -F editions_slax) ]] && unset -f editions_slax
+
+## 06/2025  FIX releases (only 15.0, and hopefully higher, has downloadable iso's)
 function releases_slint() {
     web_pipe "https://slackware.uk/slint/x86_64/" | grep -e '<a href=' | fv -M -Q
 }
@@ -1009,7 +1260,7 @@ function get_slint() {
     echo "${URL}/${ISO}" "${HASH}"
 }
 
-## FIX releases (08/2026)
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
 function releases_slitaz() {
     web_pipe "https://mirror.slitaz.org/iso/rolling/" | tr ' ' '\n' | grep iso | cut -d'>' -f2 | cut -d'<' -f1 | cut -d'-' -f2- | cut -d'.' -f1 | paste -s -d ' '
 }
@@ -1038,20 +1289,16 @@ function get_solus() {
     echo "${URL} ${HASH}"
 }
 
-## UPDATE (website subject to change)
+## 06/2025 UPDATED and made semi DYNAMIC  12/2026 further UPDATED and selection given more focus and speed,
+#  as website is changeable and extensive, is also mirrored and can be slow ...
 function releases_sparkylinux() {
-    echo "Rolling Stable"
+    echo "rolling"
 }
 function editions_sparkylinux() {
-    # May 2025 > listing task tends to exceed quickget's capabilities but July 2025 now allows Mods installer notes
-    # Website subject to change, plus older specialist versions still being listed in addition to the newer ones
-    if [[ ! $RELEASE ]]; then  echo "LXQt MATE Xfce KDE MinimalGUI MinimalCLI"
-    elif [[ $RELEASE == "Rolling" ]] ; then echo "LXQt MATE Xfce KDE MinimalGUI MinimalCLI"
-    elif [[ $RELEASE == "Stable" ]] ; then echo "LXQt MATE Xfce KDE MinimalGUI MinimalCLI"
-    fi
+    echo "LXQt MATE Xfce KDE"
 }
 function get_sparkylinux() {
-    local HASH="" ; local ISO="" ; local URL="" ; SparkyFolder= ; ReleaseNumber=
+    local HASH="" ISO=""  URL="" ReleaseNumber=""
     # Stable    https://sourceforge.net/projects/sparkylinux/files/lxqt/sparkylinux-7.7-x86_64-lxqt.iso/download
     # Stable    https://sourceforge.net/projects/sparkylinux/files/base/sparkylinux-7.7-x86_64-minimalgui.iso/download
     # Rolling   https://sourceforge.net/projects/sparkylinux/files/lxqt/sparkylinux-2025.03-x86_64-lxqt.iso/download
@@ -1062,34 +1309,31 @@ function get_sparkylinux() {
     # eg.       https://sourceforge.net/projects/sparkylinux/files/kde/sparkylinux-2024.12-x86_64-kde.iso/download
 
     EDITION="${EDITION,,}"
-    case "$EDITION" in
-        minimalcli*)    SparkyFolder="cli" ;;
-        minimalgui*)    SparkyFolder="base" ;;
-                  *)    SparkyFolder="$EDITION" ;;
-    esac
-    URL="https://sourceforge.net/projects/sparkylinux/files/${SparkyFolder}"
-    if [[ $RELEASE == "Rolling" ]]; then ReleaseNumber="$(web_pipe "$URL" | tr '=' '\n' | grep source | cut -d'"' -f2 | grep -v "iso\." | tr -d '-' | fv -c -Q | grep 2'[[:digit:]]' | fv -M )"
-    else ReleaseNumber="$(web_pipe "$URL" | tr '=' '\n' | grep source | cut -d'"' -f2 | grep -v "iso\." | tr -d '-' | fv -c -Q | grep -v 2'[[:digit:]]' | fv -M )"
-    fi
-    # Minimal 32 bit discontinued @ 2025 09 and needs fv -M as sometimes has two editions in archive
+    URL="https://sourceforge.net/projects/sparkylinux/files/${EDITION}"
+    ReleaseNumber="$(web_pipe "$URL" | tr '=' '\n' | grep source | cut -d'"' -f2 | grep -v "iso\." | tr -d '-' | fv -c -Q | grep 2'[[:digit:]]' | fv -M )"
     ISO="sparkylinux-${ReleaseNumber}-x86_64-${EDITION}.iso"
     HASH="$(web_pipe "${URL}/${ISO}.allsums.txt" | head -n 2 | grep 'iso' | cut -d' ' -f1)"
     echo "${URL}/${ISO}" "${HASH}"
 }
 
-## TWEAK to avoid spamming on test_all routine
+## 04/2025 made semi DYNAMIC, and with 11/2026 update to test_all routine; but to REVIEW for removal due to distro inactivity
 function releases_spirallinux() {
-    Spiral_Latest="$(web_pipe "https://sourceforge.net/projects/spirallinux/files/" | grep -s 'class="name' | fv -M -Q)"
     echo latest
 }
 function editions_spirallinux() {
     echo Plasma XFCE Mate LXQt Gnome Budgie Cinnamon Builder
 }
 function get_spirallinux() {
-    local HASH="" ; local LATEST="$Spiral_Latest"
-    [[ ! $LATEST ]] &&  LATEST="$(web_pipe "https://sourceforge.net/projects/spirallinux/files/" | grep -s 'class="name' | fv -M -Q)"
-    local ISO="SpiralLinux_${EDITION}_${LATEST}_x86-64.iso"
-    local URL="https://sourceforge.net/projects/spirallinux/files/${LATEST}"
+    local URL="" ISO="" HASH="" LatestVer=""
+    # avoid checking server 8 times on test_all routines
+    if [[ ! $LatestVer ]] && [[ -e "/tmp/qqX/qGetSpiralData.txt" ]]; then
+        LatestVer="$(cat "/tmp/qqX/qGetSpiralData.txt")"
+    else
+        LatestVer="$(web_pipe "https://sourceforge.net/projects/spirallinux/files/" | grep -s 'class="name' | fv -M -Q)"
+        echo "$LatestVer" > "/tmp/qqX/qGetSpiralData.txt"
+    fi
+    local ISO="SpiralLinux_${EDITION}_${LatestVer}_x86-64.iso"
+    local URL="https://sourceforge.net/projects/spirallinux/files/${LatestVer}"
     HASH=$(web_pipe 'https://sourceforge.net/projects/spirallinux/rss?path=/' | grep "${ISO}" | grep 'md5' | cut -d'<' -f3 | cut -d'>' -f2)
     echo "${URL}/${ISO}" "${HASH}"
 }
@@ -1106,7 +1350,7 @@ function get_tails() {
     echo "$BaseUrl/$LatestBaseName/${LatestBaseName}.iso"
 }
 
-## UPDATE, FIX and make dynamic
+## 12/2025 UPDATED, FIXED and made DYNAMIC
 function releases_tinycore() {
     web_pipe "http://www.tinycorelinux.net/downloads.html" | grep archive | tr '<' '\n' | tr '>' '\n' | grep -e '.x' | grep -v href | sort -nr | head -n 2 | paste -s -d ' '
 }
@@ -1125,7 +1369,10 @@ function get_tinycore() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX hash checker - base is now 256
+## 04/2025 made DYNAMIC  08/2025  FIXED hash checker - updated to sha256
+function releases_trisquel() {
+    floatversion -M 4 -qs "$(web_pipe "https://mirrors.ocf.berkeley.edu/trisquel-images/" | grep -s 'amd64.iso' | tr '"' '\n' | grep -s tris)"
+}
 function get_trisquel() {
     local HASH="" ; local ISO="" ;local URL="https://mirrors.ocf.berkeley.edu/trisquel-images"
     case ${EDITION} in
@@ -1138,8 +1385,8 @@ function get_trisquel() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## 10/2026 REFACTOR for errors where versions are missing
-  # General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
 function releases_ubuntu() {
     local UbuntuRecentVersions="" DailyData="" LatestDailyVer="" LatestOfficialVer=""
     # daily-live gets similar repeat in 'get_ubuntu' as calls to Quickget are separate ...
@@ -1157,31 +1404,35 @@ function releases_ubuntu() {
     echo "$UbuntuRecentVersions daily-live"
 }
 ## 10/2026  # Upstream use of https://api.launchpad.net/devel/ubuntu/series makes big presumption that everything follows the main pattern
-  # But it doesn't, eg. Mate 26.04 .... So grep each OS individually, and FOR FAIRLY RECENT ONLY, not some huge archiving ....
-  # AND for Ubuntu itself; 'cdimage.ubuntu.com' has become neglected with many folders missing the important iso's
-  # which now seem to be located at 'releases.ubuntu.com' eg https://cdimage.ubuntu.com/ubuntu/releases/26.04/release/ has NO AMD iso's
-  # Plus ubuntu server can now be integrated
+    # But it doesn't, eg. Mate 26.04 .... So grep each OS individually, and FOR FAIRLY RECENT ONLY, not some huge archiving ....
+    # AND for Ubuntu itself; 'cdimage.ubuntu.com' has become neglected with many folders missing the important iso's
+    # which now seem to be located at 'releases.ubuntu.com' eg https://cdimage.ubuntu.com/ubuntu/releases/26.04/release/ has NO AMD iso's
+    # Also REMOVE zsync as getting too problematic ... zsync_get "${URL}/${ISO}" "${VM_PATH}" "${OS}" # make_vm_config "${OS}"
+    # Plus ubuntu server can now be integrated
 function get_ubuntu() {
     local ISO="" HASH="" URL="" RelData="" RelMax=""  DailyData="" LatestDailyVer="" LatestDailyName=""
     VM_PATH="${OS}-${RELEASE}"
     if [[ $RELEASE == "daily-live" ]]; then
         # use json to get latest folder and matching codename (where daily files are stored)
-        # > cannot be done with 'sort' as when head/tail picking order would be difficult at Z to A points
+        # > cannot be done with 'sort' as when head/tail picking, the order would be difficult at Z to A points
         DailyData="$(web_pipe "http://cdimage.ubuntu.com/streams/v1/com.ubuntu.cdimage.daily:${OS}.json")"
         LatestDailyVer="$(jq -r '.products[] | select(.arch=="amd64") | select(.image_type=="daily-live").version' <<< "$DailyData" | fv -M -Q)"
         LatestDailyName="$(jq --arg Latest "$LatestDailyVer" -r '.products[] | select(.arch=="amd64") | select(.image_type=="daily-live") | select(.release_title==$Latest).release' <<< "$DailyData")"
         # eg http://cdimage.ubuntu.com/ubuntu-mate/stonking/daily-live/current/SHA256SUMS
         URL="http://cdimage.ubuntu.com/$OS/$LatestDailyName/daily-live/current"
-        if [[ $OS == "ubuntu-server" ]]; then RelData=$(web_pipe "${URL}/SHA256SUMS" | grep server | grep 'amd64.iso' | grep -v beta)
-        else RelData=$(web_pipe "${URL}/SHA256SUMS" | grep desktop | grep 'amd64.iso' | grep -v beta)
+        # using greps to avoid v3 and the would be needed v3 cpu tests, as it's only a VM
+        # eg http://cdimage.ubuntu.com/ubuntu/tenacious/daily-live/current/tenacious-desktop-amd64v3.iso
+        if [[ $OS == "ubuntu-server" ]]; then RelData=$(web_pipe "${URL}/SHA256SUMS" | grep -s server | grep 'amd64.iso' | grep -v beta)
+        else RelData=$(web_pipe "${URL}/SHA256SUMS" | grep -s desktop | grep 'amd64.iso' | grep -v beta)
         fi
         ISO=$(cut -d'*' -f2 <<<"$RelData")
         HASH=$(cut -d' ' -f1 <<<"$RelData")
-        VM_PATH="${VM_PATH}-$(date +%Y-%b-%d)"
+        # add date to name
+        DailyDate="$(date +%Y-%b-%d)"
+        VM_PATH="${VM_PATH/'-daily'/-"$DailyDate"-daily}"
         web_get "${URL}/${ISO}" "${VM_PATH}"
         check_hash "${ISO}" "${HASH}"
         make_vm_config "${ISO}"
-        # 10/2026  REMOVE zsync as getting too problematic ... zsync_get "${URL}/${ISO}" "${VM_PATH}" "${OS}" # make_vm_config "${OS}"
     else
         # find the latest in the series eg. fv -F '24.04' gives: 24.04  24.04.1  24.04.2  24.04.3  24.04.4  24.04.5
         # Use 'releases' not 'cdimage' for Ubuntu itself:
@@ -1203,11 +1454,9 @@ function get_ubuntu() {
 
 ## 10/2026 General FIXES and tidy-up
 function get_ubuntu-server() {
-    #printf "\n\n  INTERNAL ERROR - 'get_ubuntu-server' functions should now be integrated into 'get_ubuntu' \n\n"
     get_ubuntu "$*"
 }
 function releases_ubuntu-server() {
-    #printf "\n\n  INTERNAL ERROR - 'releases_ubuntu-server' functions should now be integrated into 'releases_ubuntu' \n\n"
     releases_ubuntu "$*"
 }
 ## 10/2026 remove zsync
@@ -1215,7 +1464,12 @@ function zsync_get() {
     printf "\n\n  INTERNAL ERROR - 'zsync_get' functions have now been discontinued \n\n"
 }
 
-## FIX invalid VOID folders (use 'current' only as some folders have variants)
+## 04/2026 made DYNAMIC and 04/2025 updated to new number system
+function releases_vanillaos() {
+    floatversion -qs -M 3 "$(web_pipe "https://github.com/Vanilla-OS/live-iso/tags" | grep -s 'Link--primary')"
+}
+
+## 06/2025  FIXED invalid VOID folders (use 'current' only as some folders have variants)
 function releases_void() {
     web_pipe "https://repo-default.voidlinux.org/live/current" | grep -e '<a href=' | grep x86 | grep 'base\.iso' | grep -v musl | cut -d'-' -f4 | tr -cd '[:graph:]'
  }
@@ -1231,55 +1485,113 @@ function get_void() {
     echo "${URL}/${ISO} ${HASH}"
 }
 
-## FIX repo url and hash check  # To REVIEW making dynamic: (unstable site format)
+##  11/2025  FIXED repo url and hash check, 12/2026 made DYNAMIC, and FASTER
 function releases_zorin() {
-    echo 18 17 16
+    echo latest
 }
 function editions_zorin() {
-    if [[ $RELEASE == "18" ]]; then echo "core64 education64"
-    else echo "core64 lite64  education64"
-    fi
+    echo "core education"
 }
 function get_zorin() {
-    local HASH=""; local ISO=""; local URL= ; local BaseUrl=
-    # Zorin's mirror system will autodetect latest version
-    URL="$(web_redirect "https://zrn.co/${RELEASE}${EDITION}")"
-    ISO="${URL##*/}" ; BaseUrl="${URL%/*}"
-    HASH="$(web_pipe "$BaseUrl/SHA256SUMS.txt" | grep "$ISO" | cut -d ' ' -f1)"
+    local HASH="" ISO="" BaseUrl="" RelNumbers="" RelData="" RelLatest=""
+    # Zorin's mirror system and upstream 'web_redirect' needs bypassing, or checks become very slow
+    # also try to store locally to avoid constant server checks
+    if check_pipe "https://ftp.nluug.nl/pub/os/Linux/distr/zorin"; then BaseUrl="https://ftp.nluug.nl/pub/os/Linux/distr/zorin"
+    elif check_pipe "https://zorinos.mirror.garr.it"; then BaseUrl="https://zorinos.mirror.garr.it"
+    elif check_pipe "https://plug-mirror.rcac.purdue.edu/zorin-iso"; then BaseUrl="https://plug-mirror.rcac.purdue.edu/zorin-iso"
+    fi
+    if [[ ! $(cat "/tmp/qqX/qGet_ZorinNumbers.txt" 2>/dev/null) ]]; then
+        RelNumbers="$(web_pipe "$BaseUrl" | tr '/' '\n' | grep href | tr '"' '\n' | grep ^'[[:digit:]]' | sort -r | paste -s -d ' ')"
+        echo "$RelNumbers" > "/tmp/qqX/qGet_ZorinNumbers.txt"
+    else RelNumbers="$(cat "/tmp/qqX/qGet_ZorinNumbers.txt" 2>/dev/null)"
+    fi
+    # Caution, numbers may only contain beta
+    for n in $RelNumbers ; do
+        if [[ ! $(cat "/tmp/qqX/qGet_Zorin_${n}_Data.txt" 2>/dev/null) ]]; then
+            RelData="$(web_pipe "$BaseUrl/$n//SHA256SUMS.txt")"
+            echo "$RelData" > "/tmp/qqX/qGet_Zorin_${n}_Data.txt"
+        else RelData="$(cat "/tmp/qqX/qGet_Zorin_${n}_Data.txt" 2>/dev/null)"
+        fi
+        RelLatest="$(awk '{print $2}' <<< "$RelData" | cut -d '-' -f 3- | grep -vi beta | grep -si "$EDITION" | sort -hr | head -n 1  2>/dev/null)"
+        [[ $RelLatest ]] && break
+    done
+    if [[ ! $RelLatest ]]; then
+        printf "\n\nGREP ERROR\n"; return 1
+    fi
+    URL="$BaseUrl/$n/Zorin-OS-$RelLatest"
+    HASH="$(grep -s "$RelLatest" <<< "$RelData" | awk '{print $1}')"
     echo "${URL} ${HASH}"
 }
 
 
 ##########################################
 
-## 4: GUEST TYPES
+## 4: NAME TWEAKS
+
+# Use for tweaks to VM Instance Name just prior to starting the download, using upstream var: 'VM_PATH'
+# Add in the format of "mods_vmpathname_${OS} ()"
+
+
+mods_vmpathname_artixlinux() {
+    if [[ "$VM_PATH" == *'artix'* ]]; then
+        VM_PATH="${VM_PATH/'artixlinux-latest'/"artix"}"
+    fi
+}
+
+mods_vmpathname_fedora() {
+    if [[ "$VM_PATH" == *'rawhide'* ]]; then
+        # add date to name
+        local  RawDate=""; RawDate="$(date +%Y-%b-%d)"
+        VM_PATH="${VM_PATH/'fedora-rawhide'/fd}"
+        VM_PATH="${VM_PATH}-${RawDate}-rawhide"
+    fi
+}
+
+mods_vmpathname_gnomeos() {
+    if [[ "$VM_PATH" == *'nightly'* ]]; then
+        # add date to name as none else possible
+        local  RawDate=""; RawDate="$(date +%Y-%b-%d)"
+        VM_PATH="${VM_PATH/'-nightly'/}" ; VM_PATH="${VM_PATH}-${RawDate}"
+    elif [[ "$VM_PATH" == *'stable'* ]]; then
+        # probably will be only one stable but could be more
+        local StableNum="" ; StableNum="$(cat "/tmp/qqX/qGet_GnomeStableNum.txt" 2>/dev/null)"
+        [[ $StableNum ]] && VM_PATH="${VM_PATH/'latest-'/}" && VM_PATH="${VM_PATH}-${StableNum}"
+    fi
+}
+
+##########################################
+
+## 5: GUEST TYPES
 
 # Needed only for special case instructions, such as non-iso
 # Use for new qqX listed distros or for case overwrites
 # Add in the format of "mods_guest_type_${OS} ()"
 
-
 ##########################################
 
-## 5: CONFIGURATION
+## 6: CONFIGURATION
 
 # Needed only for special case instructions, such as needs legacy boot etc
 # Use for new qqX listed distros or for case overwrites
 # Add in the format of "mods_config_${OS} ()"
 
-mods_config_dragonflybsd () {
+
+## 11/2026  UPDATE boot methods
+mods_config_dragonflybsd() {
     return
 }
 
 ##########################################
 
-## 6: FINALIZING
+## 7: FINALIZING
 
 # Needed only for special case instructions, such as decompression routines
 # Use for new qqX listed distros or for 'case' overwrites
 # Add in the format of "mods_finalize_${OS} ()"
 
-mods_finalize_batocera () {
+
+## 01/2026 Use CORRECT decompression and space allocation methods
+mods_finalize_batocera() {
     # See https://wiki.batocera.org/run_batocera_in_vm#method_2 and fallocate
     # also https://github.com/quickemu-project/quickemu/issues/1794
     if [[ ${ISO} = *".gz"* ]]; then
@@ -1299,12 +1611,12 @@ mods_finalize_batocera () {
 
 ##########################################
 
-## 7: DOWNLOAD XL
+## 8: DOWNLOAD XL
 # For special and oversized 'get' functions or "get_${OS} ()" overwrites, eg Windows or Mac
 # Normally place 'get' functions next to releases and editions
 
-## SORT, fix and tidy D/L that goes with main d/l function to work better with qqX
 
+## SORT, fix and tidy D/L that goes with main d/l function to work better with qqX
 get_windows() {
 
     if [ "${OS}" == "windows-server" ]; then download_windows_server "windows-server-${RELEASE}"
@@ -1328,14 +1640,16 @@ create_config() {
 
     local VM_PATH="${1}" INPUT="${2}" FIXED_ISO=""
 
-    OS="custom"
+    # OS="custom" # remove this upstream line, as it seems very wrong and would force a guest_type bypass in 'make_vm_config' (??)
+
     if ! mkdir "${VM_PATH}" 2>/dev/null; then
         echo "ERROR! Could not create directory: ${VM_PATH}. Please verify that it does not already exist"
         exit 1
     fi
 
     if [[ "${INPUT}" == "http://"* ]] || [[ "${INPUT}" == "https://"* ]]; then
-        INPUT="$(web_redirect "${INPUT}")"
+        # INPUT="$(web_redirect "${INPUT}")"
+        # 11/2026 - removed see notes attached to Modded function - to REVIEW
         if [[ "${INPUT}" == *".iso" ]] || [[ "${INPUT}" == *".img" ]]; then
             web_get "${INPUT}" "${VM_PATH}"
             INPUT="${INPUT##*/}"
@@ -1983,27 +2297,159 @@ function validate_release() {
     fi
 }
 
-## TWEAK
+## TWEAKS
 # A lot of these have already been modded in the Quickemu FreeSpirit branch but move here as they're NOW MUCH EASIER TO ADJUST:
 
-# Download a SMALL file page, checksum etc from the web and pipe it to stdout  (not to confuse with 'web_get' and NOT to use on binaries)
-function web_pipe {
-    [[ ! $1 ]] && return 1
-    if ! curl -qsLf --location-trusted --max-time 8 --output - "$@"; then
-        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --output -  "$@"
+## ADD (qqX mods only)
+
+find_series_peaks() {
+    # Reduces a quoted string of standard format release numbers, either space, multi-space or line separated,
+    # and outputs as a space separated string of the top number of each series:
+    # eg "19.3 20.1 20.2 20.3 20.11 20.20 20 21.1 21.2 21.3 21.22 21 22.1 22.2 22.3 22 27"  4
+    # reduces to the top four  27  22.3  21.22  20.20  and where optional last argument will reduce the maximum number of series to show.
+    # Defaults to:
+    # single spaced string output for machine processing, use arg 'double' for human readable;
+    # additionally accepts arg 'all', where 'all' will show all standard-format release types;
+    # eg "19.3 20.1 20.2 20.3 20.11 20.20 20 21.1 21.2 21.3 21.22 21 22.1 22.2-rc1 22.3 22.3-rc1 22.4-rc1 22 27" all double 4
+    # shows 27  22.4-rc1  21.22  20.20 and without 'all' shows 27  22.3  21.22  20.20
+    local NumSeries="" NumList="" MainRelNums="" SortedRelNums="" ShowAll="" Space=" " GrepCount=""
+    # make sure list is in a sanitized columnar format
+    if [[ $1 ]]; then
+        NumList="$(tr ' ' '\n' <<< "$1" | grep ^'[[:digit:]]' | tr -d ';' | tr -d '$' | tr -d '/')"
+        [[ ! $NumList ]] && echo "Data ERROR: find_series_peaks" && return
+    else echo "Data ERROR: find_series_peaks" ; return
+    fi
+    [[ $2 == "all" ]] && ShowAll=1 && shift
+    [[ $2 == "double" ]] && Space="  " && shift
+    [[ $2 ]] && NumSeries="$(tr -cd '[:digit:]' <<< "$2")"
+    MainRelNums="$(cut -d '.' -f 1 <<< "$NumList" | sort -unr)"
+    [[ $NumSeries ]] &&  MainRelNums="$(head -n "$NumSeries" <<< "$MainRelNums")"
+    # If grep extracts only one number for a main release series, then use just that;
+    # otherwise, send the list to 'fv' for a semantic series check and find top series top.
+    # Any list with plain integer starts  eg 14  14.1  14.2  will record correctly
+    # as will any series that contain only one integer or one beta/rc entry
+    # Plus making sure to grep only for 'starts with' $N. when sending the floats for second stage checks,
+    # so eg. 20.20.01 would be included in the 20's list but 21.20.01 would not ...
+    for N in $MainRelNums; do
+        [[ $SortedRelNums ]] && SortedRelNums+="$Space"
+        GrepCount="$(grep -s ^"$N" <<< "$NumList" | grep -c . )"
+        if ((GrepCount==1)); then SortedRelNums+="$(grep -s ^"$N" <<< "$NumList")"
+        elif [[ $ShowAll ]]; then  SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv --full -Q -M)"
+        else SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv -Q -M)"
+        fi
+    done
+    echo "$SortedRelNums"
+}
+
+## RETURN for  FINAL HTTP RESPONSE CODE eg. 200 all-good, 404 not-found etc:
+# 11/2026 Tests show the qqX function 'web_response_code' to be faster and more reliable than upstream methods,
+# where HTTP/ 200 = success (with size data etc as readable) and 404 = not found = fail
+# Parameter --location-trusted means extend secure connection to the mirror or to the CDN otherwise 302 redirects will lose https
+# The use of parameter --no-keepalive/--keepalive-time is intended for moving on cleanly and dropping any cookies, if possible
+# However, in earlier tests 'no-keepalive' could clash with 'location-trusted' and @ 11/2026 curl now documents caching improvements:
+# See https://everything.curl.dev/transfers/conn/reuse.html and https://everything.curl.dev/transfers/conn/keepalive.html
+
+function web_response_code() {
+    local WebResponse=""
+    if [[ ! "$1" ]]; then
+        printf "\nERROR: Missing Args for function web_response_code\n" > "/tmp/qqX/qGet_response_code.txt"; return 1
+    fi
+    # Use $@, as upstream, not $*, or upstream macos formulae won't work ... (?)
+    # 12/2026 recent updates to curl seemed to change the way that --write-out handled the downloaded data needed to test the connection,
+    # so a few variants were added, that all worked and all separated the data from the analysis,
+    # but in a way to belt and braces future protect: '| tail -n 1'  or  '-o /dev/null'  or  '--out-null'
+    WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 10k -w "%{response_code}" "$@" | tail -n 1)"
+    if [[ $WebResponse ]]; then
+        WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+        # sanitize for errors
+        if [[ $WebResponse ]]; then
+            printf "\n1: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+        else printf "\n1: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 10k -o /dev/null -w "%{response_code}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            # sanitize for errors
+            if [[ $WebResponse ]]; then
+                printf "\n1b: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n1b: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 10k --out-null -w "%{response_code}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            # sanitize for errors
+            if [[ $WebResponse ]]; then
+                printf "\n1c: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n1c: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        WebResponse="$(curl -qsLf --retry 3 --location-trusted --max-time 20 --max-filesize 10k -o /dev/null -w "%{response_code}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            # sanitize for errors
+            if [[ $WebResponse ]]; then
+                printf "\n2: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n2: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
+        fi
+    fi
+    if [[ ! $WebResponse ]] || [[ $WebResponse != "200" ]]; then
+        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
+        WebResponse="$(curl -qsLf --location-trusted --retry 5 --retry-max-time 5 --max-time 30 --max-filesize 10k -o /dev/null -w "%{response_code}" --user-agent "${USER_AGENT}" "$@")"
+        if [[ $WebResponse ]]; then
+            WebResponse="$(tr -cd '[:digit:]' <<< "$WebResponse")"
+            if [[ $WebResponse ]]; then
+                printf "\n3: %s  %s\n" "$WebResponse" "$@" >> "/tmp/qqX/qGet_response_code.txt" ; echo "$WebResponse"
+            else printf "\n3: Not Found  %s\n" "$@" >> "/tmp/qqX/qGet_response_code.txt"
+            fi
+        fi
     fi
 }
 
-# Download a JSON file from the web and pipe it to stdout
-function web_pipe_json {
-    [[ ! $1 ]] && return 1
-    if ! curl -qsLf --location-trusted --max-time 8 --header "Accept: application/json" --output - "$@"; then
-        curl -qsLf --location-trusted --retry 6 --retry-max-time 2 --keepalive-time 2 --max-time 30 --header "Accept: application/json" "$@"
+# Checks the file headers. To be used for returns of 0 or 1 WITH PIPE TO LOG FILE
+# NB: The check_pipe log file is used for size grep in quick_reroute script, via -- quiet-check
+function check_pipe() {
+    printf "" > "/tmp/qqX/qGet_check_pipe.txt"
+    if [[ ! "$1" ]]; then
+        if [[ $ChkLog ]] && ! grep -q 'Missing Args for function check_pipe' "$ChkLog" ; then
+            printf "\nERROR: Missing Args for function check_pipe\n" >> "$ChkLog"
+        fi ; return 1
     fi
+    if [[ ! $QuietOps ]]; then
+        local WebResponse=""
+        WebResponse="$(web_response_code "$@")"
+        if [[ $WebResponse == 200 ]]; then
+           printf "\n%s\n" "$@" > "/tmp/qqX/qGet_check_pipe.txt" ; return 0
+        fi
+        # 11/2026 Tests show the qqX function 'web_response_code' to be faster and more reliable, so use this as normal first choice
+    fi
+    curl -qsLf --head --location-trusted --max-time 10 "$@" > "/tmp/qqX/qGet_check_pipe.txt"
+    # Use > direction output as is more stable than curl's --output method
+    sleep 0.5
+    # Just the last HTTP is the important one as grep can produce several results if the link has been bounced around
+    grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200 && return 0
+    # if not return 0, try again
+    curl -qsLf --head  --retry 3 --keepalive-time 5 --location-trusted --max-time 20 "$@" > "/tmp/qqX/qGet_check_pipe.txt"
+    # Use > direction output as is more stable than curl's --output method
+    sleep 0.5
+    # Just the last HTTP is the important one as grep can produce several results if the link has been bounced around
+    grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200 && return 0
+    # if not return 0, try again
+    local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
+    curl -qsLf --head --keepalive-time 10 --location-trusted --retry 3 --retry-max-time 2 --max-time 20  --user-agent "${USER_AGENT}" "$@" > "/tmp/qqX/qGet_check_pipe.txt"
+    sleep 0.5
+    grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200 && return 0 || return 1
 }
 
-## TWEAK
-function web_check {
+## TWEAK (also see download size checker in quick_reroute_get)
+function web_check() {
     local HEADERS=() ; local URL=""
     # Normally just a URL. Mac OS has URL as $1 then followed by repeated headers requests.
     while (( "$#" )); do
@@ -2011,18 +2457,22 @@ function web_check {
         else URL="${1}" ; shift
         fi
     done
-    # check is standard *.* filename or Ubuntu SUMS file, not an html web page or such ...
-    printf "%s" "$URL" > "/tmp/qqX/qGet_DL_url.txt"
     if [[ ! $URL ]]; then
         if [[ $ChkLog ]] && ! grep -qs 'ERROR: No URL' "$ChkLog" ; then
             printf "ERROR: No URL > Possible initial lookup or server problem\n\n" >> "$ChkLog"
         fi
         return 1
-    elif [[ "$(basename "$URL")" != *.* ]] && [[ "$(basename "$URL")" != *SUMS* ]]; then
-        if [[ $ChkLog ]] && ! grep -qs 'Non Conformant URL' "$ChkLog" ; then
-            printf "ERROR: Non Conformant URL > Possible initial lookup or server problem \n\n" >> "$ChkLog"
+    else
+        printf "%s" "$URL" > "/tmp/qqX/qGet_DL_url.txt"
+        # check that URL is a standard *.* filename or Ubuntu SUMS file, not an html web page or such ...
+        # also make sure there are no mirror referrer tag-ons
+        UrlTest="$(cut -d '?' -f1 <<< "$URL")"
+        if [[ "$(basename "$UrlTest")" != *.* ]] && [[ "$(basename "$UrlTest")" != *SUMS* ]]; then
+            if [[ $ChkLog ]] && ! grep -qs 'Non Conformant URL' "$ChkLog" ; then
+                printf "ERROR: Non Conformant URL > Possible initial lookup or server problem \n\n" >> "$ChkLog"
+            fi
+            return 1
         fi
-        return 1
     fi
     # returns 0 or 1, plus check_pipe outputs header to log file "/tmp/qqX/qGet_check_pipe.txt"
     if check_pipe "${HEADERS[@]}" "${URL}" ; then return 0
@@ -2030,63 +2480,38 @@ function web_check {
     fi
 }
 
-## ADD
-# Check the file headers. To be used for returns of 0 or 1 WITH PIPE TO LOG FILE,
-function check_pipe {
-    printf "" > "/tmp/qqX/qGet_check_pipe.txt"
-    if [[ ! "$1" ]]; then
-        if [[ $ChkLog ]] && ! grep -qs 'Missing Args for function check_pipe' "$ChkLog" ; then
-            printf "\nERROR: Missing Args for function check_pipe\n" >> "$ChkLog"
-        fi
-        return 1
-    fi
-    # NB check_pipe --head output is used for size grep in quick_reroute script
-    # Also > direction output is more stable than curl's --output method
-    curl -qsLf --head --location-trusted --max-time 10 "$@" > "/tmp/qqX/qGet_check_pipe.txt" &
-    wait "$!" ; sleep 0.5
-    if grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200; then return 0
-    else
-        cp "/tmp/qqX/qGet_check_pipe.txt" "/tmp/qqX/qGet_check_pipe_fail.txt"
-        printf "" > "/tmp/qqX/qGet_check_pipe.txt"
-        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
-        curl -qsLf --head --location-trusted --retry 3 --retry-max-time 2 --max-time 20  --user-agent "${USER_AGENT}" "$@" > "/tmp/qqX/qGet_check_pipe.txt" &
-        wait "$!" ; sleep 1
-        if grep -si 'HTTP/' "/tmp/qqX/qGet_check_pipe.txt" | tail -n 1 | grep -q 200; then return 0 ; else return 1
-        fi
-    fi
-}
-
-## where HTTP/ 200 = success (with size data etc as readable) and 404 = not found = fail
-# --location-trusted means extend secure connection to the mirror or to the CDN otherwise 302 redirects will lose https.
-# --no-keepalive/--keepalive-time as we don't need much, and so we then move on cleanly and can drop any cookies, if possible
-# REVIEW  no-keepalive can possibly clash with location-trusted
-
-## ADD  (qqX mods only)
-# Check the file headers. Returns FINAL RESPONSE CODE eg. 200 all-good, 404 not-found etc
-function web_response_code {
-    if [[ ! "$1" ]]; then
-        printf "\nERROR: Missing Args for function web_response_code\n"; sleep 5; return 1
-    fi
-    local WebResponse=; WebResponse="$(curl -qsLf --location-trusted --max-time 10 --max-filesize 100k -w "%{response_code}" "$@")"
-    if [[ $WebResponse ]]; then echo "$WebResponse"
-    else
-        local USER_AGENT="Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
-        curl -qsLf --location-trusted --retry 3 --retry-max-time 2 --max-time 20 --max-filesize 100k -w "%{response_code}" --user-agent "${USER_AGENT}" "$@"
-    fi
-}
-
-## TWEAK
-# Check if a URL needs to be redirected and returns the final URL mirror or CDN
+## Checks if a URL needs to be redirected and returns the final URL mirror or CDN
+# 11/2026 NB: THIS WHOLE UPSTREAM ROUTINE IS CAUSING TESTING DELAYS AND FAILURES even when TWEAKED
+# It is mainly used upstream for scraping sourceforge
+# Better methods exist, plus this is now causing failures with CLOUDFLARE CDN's
+# However, keep it as method of showing mirrors, for the time being, and amend all code that uses it instead:
 function web_redirect() {
     local REDIRECT_URL="" ; local URL="${1}"
-    REDIRECT_URL=$(curl --disable -sLf --connect-timeout 4 --no-keepalive --location-trusted --max-time 6 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
-    [[ ! $REDIRECT_URL ]] && REDIRECT_URL=$(curl --disable -sLf --connect-timeout 4 --keepalive-time 1 --location-trusted --max-time 8 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    REDIRECT_URL=$(curl -qsLf --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    # REVIEW: keep-alive - see 'web_reponse' notes
+    [[ ! $REDIRECT_URL ]] && REDIRECT_URL=$(curl -qsLf --keepalive-time 10 --location-trusted --max-time 10 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
+    [[ ! $REDIRECT_URL ]] && REDIRECT_URL=$(curl -qsLf --retry 5 --keepalive-time 5 --location-trusted --max-time 30 --write-out '%{url_effective}' -o "/dev/null" "${URL}" | tr -cd '[:print:]')
     if [[ $REDIRECT_URL ]] && [[ $REDIRECT_URL != "${URL}" ]]; then echo "${REDIRECT_URL}"
     else echo "${URL}"
     fi
+    printf "\n\n %s URL: %s \n ReDir: %s \n" "$(date +%T)" "$URL" "$REDIRECT_URL" >> "/tmp/qqX/qGet_WebRedirect.log"
 }
 
-## TWEAK
+## TWEAKS
+# Download a SMALL file page, checksum etc from the web and pipe it to stdout  (not to confuse with 'web_get' and NOT to use on binaries)
+function web_pipe() {
+    [[ ! $1 ]] && return 1
+    if ! curl -qsLf --location-trusted --max-time 10 --output - "$@"; then
+        curl -qsLf --location-trusted --retry 6 --retry-max-time 5 --keepalive-time 5 --max-time 30 --output -  "$@"
+    fi
+}
+# Download a JSON file from the web and pipe it to stdout
+function web_pipe_json() {
+    [[ ! $1 ]] && return 1
+    if ! curl -qsLf --location-trusted --max-time 10 --header "Accept: application/json" --output - "$@"; then
+        curl -qsLf --location-trusted --retry 6 --retry-max-time 5 --keepalive-time 5 --max-time 30 --header "Accept: application/json" "$@"
+    fi
+}
 # Download a file from the web, to storage
 function web_get() {
     local URL="${1}" DIR="${2}" CHECK="" FILE="" USER_AGENT=""
@@ -2100,38 +2525,37 @@ function web_get() {
     if [ -n "${3}" ]; then FILE="${3}"
     else FILE="${URL##*/}"
     fi
-    # Process any URL redirections after the file name has been extracted
-    URL=$(web_redirect "${URL}")
+
+    # Process any URL mirror redirections after the file name has been extracted
+    # URL="$(web_redirect "${URL}")"  11/2026 - removed see notes attached to Modded function
+
     # Process any headers
     while (( "$#" )); do
         if [ "${1}" == "--header" ]; then HEADERS+=("${1}" "${2}") ; shift 2
         else shift
         fi
     done
-    # Test mode for ISO
-    if [ "${OPERATION}" == "show" ]; then
-        test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}"
-        exit 0
-    elif [ "${OPERATION}" == "test" ]; then
+    # Test mode for individual ISO when in menu mode
+    if [ "${OPERATION}" == "test" ]; then
         # CAUTION with current QuickGet, $RELEASE and $EDITION may be generated already.
         # Current behaviour is that QuickGet will route distros with editions through web_GET.
         # Others, such as Macos, have their own special routines.
-        # Those without, go through web_CHECK.
+        # Those without, go DIRECTLY to web_CHECK.
         # CARE is also needed so that distro checks don't trigger background downloads.
         # The QuickGet VARIANT CONVOLUTIONS can have lots of twists and turns ....
-        if [[ "$OS" != *'ubuntu'* ]]; then
-            local HASH="" GetLine="" ; GetLine=$(get_"${OS}" "$RELEASE" "$EDITION")
+        if [[ "$OS" != *'buntu'* ]]; then
+            local HASH="" GetLine="" ; GetLine="$(get_"${OS}" "$RELEASE" "$EDITION")"
             # 'get_$OS' should output two args; a filepath URL, followed a checksum number
             #  but additionally add mirror URL, if available or possible, to check the state of the mirror service,
-            #  noting that mirrors can block in the time gap between the location of a mirror URL and testing it.
+            #  noting that mirrors can block in the time gap between the location of a mirror URL and testing it,
+            #  unless managing to sustain things with 'keep-alive' and caching:
+            # See https://everything.curl.dev/transfers/conn/reuse.html and https://everything.curl.dev/transfers/conn/keepalive.html
             printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-            # Leave as mirror URL, if available from above, if Check Mirrors requested. Otherwise reset.
-            [[ ! $CheckMirrors ]] && URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
-            HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
+            HASH="$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')"
             [[ "$HASH" == *'://'* ]] && HASH=
         fi
-        CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
-        printf "Using webget > %s %s" "$CHECK" "$URL" > "/tmp/qqX/qGet_webget_report.txt"
+        CHECK="$(web_check "${URL}" && echo "PASS" || echo "FAIL")"
+        printf "Calling web_check via web_get chain @ %s > %s %s %s" "$(date +%T)" "$CHECK" "$URL" "$HASH" > "/tmp/qqX/qGet_webget_report.txt"
         test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
         exit 0
     elif [ "${OPERATION}" == "download" ]; then
@@ -2150,6 +2574,9 @@ function web_get() {
     if [[ ${OS} != windows && ${OS} != macos && ${OS} != windows-server ]]; then
         echo "Downloading $(pretty_name "${OS}") ${RELEASE} ${EDITION}" ; echo "- URL: ${URL}"
     fi
+    # Make a record of the original OS root name, for grepping later on, in case of name changes, eg fedora, manjaro etc
+    printf "%s\n" "$OS" > "$DIR/dl-rootname.txt"
+
     # Add retries to the standard Quickemu 4.9.x method:
     # --continue-at -  will continue/resume a previous file transfer but we need to make sure we actually have a connection to start with ...
     tput civis ; echo
@@ -2175,12 +2602,18 @@ function web_get() {
 
 ## ADD hash check, plus some output variants
 # Checks if 'get_$OS' is outputting a checksum and, if so, that it is correctly formatted
-function test_result {
+# $4 show mirror URL, if available or possible, to check the state of the mirror service, if requested
+
+function test_result() {
     local OS="${1}" ; local RELEASE="${2}"
     if [[ "$3" == *'://'* ]]; then
-        local URL="${3}" ; local RESULT="${4}" ; local HASH="${5}" ; local HashTest= ; local HashLength="0"
+        if [[ "$4" == *'://'* ]]; then
+            local URL="${3}" MirrorURL="$4" RESULT="${5}" HASH="${6}"  HashTest="" HashLength="0"
+        else
+            local URL="${3}" RESULT="${4}" HASH="${5}" HashTest="" HashLength="0"
+        fi
     else
-        local EDITION="${3}" ; local URL="${4}" ; local RESULT="${5}" ; local HASH="${6}" ; local HashTest= ; local HashLength="0"
+        local EDITION="${3}" URL="${4}" RESULT="${5}" HASH="${6}" HashTest=""  HashLength="0"
     fi
     if [[ $EDITION ]]; then OS="${OS}-${RELEASE}-${EDITION}"
     else OS="${OS}-${RELEASE}"
@@ -2191,50 +2624,61 @@ function test_result {
         0) HashTest="n/a" ;;
         *) HashTest="FAIL" ;;
     esac
+    [[ $MirrorURL ]] && HASH="$HASH    >   $4"
     local OsShort="${OS:0:30}"
     if [[ $QuietOps ]]; then {
         if [[ ! $OS ]]; then printf "Missing OS data: FAIL\n"
         elif [[ "${RESULT}" ]]; then printf "Checksum: %-4s   Iso: %s   %-30s  %s  %s \n" "$HashTest" "${RESULT}" "${OsShort}" "${URL}" "$HASH"
         else printf "%-30s %s ERROR\n" "${OsShort}" "${URL}"
-        fi } >> "$ChkLog"
+        fi ; } >> "$ChkLog"
     elif [[ $CompactOps ]]; then {
         if [[ ! $OS ]]; then printf "Missing OS data: FAIL\n"
         elif [[ "${RESULT}" ]]; then printf "Checksum: %-4s   Iso: %s   %-40s\n" "$HashTest" "${RESULT}" "${OS}"
         else printf "%-40s %s ERROR\n" "${OS}" "${URL}"
-        fi } | tee -a "$ChkLog"
+        fi ; } | tee -a "$ChkLog"
     else {
         if [[ ! $OS ]]; then printf "Missing OS data: FAIL\n"
         elif [[ "${RESULT}" ]]; then printf "Checksum: %-4s   Iso: %s   %-30s  %s  %s \n" "$HashTest" "${RESULT}" "${OsShort}" "${URL}" "$HASH"
         else printf "%-30s %s ERROR\n" "${OsShort}" "${URL}"
-        fi } | tee -a "$ChkLog"
+        fi ; } | tee -a "$ChkLog"
     fi
 }
 
-## TWEAK plus add extra tests and test output
-function test_all {
-
-    OS="${1}"
+## 11/2026 IMPROVED plus add extra tests and test output
+function test_all() {
+    local OS="${1}" OPERATION="test" OS_TestStartPoint="" OS_TestEndPoint="" OS_TestTimeSecs="" TestCount=""
+    OS_TestStartPoint="$(date +%s)"
+    printf "" > "/tmp/qqX/qGet_response_code.txt" ; printf "" > "/tmp/qqX/qGet_WebRedirect.log"
     if [[ $QuietOps ]]; then
         if [[ $ChkLog ]]; then {
             if [[ ! $OS ]]; then printf "\nTest All - Missing OS data: FAIL\n\n"
-            else printf "\nOS > %s:\n\n" "${OS^^}"
+            elif [[ $TestAllStartTimeNoSecs ]]; then
+                printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
+            else printf "\nOS > %s\n\n" "${OS^^}"
             fi
             } >> "$ChkLog"
-        else printf "\nTest All - Internal ERROR: Check Log not found\n\n" >> "$ChkLog"
+        else printf "\nTest All - Internal ERROR: Check Log not found\n\n"
         fi
         [[ ! $OS ]] && printf "\nTest All - OS data not found ...?? \n\n" >> "$ChkLog" && return
     else
         if [[ $ChkLog ]]; then {
             if [[ ! $OS ]]; then printf "\nTest All - Missing OS data: FAIL\n\n"
-            else printf "\nOS > %s:\n\n" "${OS^^}"
+            elif [[ $TestAllStartTimeNoSecs ]]; then
+                printf "\n\nOS > %s  @ %s / %s\n\n" "${OS^^}" "$TestAllStartTimeNoSecs" "$(date +%T)"
+            else printf "\nOS > %s\n\n" "${OS^^}"
             fi
             } | tee -a "$ChkLog"
         else printf "\nTest All - Internal ERROR: Check Log not found\n\n"
         fi
         [[ ! $OS ]] && printf "\nTest All - OS data not found ...?? \n\n" && return
     fi
+
     local CHECK="" ; local FUNC="${OS}" ; local GetLine="" ; local URL="" ; local HASH="" ; local EDITION= ; local RELEASE=
-    [[ "${OS}" == *ubuntu* ]] && [[ "${OS}" != "xxubuntu-server" ]] &&  FUNC="ubuntu"
+    [[ "${OS}" == *'buntu'* ]] &&  FUNC="ubuntu"
+
+    # MODS highlight, where 'qqX_quickGet_modsPath' and 'ChkLog' are from quickget
+    OsMods="$(grep -s -m1 -B2 "${FUNC}(" "$qqX_quickGet_modsPath" | grep '#' )"
+    [[ $OsMods ]] && printf "%s\n\n" "$OsMods" | tee -a "$ChkLog"
 
     if [[ $(type -t "releases_${FUNC}") == function ]]; then
         SECONDS=0
@@ -2249,40 +2693,31 @@ function test_all {
             if [[ $(type -t "editions_${FUNC}") == function ]]; then
                 for EDITION in $(editions_"${OS}"); do
                     # 'get_$OS' should output two args; a filepath URL, followed a checksum number
-                    #  but additionally add mirror URL, if available or possible, to check the state of the mirror service,
-                    #  noting that mirrors can block in the time gap between the location of a mirror URL and testing it.
                     if [[ ! $EDITION ]] && [[ $SECONDS -gt 60 ]]; then
                         if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Editions function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
                         else printf "ERROR: %s  %-12s  >  Editions function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
-                        fi
-                        return 1
+                        fi ; return 1
                     fi
-                    printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    SECONDS=0
-                    while [[ $SECONDS -lt 60 ]] && [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]] ; do
-                        if [[ $OS == "ubuntu-server" ]]; then GetLine=$(get_ubuntu-server "$RELEASE")
-                        else GetLine=$(get_"${OS}" "$RELEASE")
-                        fi
-                        printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    done
+                    GetLine= ; printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                    GetLine=$(get_"${OS}" "$RELEASE" "$EDITION")
+                    [[ $GetLine ]] && printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                    URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
+                    sleep 0.5
                     if [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]]; then
                         if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
                         else printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
-                        fi
-                        return 1
+                        fi ; return 1
                     fi
-                    URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
                     [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS} $RELEASE"
-                    [[ $CheckMirrors ]] &&  URL=$(web_redirect "${URL}")
                     HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
-                    if [ "${OPERATION}" == "show" ]; then
-                        [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS}"
-                        test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}"
-                    elif [ "${OPERATION}" == "test" ]; then
-                        CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
-                        if [[ ! $CHECK ]]; then echo "$OS  $RELEASE  $EDITION  FAIL"
-                        else test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
-                        fi
+                    CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
+                    if [[ ! $CHECK ]]; then echo "$OS  $RELEASE  $EDITION  FAIL"
+                    elif [[ $CheckMirrors ]]; then
+                        local MirrorURL="" ; MirrorURL=$(web_redirect "${URL}")
+                        # show mirror URL, if available or possible, to check the state of the mirror service
+                        # note: some CDNs eg cloudflare will bounce the mirror call, so use the standard check for the validity
+                        test_result "${OS}" "${RELEASE}" "${URL}" "${MirrorURL}" "${CHECK}" "$HASH"
+                    else test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
                     fi
                     SECONDS=0
                 done
@@ -2295,48 +2730,41 @@ function test_all {
                 # Caution with current Quickemu, --check windows with $2 (or/and $3) will trigger a windows download
                 "languages_${OS}"
                 for I18N in "${I18NS[@]}"; do
-                    if [ "${OPERATION}" == "show" ]; then
-                        test_result "${OS}" "${RELEASE}" "${I18N}" ""
-                    elif [ "${OPERATION}" == "test" ]; then
+                    if [ "${OPERATION}" == "test" ]; then
                         test_result "${OS}" "${RELEASE}" "${I18N}" "${URL}" "SKIP"
                     fi
                 done
                 # Caution here, the get_$OS routines must run in subshells in order to loop properly
             elif [[ "${OS}" == "macos" ]]; then
                 (get_macos)
-            elif [[ "${OS}" == *'ubuntu'* ]]; then
+            elif [[ "${OS}" == *'buntu'* ]]; then
                 (get_ubuntu)
             else
-                URL=$(get_"${OS}" | cut -d' ' -f1 | head -n 1)
-                if [ "${OPERATION}" == "show" ]; then
-                    [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS}"
-                    test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}"
-                elif [ "${OPERATION}" == "test" ]; then
-                    printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    SECONDS=0
-                    while [[ $SECONDS -lt 60 ]] && [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]] ; do
-                        GetLine=$(get_"${OS}" "$RELEASE")
-                        printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
-                    done
-                    if [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]]; then
-                        if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
-                        else printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
-                        fi
-                        return 1
-                    fi
-                    URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
-                    [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS} $RELEASE"
-                    [[ $CheckMirrors ]] &&  URL=$(web_redirect "${URL}")
-                    HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
-                    CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
-                    if [[ ! $CHECK ]]; then echo "$OS  $RELEASE  $EDITION  FAIL"
-                    else test_result "${OS}" "${RELEASE}" "${EDITION}" "${URL}" "${CHECK}" "$HASH"
-                    fi
+                GetLine= ; printf "" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                GetLine=$(get_"${OS}" "$RELEASE")
+                [[ $GetLine ]] && printf "%s" "$GetLine" > "/tmp/qqX/qGet-test-all-GetLine.txt"
+                URL=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $1}')
+                sleep 0.5
+                if [[ ! $(cat "/tmp/qqX/qGet-test-all-GetLine.txt") ]]; then
+                    if [[ $QuietOps ]]; then printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" >> "$ChkLog"
+                    else printf "ERROR: %s  %-12s  >  Get function FAIL \n" "$OS" "$RELEASE" | tee -a "$ChkLog"
+                    fi ; return 1
+                fi
+                [[ ! $URL ]] && printf "\nERROR: No URL from function %s\n" "get_${OS} $RELEASE"
+                HASH=$(tr -cd '[:print:]' <<< "$GetLine" | awk '{print $2}')
+                CHECK=$(web_check "${URL}" && echo "PASS" || echo "FAIL")
+                if [[ ! $CHECK ]]; then echo "$OS  $RELEASE FAIL"
+                elif [[ $CheckMirrors ]]; then
+                    local MirrorURL="" ; MirrorURL=$(web_redirect "${URL}")
+                    # show mirror URL, if available or possible, to check the state of the mirror service
+                    # note: some CDNs eg cloudflare will bounce the mirror call, so use the standard check for the validity
+                    test_result "${OS}" "${RELEASE}" "${URL}" "${MirrorURL}" "${CHECK}" "$HASH"
+                else test_result "${OS}" "${RELEASE}" "${URL}" "${CHECK}" "$HASH"
                 fi
             fi
             SECONDS=0
         done
-        if [[ ! $RELEASE ]] && [[ $ChkLog ]] && ! grep -qs "$OS  >  Releases function FAIL" "$ChkLog" ; then
+        if [[ ! $RELEASE ]] && [[ $ChkLog ]] && ! grep -si "$OS" | grep -q "Releases function FAIL" "$ChkLog" ; then
             if [[ $QuietOps ]]; then printf "ERROR: %s  >  Releases function FAIL \n"  "$OS" >> "$ChkLog"
             else printf "ERROR: %s  >  Releases function FAIL \n"  "$OS" | tee -a "$ChkLog"
             fi
@@ -2344,15 +2772,22 @@ function test_all {
     fi
     # Prints at end of every distro set - a full test can take half an hour
     # Skip current test would be a nice feature but because tests run in sub-shells this appears to be a bit tricky to do (REVIEW)
-    [[ ! $QuietOps ]] && printf "\n\n"
+    [[ ! $QuietOps ]] && printf "\n"
+    OS_TestEndPoint="$(date +%s)"
+    OS_TestTimeSecs="$((OS_TestEndPoint - OS_TestStartPoint))"
+    OS_TestTimeSecs="$(tr -cd '[:digit:]' <<< "$OS_TestTimeSecs")"
+    TestCount="$(grep -s -A 100 "${OS^^}" "$ChkLog" | grep -c 'Checksum:')"
+    printf "# Time for %s test set: %s secs \n\n" "$OS" "$OS_TestTimeSecs"
+    #printf "\n# Time for %s test set: %s secs \n\n" "$OS" "$OS_TestTimeSecs" >> "$ChkLog"
+    printf "\n# Time for %s test set: %s secs, " "$OS" "$OS_TestTimeSecs" >> "$ChkLog"
+    printf "for %s test/s \n\n" "$TestCount" >> "$ChkLog"
     [[ $SingleCheck ]] && return
     if [[ $CompactOps || $FullCheckOps ]]; then
         printf "[s] to stop/pause tests (at next distro break point)\n"
-        read -t 0.1 -r  ChkPause
-        printf "\n\n"
+        read -t 0.6 -r  ChkPause
         if [[ $ChkPause == "s" || $ChkPause == "c" ]]; then
-            ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
-            printf "Tests paused: \n\n[enter] to restart  [c] to conclude \n\n"
+            ChkPause= ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1 ; read -r -t 0.1
+            printf "\n\nTESTS PAUSED: \n\n[enter] to restart  [c] to conclude \n\n"
             read -rp ">  " ChkStop
             [[ $ChkStop == "c" ]] && exit
             printf "\n\nRestarting ...\n\n"
@@ -2367,87 +2802,137 @@ function test_all {
 # Case mods will either clear any listed args and set flags early, or will run something and exit here,
 # effectively being able to bypass selected original Quickget case statements, or add new ones ...
 
-QuietOps= ; CompactOps= ; FullCheckOps= ; CheckMirrors= ; SingleCheck=
-printf "Webget NOT used\n" > "/tmp/qqX/qGet_webget_report.txt"
+QuietOps= ; CompactOps= ; FullCheckOps= ; CheckMirrors= ; HideLog= ; SingleCheck=
 
-case "${1}" in
-    --info-line)
-        os_info "$2" ; exit 1
-    ;;
-    --rel-notes)
-        distro_release_notes "$2" ; exit 1
-    ;;
-    --mirrors)
-        CheckMirrors=1 ; shift
-    ;;
-    --full-check|--check|-check)
-        FullCheckOps=1 ; ChkLog="/tmp/qqX/qGet_FullResult.txt" ; printf "" > "$ChkLog"
-        OPERATION="test" ; shift
-        [[ $1 == "--mirrors" ]] && CheckMirrors=1 && shift
-        if [[ ! $1 ]]; then
-            for OS in $(os_support); do
-                os_supported ; test_all "${OS}"
-            done
-            printf "  Log file: \"%s\" \n\n" "$ChkLog"
+# if modded QuickGet is run as a discrete, without the qqX launcher and interface, then make /tmp folder:
+if [[ ! -d "/tmp/qqX" ]]; then
+  mkdir "/tmp/qqX" || { echo; echo "  ERROR: Unable to create folder /tmp/qqX"; echo; exit 1; }
+fi
+
+printf "%s Webget NOT used\n" "$(date +%T)" > "/tmp/qqX/qGet_webget_report.txt"
+
+print_qqXdyn_log_note() {
+    {
+    printf "\n\n# qqX tests include the checksums, whilst the ISO algorithms are normally DYNAMIC and normally find the actual latest"
+    printf "\n\n"
+    } >> "$ChkLog"
+}
+print_qqX_test_all_start() {
+    TestAllStartTime="$(date +%T)"
+    TestAllStartTimeNoSecs="$(date +%H:%M)"
+    TestAllStartTimeEpoch="$(date +%s)"
+    printf "\n\n  Start Time: %s \n" "$TestAllStartTimeNoSecs"
+}
+print_qqX_test_all_total() {
+    TestAllEndTime="$(date +%T)"
+    TestAllEndTimeEpoch="$(date +%s)"
+    TestAllTotalSecs="$((TestAllEndTimeEpoch-TestAllStartTimeEpoch))"
+    # CAUTION 'Total Time' and the '-' get grepped towards the end of 'run_distro_tests_UI'
+    {
+    printf "\n\n\n# TEST ALL - Start Time: %s " "$TestAllStartTime"
+    printf " End Time: %s  " "$TestAllEndTime"
+    printf "Total Time: %dh:%dm:%ds \n" $((TestAllTotalSecs/3600)) $((TestAllTotalSecs%3600/60)) $((TestAllTotalSecs%60))
+    } >> "$ChkLog"
+
+    TestAll_TimeSets="$(grep -s 'test set:' "$ChkLog" | sort -t: -k2 -nr)"
+    printf "\n%s\n\n" "$TestAll_TimeSets" >> "$ChkLog"
+}
+
+while [[ $1 ]]; do
+
+    case "${1}" in
+        --info-line)
+            os_info "$2" ; exit 1
+        ;;
+        --rel-notes)
+            distro_release_notes "$2" ; exit 1
+        ;;
+        --hide-log)
+            HideLog=1 ; shift
+        ;;
+        --mirrors)
+            CheckMirrors=1 ; shift
+        ;;
+        --full-check|--check|-check)
+            FullCheckOps=1 ; ChkLog="/tmp/qqX/qGet_FullResult.txt"
+            shift ;  printf "" > "$ChkLog" ; OPERATION="test"
+            [[ $1 == "--mirrors" ]] && CheckMirrors=1 && shift
+            [[ $1 == "--hide-log" ]] && HideLog=1 && shift
+            if [[ ! $1 ]]; then
+                print_qqX_test_all_start
+                print_qqXdyn_log_note
+                for OS in $(os_support); do
+                    test_all "${OS}"
+                done
+                print_qqX_test_all_total
+                [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
+                exit
+            elif [[ ! $2 ]]; then
+                printf "\n" ; SingleCheck=1 ; OS="$1"
+                os_supported ; test_all "$OS"
+                [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
+                exit
+            fi ;;
+        --quiet-check|--compact-check)
+            if [[ $1 == "--quiet-check" ]]; then QuietOps=1 ; ChkLog="/tmp/qqX/qGet_QuietResult.txt"
+            else CompactOps=1 ; ChkLog="/tmp/qqX/qGet_CompactResult.txt"
+            fi
+            shift ;  printf "" > "$ChkLog" ; OPERATION="test"
+            [[ $1 == "--mirrors" ]] && CheckMirrors=1 && shift
+            [[ $1 == "--hide-log" ]] && HideLog=1 && shift
+            if [[ ! $1 ]]; then
+                print_qqX_test_all_start
+                print_qqXdyn_log_note
+                for OS in $(os_support); do
+                    test_all "${OS}"
+                done
+                print_qqX_test_all_total
+                [[ $CompactOps ]] && [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
+                exit
+            elif [[ ! $2 ]]; then
+                printf "\n" ; SingleCheck=1 ; OS="$1"
+                os_supported ; test_all "$OS"
+                [[ $CompactOps ]] && [[ ! $HideLog ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
+                exit
+            fi ;;
+            # NB: 'TestLog' is the matching 'quick_reroute_get' var which runs in a separate process, with both using the same log files
+        --help|-help|--h|-h)
+            help_message
+            printf "\n\nExtra qqX commands: \n\nfrom a terminal opened in a qqX 'built-in' folder"
+            printf "\n\n----------------------------- ./quickget -------------------------------"
+            printf "\n\n  --info-line       Output the OS info line in raw field separated format for alternative processing"
+            printf "\n\n  --rel-notes       Output the additional release and installation notes, if supplied"
+            printf "\n\n  --full-check      [os] [release] [edition] : Full Hash/Iso to StdOut, plus log to file \"/tmp/qqX/qGet_FullResult.txt\""
+            printf "\n\n  --compact-check   [os] [release] [edition] : Short line StdOut, plus log to file \"/tmp/qqX/qGet_CompactResult.txt\""
+            printf "\n\n  --quiet-check     [os] [release] [edition] : As compact but only output is quietly to file \"/tmp/qqX/qGet_QuietResult.txt\""
+            printf "\n\n  --hide-log        Inhibits printing of the log output name at the end"
+            printf "\n\n  --mirrors         Add-on for the above tests, to show info on possible mirror services. Omit for more generalized testing."
+            printf "\n\n  Without a specified 'OS' will run a complete 'test_all' whilst with 'OS' will test all releases and editions of that specified."
+            printf "\n\n  Lastly, 2 or 3 part final descriptor checks will route through 'web_get' and will output plain results, without a log filename reminder."
+            printf "\n\n----------------------------------------------------------------------------------\n\n"
+            exit 0 ;;
+
+        # EXTRA qqX INTERNAL COMMANDS and FLAGS are also possible:
+
+        --curl-no-para)
+            Curl_NoPara=1 ; shift
+        ;;
+
+        --arch|--check-all-arch|-arch|-check-all-arch)
+            printf   "\n  qqX:  See https://qqxproject.org/Advanced/Custom-Machine-Types for help with running Arm, Risc-V or other guests on X86 hosts."
+            printf "\n\n  Arm hosts and Arch checks are however not currently supported.\n\n"
             exit
-        elif [[ ! $2 ]]; then
-            printf "\n" ; SingleCheck=1
-            os_supported ; test_all "${1}"
-            printf "  Log file: \"%s\" \n\n" "$ChkLog"
+        ;;
+
+        --url)
+            printf   "\n  qqX:  use --full-check [os] [release] [edition] and pipe to awk '{print \$6}' \n\n "
+            # causes internal conflicts with the modded test routines
             exit
-        fi ;;
-    --quiet-check|--compact-check)
-        if [[ $1 == "--quiet-check" ]]; then
-            QuietOps=1 ; ChkLog="/tmp/qqX/qGet_QuietResult.txt" ; printf "" > "$ChkLog"
-        fi
-        if [[ $1 == "--compact-check" ]]; then
-            CompactOps=1 ; ChkLog="/tmp/qqX/qGet_CompactResult.txt" ; printf "" > "$ChkLog"
-        fi
-        OPERATION="test" ; shift
-        [[ $1 == "--mirrors" ]] && CheckMirrors=1 && shift
-        if [[ ! $1 ]]; then
-            for OS in $(os_support); do
-                os_supported ; test_all "${OS}"
-            done
-            [[ $CompactOps ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
-            exit
-        elif [[ ! $2 ]]; then
-            [[ ! $QuietOps ]] && printf "\n"
-            SingleCheck=1
-            os_supported ; test_all "${1}"
-            [[ $CompactOps ]] && printf "  Log file: \"%s\" \n\n" "$ChkLog"
-            exit
-        fi ;;
-         # NB: 'TestLog' is the matching 'quick_reroute_get' var which runs in a separate process, with both using the same log files
-    --help|-help|--h|-h)
-        help_message
-        printf "\n\nExtra qqX commands: \n\nfrom a terminal opened in a qqX 'built-in' folder"
-        printf "\n\n----------------------------- ./quickget -------------------------------"
-        printf "\n\n  --info-line       Output the OS info line in raw field separated format for alternative processing"
-        printf "\n\n  --rel-notes       Output the additional release and installation notes, if supplied"
-        printf "\n\n  --full-check      [os] [release] [edition] : Full Hash/Iso to StdOut, plus log to file \"/tmp/qqX/qGet_FullResult.txt\""
-        printf "\n\n  --compact-check   [os] [release] [edition] : Short line StdOut, plus log to file \"/tmp/qqX/qGet_CompactResult.txt\""
-        printf "\n\n  --quiet-check     [os] [release] [edition] : Only log checks to file \"/tmp/qqX/qGet_QuietResult.txt\""
-        printf "\n\n  --mirrors         Add-on for the above tests, to show info on possible mirror services. Omit for more generalized testing."
-        printf "\n\n  --arch            including --check-all-arch:  Arm hosts and arch checks are not currently supported"
-        printf "\n\n  Without a specified 'OS' will run a complete 'test_all' whilst with 'OS' will test all releases and editions of that specified."
-        printf "\n\n  Lastly, 2 or 3 part final descriptor checks will route through 'web_get' and will output plain results, without a log filename reminder."
-        printf "\n\n----------------------------------------------------------------------------------\n\n"
-        exit 0 ;;
+        ;;
 
-    # EXTRA qqX INTERNAL COMMANDS and FLAGS are also possible:
-
-    --curl-no-para)
-        Curl_NoPara=1 ; shift
-    ;;
-
-    --arch|--check-all-arch|-arch|-check-all-arch)
-        printf   "\n  qqX:  See https://qqxproject.org/Advanced/Custom-Machine-Types for help with running Arm, Risc-V or other guests on X86 hosts."
-        printf "\n\n  Arm hosts and Arch checks are however not currently supported.\n\n"
-        exit
-    ;;
-
-esac
+        *) break ;;
+    esac
+done
 
 ##########################################
 

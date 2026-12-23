@@ -184,9 +184,9 @@ function error_specify_os() {
 
 function os_supported() {
     if [[ " $(os_support) " != *" ${OS} "* ]]; then
-        echo -e "ERROR! ${OS} is not a supported OS.\n"
+        echo -e "  ERROR! ${OS} is not a supported OS:\n"
         os_support | fmt -w 80
-        exit 1
+        echo ; exit 1
     fi
 }
 
@@ -247,9 +247,8 @@ function error_not_supported_lang() {
 }
 
 function error_not_supported_argument() {
-    echo "ERROR! Not supported argument"
-    echo "To see all possible arguments, use:"
-    echo "   quickget -h  or  quickget --help"
+    echo; echo "ERROR Not a quickget supported argument: $1"
+    echo "See quickget --help for notes"
     exit 1
 }
 
@@ -3888,13 +3887,6 @@ if [ ! -x "${CURL}" ]; then
 fi
 CURL_VERSION=$("${CURL}" --version | head -n 1 | cut -d' ' -f2)
 
-mapfile -t -d':' PathArr <<< "$PATH"
-for QGP in "${PathArr[@]}"; do
-    [[ -e "$QGP/qqX_quickGet_mods" ]] && source "$QGP/qqX_quickGet_mods" && break
-done
-
-#TODO: Deprecate `list`, `list_csv`, and `list_json` in favor of `--list`, `--list-csv`, and `--list-json`
-
 # Function to process --arch flag
 function parse_arch_flag() {
     if [ "${1}" == "--arch" ] || [ "${1}" == "-arch" ]; then
@@ -3912,6 +3904,17 @@ function parse_arch_flag() {
 if parse_arch_flag "${1}" "${2}"; then
     shift 2
 fi
+
+# add in qqX Mods and function overwrites
+mapfile -t -d':' PathArr <<< "$PATH"
+for QGP in "${PathArr[@]}"; do
+    if [[ -e "$QGP/qqX_quickGet_mods" ]]; then
+        # shellcheck disable="SC2034"
+        qqX_quickGet_modsPath="$QGP/qqX_quickGet_mods"
+        source "$QGP/qqX_quickGet_mods"
+        break
+    fi
+done
 
 case "${1}" in
     --download|-download)
@@ -4003,7 +4006,7 @@ case "${1}" in
     --list-csv|-list-csv|list|list_csv) list_csv;;
     --list-json|-list-json|list_json) list_json;;
     --list|-list) list_supported;;
-    -*) error_not_supported_argument;;
+    -*) error_not_supported_argument "$*";;
 esac
 
 if [ -n "${1}" ]; then
