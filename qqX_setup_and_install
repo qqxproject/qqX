@@ -85,7 +85,7 @@ if [ "$1" = "MakeTermList" ]; then MakeTermList=1 ; shift ; else MakeTermList= ;
 # A plain group sub-folder of 'qqX' is used, rather than a session indexed one, as there are several process separated scripts
 # between which global vars and session vars are overly difficult to transfer. Ditto for system_install.
 if [ ! -d "/tmp/qqX" ]; then
-  mmkdir "/tmp/qqX" || { printf "\n\n  ERROR: Unable to create folder '/tmp/qqX' \n
+  mkdir "/tmp/qqX" || { printf "\n\n  ERROR: Unable to create folder '/tmp/qqX' \n
   The standard system folder '/tmp' should be be accessible. \n\n"; sleep 10; exit 1; }
 fi
 if [ ! -d "/tmp/qqX" ] && [ ! -t 1 ]; then
@@ -149,23 +149,25 @@ fi
 DefWidth=160
 DefHeight=50
 
+# 12/2026  Hide any initial non .desktop launch gui complaints for all ... 2>/dev/null
+
 if [ "$UserTerm" = "kgx" ]; then
   "$UserTerm" --wait -- "./qqX.system/qqX_system_install"
 elif [ "$UserTerm" = "gnome-terminal" ]; then
   if gnome-terminal --help-window-options 2>/dev/null | grep -qs geometry ; then
-    "$UserTerm" --geometry ${DefWidth}x${DefHeight} --wait -- "./qqX.system/qqX_system_install"
+    "$UserTerm" --geometry ${DefWidth}x${DefHeight} --wait -- "./qqX.system/qqX_system_install" 2>/dev/null
   else
     UserTerm="kgx"
     "$UserTerm" --wait -- "./qqX.system/qqX_system_install"
   fi
 elif [ "$UserTerm" = "konsole" ]; then
-  "$UserTerm" --hide-menubar --hide-tabbar --notransparency -p TerminalColumns=160 -p TerminalRows=50  -e  "./qqX.system/qqX_system_install"
+  "$UserTerm" --hide-menubar --hide-tabbar --notransparency -p TerminalColumns=160 -p TerminalRows=50  -e  "./qqX.system/qqX_system_install" 2>/dev/null
 
 elif [ "$UserTerm" = "mate-terminal" ]; then
-  "$UserTerm" --geometry=160x50 --hide-menubar -e "./qqX.system/qqX_system_install"
+  "$UserTerm" --geometry=160x50 --hide-menubar -e "./qqX.system/qqX_system_install" 2>/dev/null
 
 elif [ "$UserTerm" = "xfce4-terminal" ]; then
-  "$UserTerm" --geometry=160x50 --hide-menubar --hide-toolbar  -e "./qqX.system/qqX_system_install"
+  "$UserTerm" --geometry=160x50 --hide-menubar --hide-toolbar  -e "./qqX.system/qqX_system_install" 2>/dev/null
 
 elif [ "$UserTerm" = "qterminal" ]; then
   # create profile for geometry (needs ver 2+) REVIEW
@@ -179,9 +181,9 @@ elif [ "$UserTerm" = "qterminal" ]; then
     grep -B 500 'size=@' "$TermConf_User" | head -n -1 > "$TermConf_Tmp"
     echo "size=@Size(1200 600)" >> "$TermConf_Tmp"
     grep -A 500 'size=@' "$TermConf_User" | tail -n +2 >> "$TermConf_Tmp"
-    "$UserTerm" -p "$TermConf_Tmp" -e "./qqX.system/qqX_system_install"
+    "$UserTerm" -p "$TermConf_Tmp" -e "./qqX.system/qqX_system_install" 2>/dev/null
   else
-    "$UserTerm" -e "./qqX.system/qqX_system_install"
+    "$UserTerm" -e "./qqX.system/qqX_system_install" 2>/dev/null
   fi
 
 elif [ "$UserTerm" = "alacritty" ]; then
@@ -193,25 +195,25 @@ elif [ "$UserTerm" = "alacritty" ]; then
     grep -B 500 'window.dimensions' "$TermConf_User" > "$TermConf_Tmp"
     { echo "columns = 160" ; echo "lines = 50"; } >> "$TermConf_Tmp"
     grep -A 500 'window.dimensions' "$TermConf_User" | tail -n +4 >> "$TermConf_Tmp"
-    "$UserTerm" --config-file "$TermConf_Tmp" -e "./qqX.system/qqX_system_install"
+    "$UserTerm" --config-file "$TermConf_Tmp" -e "./qqX.system/qqX_system_install" 2>/dev/null
   else
-    "$UserTerm" -e "./qqX.system/qqX_system_install"
+    "$UserTerm" -e "./qqX.system/qqX_system_install" 2>/dev/null
   fi
 
 elif [ "$UserTerm" = "lxterminal" ] || [ "$UserTerm" = "roxterm" ]; then
-  "$UserTerm" --geometry=160x50 -e "./qqX.system/qqX_system_install"
+  "$UserTerm" --geometry=160x50 -e "./qqX.system/qqX_system_install" 2>/dev/null
 
 elif [ "$UserTerm" = "urxvt" ]; then
-  "$UserTerm" -e "./qqX.system/qqX_system_install"
+  "$UserTerm" -e "./qqX.system/qqX_system_install" 2>/dev/null
 
 elif [ "$UserTerm" = "uxterm" ] || [ "$UserTerm" = "xterm" ]; then
-  "$UserTerm" -geometry 160x50 -fa truetype -fs 12 -fg white -bg black -e "./qqX.system/qqX_system_install"
+  "$UserTerm" -geometry 160x50 -fa truetype -fs 12 -fg white -bg black -e "./qqX.system/qqX_system_install" 2>/dev/null
 
 # A popular (and cross-platform) choice for lightweight Wayland is Alacritty, which is higher up the 'set' list.
 
 elif [ "$UserTerm" = "kitty" ] ; then
   # Unlikely to be a primary terminal but added as is quite popular, especially with cross-platform users.
-  "$UserTerm"  "./qqX.system/qqX_system_install"
+  "$UserTerm"  "./qqX.system/qqX_system_install" 2>/dev/null
 
 elif [ "$UserTerm" = "foot" ] ; then
     # FOO Terminal is a lightweight terminal starting to appear in places for Wayland
@@ -227,7 +229,7 @@ elif [ "$UserTerm" = "foot" ] ; then
 elif [ -n "$UserTerm" ]; then
   # Standard start for unknown possibilities, size params not used:
   # Terminals will normally accept '-e' even if it is not the preferred method  # REVIEW
-  "$UserTerm" -e "./qqX.system/qqX_system_install"
+  "$UserTerm" -e "./qqX.system/qqX_system_install" 2>/dev/null
 
 elif [ -t 1 ] ; then
   # Probably 97 to 100% chance of finding the matching desktop environment default terminal.
