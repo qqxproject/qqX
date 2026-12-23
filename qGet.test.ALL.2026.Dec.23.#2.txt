@@ -1,0 +1,1555 @@
+
+
+FreeSpirit  Wed Dec 23 2026 
+
+All Tests Successfully Passed 
+
+# TEST ALL - Start Time: 14:08:47  End Time: 14:20:27  Total Time: 0h:11m:40s 
+
+
+# qqX tests include the checksums, whilst the ISO algorithms are normally DYNAMIC and normally find the actual latest
+
+
+
+OS > ALMA  @ 14:08 / 14:08:47
+
+## 11/2025 UPDATE and make DYNAMIC
+
+Checksum: PASS   Iso: PASS   alma-10-boot                            
+Checksum: PASS   Iso: PASS   alma-10-minimal                         
+Checksum: PASS   Iso: PASS   alma-10-dvd                             
+Checksum: PASS   Iso: PASS   alma-9-boot                             
+Checksum: PASS   Iso: PASS   alma-9-minimal                          
+Checksum: PASS   Iso: PASS   alma-9-dvd                              
+Checksum: PASS   Iso: PASS   alma-8-boot                             
+Checksum: PASS   Iso: PASS   alma-8-minimal                          
+Checksum: PASS   Iso: PASS   alma-8-dvd                              
+
+# Time for alma test set: 6 secs, for 9 test/s 
+
+
+
+OS > ALPINE  @ 14:08 / 14:08:54
+
+## 01/2025 made DYNAMIC and 11/2025 add filter for pre-release Alpine dev work
+
+Checksum: PASS   Iso: PASS   alpine-3.25                             
+Checksum: PASS   Iso: PASS   alpine-3.24                             
+Checksum: PASS   Iso: PASS   alpine-3.23                             
+Checksum: PASS   Iso: PASS   alpine-3.22                             
+
+# Time for alpine test set: 3 secs, for 4 test/s 
+
+
+
+OS > ANTIX  @ 14:08 / 14:08:58
+
+## 04/2026 Re-ADD due to upstream deletion and reconfigure dynamics
+
+Checksum: PASS   Iso: PASS   antix-latest                            
+
+# Time for antix test set: 13 secs, for 1 test/s 
+
+
+
+OS > ARCHCRAFT  @ 14:08 / 14:09:12
+
+## 12/20206 make FASTER
+
+Checksum: PASS   Iso: PASS   archcraft-latest                        
+
+# Time for archcraft test set: 3 secs, for 1 test/s 
+
+
+
+OS > ARCHLINUX  @ 14:08 / 14:09:16
+
+Checksum: PASS   Iso: PASS   archlinux-latest                        
+
+# Time for archlinux test set: 2 secs, for 1 test/s 
+
+
+
+OS > ARTIXLINUX  @ 14:08 / 14:09:18
+
+## 11/2026 Dynamic UPDATE and FIX
+
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-dinit            
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-openrc           
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-runit            
+Checksum: PASS   Iso: PASS   artixlinux-latest-base-s6               
+Checksum: PASS   Iso: PASS   artixlinux-latest-cinnamon-dinit        
+Checksum: PASS   Iso: PASS   artixlinux-latest-cinnamon-openrc       
+Checksum: PASS   Iso: PASS   artixlinux-latest-community-gtk-openrc  
+Checksum: PASS   Iso: PASS   artixlinux-latest-community-qt-openrc   
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxde-dinit            
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxde-openrc           
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxqt-dinit            
+Checksum: PASS   Iso: PASS   artixlinux-latest-lxqt-openrc           
+Checksum: PASS   Iso: PASS   artixlinux-latest-mate-dinit            
+Checksum: PASS   Iso: PASS   artixlinux-latest-mate-openrc           
+Checksum: PASS   Iso: PASS   artixlinux-latest-plasma-dinit          
+Checksum: PASS   Iso: PASS   artixlinux-latest-plasma-openrc         
+Checksum: PASS   Iso: PASS   artixlinux-latest-xfce-dinit            
+Checksum: PASS   Iso: PASS   artixlinux-latest-xfce-openrc           
+
+# Time for artixlinux test set: 17 secs, for 18 test/s 
+
+
+
+OS > ATHENAOS  @ 14:08 / 14:09:35
+
+## 12/2025 UPDATE to new repo (and add back after upstream removal)
+
+Checksum: PASS   Iso: PASS   athenaos-26.03                          
+Checksum: PASS   Iso: PASS   athenaos-25.11                          
+
+# Time for athenaos test set: 4 secs, for 2 test/s 
+
+
+
+OS > AURORA  @ 14:08 / 14:09:40
+
+## 11/2026 add distro to qqX
+
+Checksum: PASS   Iso: PASS   aurora-latest                           
+
+# Time for aurora test set: 1 secs, for 1 test/s 
+
+
+
+OS > AZURELINUX  @ 14:08 / 14:09:41
+
+## 02/2026 ADD HASH and ADJUST url fetch  12/2026 UPDATE
+
+Checksum: PASS   Iso: PASS   azurelinux-3.0                          
+Checksum: PASS   Iso: PASS   azurelinux-4.0                          
+
+# Time for azurelinux test set: 3 secs, for 2 test/s 
+
+
+
+OS > BATOCERA  @ 14:08 / 14:09:44
+
+## 01/2026 Use CORRECT decompression and space allocation methods
+
+Checksum: n/a    Iso: PASS   batocera-44                             
+Checksum: n/a    Iso: PASS   batocera-43                             
+Checksum: n/a    Iso: PASS   batocera-42                             
+Checksum: n/a    Iso: PASS   batocera-41                             
+Checksum: n/a    Iso: PASS   batocera-40                             
+
+# Time for batocera test set: 5 secs, for 5 test/s 
+
+
+
+OS > BAZZITE  @ 14:08 / 14:09:49
+
+Checksum: PASS   Iso: PASS   bazzite-latest-gnome                    
+Checksum: PASS   Iso: PASS   bazzite-latest-plasma                   
+Checksum: PASS   Iso: PASS   bazzite-latest-deck-gnome               
+Checksum: PASS   Iso: PASS   bazzite-latest-deck-plasma              
+
+# Time for bazzite test set: 6 secs, for 4 test/s 
+
+
+
+OS > BIGLINUX  @ 14:08 / 14:09:56
+
+Checksum: PASS   Iso: PASS   biglinux-2026-10-03-k618                
+Checksum: PASS   Iso: PASS   biglinux-2026-10-03-k612                
+Checksum: PASS   Iso: PASS   biglinux-2026-10-03-k72                 
+
+# Time for biglinux test set: 3 secs, for 3 test/s 
+
+
+
+OS > BLENDOS  @ 14:08 / 14:10:00
+
+Checksum: PASS   Iso: PASS   blendos-latest                          
+
+# Time for blendos test set: 1 secs, for 1 test/s 
+
+
+
+OS > BLUEFIN  @ 14:08 / 14:10:01
+
+## 11/2026 add distro to qqX
+
+Checksum: PASS   Iso: PASS   bluefin-latest                          
+
+# Time for bluefin test set: 2 secs, for 1 test/s 
+
+
+
+OS > BLUESTAR  @ 14:08 / 14:10:03
+
+## 06/2025 ADD new distro
+
+Checksum: PASS   Iso: PASS   bluestar-latest                         
+
+# Time for bluestar test set: 5 secs, for 1 test/s 
+
+
+
+OS > BODHI  @ 14:08 / 14:10:09
+
+## 06/2025  FIX bodhi editions and make dynamic and 12/2026 make it a bit faster
+
+Checksum: PASS   Iso: PASS   bodhi-7.0.0-standard                    
+Checksum: PASS   Iso: PASS   bodhi-7.0.0-hwe                         
+Checksum: PASS   Iso: PASS   bodhi-7.0.0-s76                         
+
+# Time for bodhi test set: 26 secs, for 3 test/s 
+
+
+
+OS > BUNSENLABS  @ 14:08 / 14:10:36
+
+Checksum: PASS   Iso: PASS   bunsenlabs-boron                        
+
+# Time for bunsenlabs test set: 1 secs, for 1 test/s 
+
+
+
+OS > CACHYOS  @ 14:08 / 14:10:37
+
+## 10/2024 dynamic FIX for new cdn setup and 11/2026 and 12/2026 fix again for new sourceforge javascript
+
+Checksum: PASS   Iso: PASS   cachyos-latest-desktop                  
+Checksum: PASS   Iso: PASS   cachyos-latest-handheld                 
+
+# Time for cachyos test set: 10 secs, for 2 test/s 
+
+
+
+OS > CENTOS-STREAM  @ 14:08 / 14:10:48
+
+Checksum: PASS   Iso: PASS   centos-stream-10-boot                   
+Checksum: PASS   Iso: PASS   centos-stream-10-dvd1                   
+Checksum: PASS   Iso: PASS   centos-stream-9-boot                    
+Checksum: PASS   Iso: PASS   centos-stream-9-dvd1                    
+
+# Time for centos-stream test set: 3 secs, for 4 test/s 
+
+
+
+OS > CHIMERALINUX  @ 14:08 / 14:10:51
+
+Checksum: PASS   Iso: PASS   chimeralinux-latest-base                
+Checksum: PASS   Iso: PASS   chimeralinux-latest-gnome               
+
+# Time for chimeralinux test set: 2 secs, for 2 test/s 
+
+
+
+OS > CRUNCHBANG++  @ 14:08 / 14:10:54
+
+## 12/2026  OLDER versions only  Version 13 is now behind a donation wall  - REVIEW removal
+
+Checksum: n/a    Iso: PASS   crunchbang++-12.0                       
+Checksum: n/a    Iso: PASS   crunchbang++-11.2                       
+
+# Time for crunchbang++ test set: 2 secs, for 2 test/s 
+
+
+
+OS > DEBIAN  @ 14:08 / 14:10:57
+
+## 01/2026  FIX - make sure that 'live' is grepped  12/2026 add series peak finder
+
+Checksum: PASS   Iso: PASS   debian-13.8.0-standard                  
+Checksum: PASS   Iso: PASS   debian-13.8.0-cinnamon                  
+Checksum: PASS   Iso: PASS   debian-13.8.0-gnome                     
+Checksum: PASS   Iso: PASS   debian-13.8.0-kde                       
+Checksum: PASS   Iso: PASS   debian-13.8.0-lxde                      
+Checksum: PASS   Iso: PASS   debian-13.8.0-lxqt                      
+Checksum: PASS   Iso: PASS   debian-13.8.0-mate                      
+Checksum: PASS   Iso: PASS   debian-13.8.0-xfce                      
+Checksum: PASS   Iso: PASS   debian-13.8.0-netinst                   
+Checksum: PASS   Iso: PASS   debian-12.15.0-standard                 
+Checksum: PASS   Iso: PASS   debian-12.15.0-cinnamon                 
+Checksum: PASS   Iso: PASS   debian-12.15.0-gnome                    
+Checksum: PASS   Iso: PASS   debian-12.15.0-kde                      
+Checksum: PASS   Iso: PASS   debian-12.15.0-lxde                     
+Checksum: PASS   Iso: PASS   debian-12.15.0-lxqt                     
+Checksum: PASS   Iso: PASS   debian-12.15.0-mate                     
+Checksum: PASS   Iso: PASS   debian-12.15.0-xfce                     
+Checksum: PASS   Iso: PASS   debian-12.15.0-netinst                  
+Checksum: PASS   Iso: PASS   debian-11.11.0-standard                 
+Checksum: PASS   Iso: PASS   debian-11.11.0-cinnamon                 
+Checksum: PASS   Iso: PASS   debian-11.11.0-gnome                    
+Checksum: PASS   Iso: PASS   debian-11.11.0-kde                      
+Checksum: PASS   Iso: PASS   debian-11.11.0-lxde                     
+Checksum: PASS   Iso: PASS   debian-11.11.0-lxqt                     
+Checksum: PASS   Iso: PASS   debian-11.11.0-mate                     
+Checksum: PASS   Iso: PASS   debian-11.11.0-xfce                     
+Checksum: PASS   Iso: PASS   debian-11.11.0-netinst                  
+
+# Time for debian test set: 31 secs, for 27 test/s 
+
+
+
+OS > DEEPIN  @ 14:08 / 14:11:29
+
+## 08/2026  UPDATE and FIX
+
+Checksum: PASS   Iso: PASS   deepin-25.3.0                           
+Checksum: PASS   Iso: PASS   deepin-23.1                             
+Checksum: PASS   Iso: PASS   deepin-20.9                             
+
+# Time for deepin test set: 4 secs, for 3 test/s 
+
+
+
+OS > DEVARIO  @ 14:08 / 14:11:34
+
+## 11/2026  ADD new (and innovative) distro - worth a look
+
+Checksum: PASS   Iso: PASS   devario-latest                          
+
+# Time for devario test set: 0 secs, for 1 test/s 
+
+
+
+OS > DEVUAN  @ 14:08 / 14:11:35
+
+## 12/2025  FIX and make dynamic - remove hardcoded namings
+
+Checksum: PASS   Iso: PASS   devuan-6.0_Excalibur                    
+Checksum: PASS   Iso: PASS   devuan-5.0_Daedalus                     
+Checksum: PASS   Iso: PASS   devuan-4.0_Chimaera                     
+
+# Time for devuan test set: 4 secs, for 3 test/s 
+
+
+
+OS > DRAGONFLYBSD  @ 14:08 / 14:11:40
+
+## 06/2025 REDUCED release count - over 20 is too many, and 10/2026, 12/2026 improve and FIX the grep
+
+Checksum: PASS   Iso: PASS   dragonflybsd-6.4.2                      
+Checksum: PASS   Iso: PASS   dragonflybsd-5.8.3                      
+
+# Time for dragonflybsd test set: 4 secs, for 2 test/s 
+
+
+
+OS > EASYOS  @ 14:08 / 14:11:45
+
+## 06/2025  FIX Easy OS release list
+
+Checksum: n/a    Iso: PASS   easyos-5.9                              
+Checksum: n/a    Iso: PASS   easyos-5.8.5                            
+
+# Time for easyos test set: 6 secs, for 2 test/s 
+
+
+
+OS > EDUBUNTU  @ 14:08 / 14:11:51
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   edubuntu-24.04                          
+Checksum: PASS   Iso: PASS   edubuntu-26.04                          
+Checksum: PASS   Iso: PASS   edubuntu-26.10                          
+Checksum: PASS   Iso: PASS   edubuntu-daily-live                     
+
+# Time for edubuntu test set: 3 secs, for 4 test/s 
+
+
+
+OS > ELEMENTARY  @ 14:08 / 14:11:55
+
+## 01/2026 made DYNAMIC and 10/2026 UPDATED for new servers and the base64 naming changes
+
+Checksum: PASS   Iso: PASS   elementary-latest                       
+
+# Time for elementary test set: 1 secs, for 1 test/s 
+
+
+
+OS > ENDEAVOUROS  @ 14:08 / 14:11:57
+
+## 04/2025 made DYNAMIC
+
+Checksum: PASS   Iso: PASS   endeavouros-2026.08.15                  
+Checksum: n/a    Iso: PASS   endeavouros-2026.04.27                  
+Checksum: n/a    Iso: PASS   endeavouros-2026.03.06                  
+Checksum: PASS   Iso: PASS   endeavouros-2026.01.12                  
+
+# Time for endeavouros test set: 5 secs, for 4 test/s 
+
+
+
+OS > ENDLESS  @ 14:08 / 14:12:02
+
+Checksum: n/a    Iso: PASS   endless-6.0.4-base                      
+Checksum: n/a    Iso: PASS   endless-6.0.4-en                        
+Checksum: n/a    Iso: PASS   endless-6.0.4-fr                        
+Checksum: n/a    Iso: PASS   endless-6.0.4-pt_BR                     
+Checksum: n/a    Iso: PASS   endless-6.0.4-es                        
+
+# Time for endless test set: 7 secs, for 5 test/s 
+
+
+
+OS > FEDORA  @ 14:08 / 14:12:10
+
+# 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
+# Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
+
+Checksum: n/a    Iso: PASS   fedora-rawhide-Budgie-Live              
+Checksum: n/a    Iso: PASS   fedora-rawhide-BudgieAtomic-Installer   
+Checksum: n/a    Iso: PASS   fedora-rawhide-Cinnamon-Live            
+Checksum: n/a    Iso: PASS   fedora-rawhide-COSMIC-Live              
+Checksum: n/a    Iso: PASS   fedora-rawhide-CosmicAtomic-Installer   
+Checksum: n/a    Iso: PASS   fedora-rawhide-i3-Live                  
+Checksum: n/a    Iso: PASS   fedora-rawhide-KDE-Desktop-Live         
+Checksum: n/a    Iso: PASS   fedora-rawhide-KDE-Mobile-Live          
+Checksum: n/a    Iso: PASS   fedora-rawhide-Kinoite-Installer        
+Checksum: n/a    Iso: PASS   fedora-rawhide-LXDE-Live                
+Checksum: n/a    Iso: PASS   fedora-rawhide-LXQt-Live                
+Checksum: n/a    Iso: PASS   fedora-rawhide-MATE_Compiz-Live         
+Checksum: n/a    Iso: PASS   fedora-rawhide-MiracleWM-Live           
+Checksum: n/a    Iso: PASS   fedora-rawhide-Silverblue-Installer     
+Checksum: n/a    Iso: PASS   fedora-rawhide-Sway-Live                
+Checksum: n/a    Iso: PASS   fedora-rawhide-SwayAtomic-Installer     
+Checksum: n/a    Iso: PASS   fedora-rawhide-Workstation-Live         
+Checksum: n/a    Iso: PASS   fedora-rawhide-Xfce-Live                
+Checksum: PASS   Iso: PASS   fedora-45-Budgie                        
+Checksum: PASS   Iso: PASS   fedora-45-Budgie-Atomic                 
+Checksum: PASS   Iso: PASS   fedora-45-COSMIC                        
+Checksum: PASS   Iso: PASS   fedora-45-COSMIC-Atomic                 
+Checksum: PASS   Iso: PASS   fedora-45-Cinnamon                      
+Checksum: PASS   Iso: PASS   fedora-45-KDE                           
+Checksum: PASS   Iso: PASS   fedora-45-KDE_Mobile                    
+Checksum: PASS   Iso: PASS   fedora-45-Kinoite                       
+Checksum: PASS   Iso: PASS   fedora-45-LXDE                          
+Checksum: PASS   Iso: PASS   fedora-45-LXQt                          
+Checksum: PASS   Iso: PASS   fedora-45-Mate                          
+Checksum: PASS   Iso: PASS   fedora-45-MiracleWM                     
+Checksum: PASS   Iso: PASS   fedora-45-Server                        
+Checksum: PASS   Iso: PASS   fedora-45-Silverblue                    
+Checksum: PASS   Iso: PASS   fedora-45-Sway                          
+Checksum: PASS   Iso: PASS   fedora-45-Sway-Atomic                   
+Checksum: PASS   Iso: PASS   fedora-45-Workstation                   
+Checksum: PASS   Iso: PASS   fedora-45-Xfce                          
+Checksum: PASS   Iso: PASS   fedora-45-i3                            
+Checksum: PASS   Iso: PASS   fedora-44-Budgie                        
+Checksum: PASS   Iso: PASS   fedora-44-COSMIC                        
+Checksum: PASS   Iso: PASS   fedora-44-COSMIC-Atomic                 
+Checksum: PASS   Iso: PASS   fedora-44-Cinnamon                      
+Checksum: PASS   Iso: PASS   fedora-44-KDE                           
+Checksum: PASS   Iso: PASS   fedora-44-KDE_Mobile                    
+Checksum: PASS   Iso: PASS   fedora-44-Kinoite                       
+Checksum: PASS   Iso: PASS   fedora-44-LXDE                          
+Checksum: PASS   Iso: PASS   fedora-44-LXQt                          
+Checksum: PASS   Iso: PASS   fedora-44-Mate                          
+Checksum: PASS   Iso: PASS   fedora-44-MiracleWM                     
+Checksum: PASS   Iso: PASS   fedora-44-Onyx                          
+Checksum: PASS   Iso: PASS   fedora-44-Sericea                       
+Checksum: PASS   Iso: PASS   fedora-44-Server                        
+Checksum: PASS   Iso: PASS   fedora-44-Silverblue                    
+Checksum: PASS   Iso: PASS   fedora-44-Sway                          
+Checksum: PASS   Iso: PASS   fedora-44-Workstation                   
+Checksum: PASS   Iso: PASS   fedora-44-Xfce                          
+Checksum: PASS   Iso: PASS   fedora-44-i3                            
+
+# Time for fedora test set: 57 secs, for 56 test/s 
+
+
+
+OS > FREEBSD  @ 14:08 / 14:13:07
+
+## 12/2026 add series peak finder
+
+Checksum: PASS   Iso: PASS   freebsd-15.2-disc1                      
+Checksum: PASS   Iso: PASS   freebsd-15.2-dvd1                       
+Checksum: PASS   Iso: PASS   freebsd-14.5-disc1                      
+Checksum: PASS   Iso: PASS   freebsd-14.5-dvd1                       
+
+# Time for freebsd test set: 4 secs, for 4 test/s 
+
+
+
+OS > FREEDOS  @ 14:08 / 14:13:12
+
+## 10/2026  FIXED, UPDATED and made dynamic
+
+Checksum: PASS   Iso: PASS   freedos-latest                          
+
+# Time for freedos test set: 2 secs, for 1 test/s 
+
+
+
+OS > GARUDA  @ 14:08 / 14:13:15
+
+Checksum: PASS   Iso: PASS   garuda-latest-cinnamon                  
+Checksum: PASS   Iso: PASS   garuda-latest-dr460nized                
+Checksum: PASS   Iso: PASS   garuda-latest-dr460nized-gaming         
+Checksum: PASS   Iso: PASS   garuda-latest-gnome                     
+Checksum: PASS   Iso: PASS   garuda-latest-hyprland                  
+Checksum: PASS   Iso: PASS   garuda-latest-i3                        
+Checksum: PASS   Iso: PASS   garuda-latest-kde-lite                  
+Checksum: PASS   Iso: PASS   garuda-latest-mokka                     
+Checksum: PASS   Iso: PASS   garuda-latest-sway                      
+Checksum: PASS   Iso: PASS   garuda-latest-xfce                      
+
+# Time for garuda test set: 11 secs, for 10 test/s 
+
+
+
+OS > GENTOO  @ 14:08 / 14:13:26
+
+## 08/2026  FIXED and UPDATED to new CDN
+
+Checksum: PASS   Iso: PASS   gentoo-latest-minimal                   
+Checksum: PASS   Iso: PASS   gentoo-latest-livegui                   
+
+# Time for gentoo test set: 5 secs, for 2 test/s 
+
+
+
+OS > GHOSTBSD  @ 14:08 / 14:13:32
+
+## 12/2026 Adjust grep for new versioning format (yet to be stable)
+
+Checksum: PASS   Iso: PASS   ghostbsd-26.3.R15.1p6-mate              
+Checksum: PASS   Iso: PASS   ghostbsd-26.3.R15.1p6-xfce              
+Checksum: PASS   Iso: PASS   ghostbsd-26.2-R15.1p6-mate              
+Checksum: PASS   Iso: PASS   ghostbsd-26.2-R15.1p6-xfce              
+
+# Time for ghostbsd test set: 5 secs, for 4 test/s 
+
+
+
+OS > GNOMEOS  @ 14:08 / 14:13:38
+
+## 07/2025 FIXED and UPDATED  @ 12/2026 changed to new 'stable preview' and 'nightly' format
+#  Download site is now GUI access only. Checksums, dates and technical data are now fully hidden ...
+
+Checksum: n/a    Iso: PASS   gnomeos-latest-stable                   
+Checksum: n/a    Iso: PASS   gnomeos-nightly                         
+
+# Time for gnomeos test set: 4 secs, for 2 test/s 
+
+
+
+OS > GUIX  @ 14:08 / 14:13:43
+
+## 07/2025  FIXED url and made dynamic (but no hash available)
+
+Checksum: n/a    Iso: PASS   guix-1.5.0                              
+Checksum: n/a    Iso: PASS   guix-1.4.0                              
+
+# Time for guix test set: 5 secs, for 2 test/s 
+
+
+
+OS > HAIKU  @ 14:08 / 14:13:48
+
+## UPDATE and try to make a bit more dynamic
+
+Checksum: PASS   Iso: PASS   haiku-r1beta6                           
+Checksum: PASS   Iso: PASS   haiku-r1beta5                           
+
+# Time for haiku test set: 3 secs, for 2 test/s 
+
+
+
+OS > KALI  @ 14:08 / 14:13:51
+
+Checksum: PASS   Iso: PASS   kali-current                            
+Checksum: PASS   Iso: PASS   kali-kali-weekly                        
+
+# Time for kali test set: 4 secs, for 2 test/s 
+
+
+
+OS > KDE-LINUX  @ 14:08 / 14:13:56
+
+## 11/2026 ADD new distro to qGet list ...
+
+Checksum: PASS   Iso: PASS   kde-linux-testing                       
+
+# Time for kde-linux test set: 1 secs, for 1 test/s 
+
+
+
+OS > KDENEON  @ 14:08 / 14:13:58
+
+## FIXED iso url, UPDATED releases 08/2026, updated folder naming 10/2026
+
+Checksum: PASS   Iso: PASS   kdeneon-bigscreen                       
+Checksum: PASS   Iso: PASS   kdeneon-desktop                         
+Checksum: PASS   Iso: PASS   kdeneon-dev-unstable                    
+
+# Time for kdeneon test set: 3 secs, for 3 test/s 
+
+
+
+OS > KOLIBRIOS  @ 14:08 / 14:14:01
+
+Checksum: n/a    Iso: PASS   kolibrios-latest-en_US                  
+Checksum: n/a    Iso: PASS   kolibrios-latest-es_ES                  
+Checksum: n/a    Iso: PASS   kolibrios-latest-ru_RU                  
+
+# Time for kolibrios test set: 2 secs, for 3 test/s 
+
+
+
+OS > KUBUNTU  @ 14:08 / 14:14:04
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   kubuntu-24.04                           
+Checksum: PASS   Iso: PASS   kubuntu-26.04                           
+Checksum: PASS   Iso: PASS   kubuntu-26.10                           
+Checksum: PASS   Iso: PASS   kubuntu-daily-live                      
+
+# Time for kubuntu test set: 3 secs, for 4 test/s 
+
+
+
+OS > LINUXLITE  @ 14:08 / 14:14:07
+
+## 04/2025 made DYNAMIC and 08/2025 add FIX for omitted dirs only having an RC sub-folder
+
+Checksum: PASS   Iso: PASS   linuxlite-8.2                           
+Checksum: PASS   Iso: PASS   linuxlite-8.0                           
+Checksum: PASS   Iso: PASS   linuxlite-7.8                           
+
+# Time for linuxlite test set: 18 secs, for 3 test/s 
+
+
+
+OS > LINUXMINT  @ 14:08 / 14:14:26
+
+## 09/2025  FIX and UPDATE mirror  12/2026 add series peak finder
+
+Checksum: PASS   Iso: PASS   linuxmint-27-cinnamon                   
+Checksum: PASS   Iso: PASS   linuxmint-27-mate                       
+Checksum: PASS   Iso: PASS   linuxmint-27-xfce                       
+Checksum: PASS   Iso: PASS   linuxmint-22.3-cinnamon                 
+Checksum: PASS   Iso: PASS   linuxmint-22.3-mate                     
+Checksum: PASS   Iso: PASS   linuxmint-22.3-xfce                     
+Checksum: PASS   Iso: PASS   linuxmint-21.3-cinnamon                 
+Checksum: PASS   Iso: PASS   linuxmint-21.3-mate                     
+Checksum: PASS   Iso: PASS   linuxmint-21.3-xfce                     
+
+# Time for linuxmint test set: 8 secs, for 9 test/s 
+
+
+
+OS > LMDE  @ 14:08 / 14:14:34
+
+## 01/2026  FIXED, UPDATED mirror and made DYNAMIC and 12/2026 a bit less archived
+
+Checksum: PASS   Iso: PASS   lmde-7-cinnamon                         
+Checksum: PASS   Iso: PASS   lmde-6-cinnamon                         
+
+# Time for lmde test set: 2 secs, for 2 test/s 
+
+
+
+OS > LUBUNTU  @ 14:08 / 14:14:37
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   lubuntu-24.04                           
+Checksum: PASS   Iso: PASS   lubuntu-26.04                           
+Checksum: PASS   Iso: PASS   lubuntu-26.10                           
+Checksum: PASS   Iso: PASS   lubuntu-daily-live                      
+
+# Time for lubuntu test set: 2 secs, for 4 test/s 
+
+
+
+OS > MABOXLINUX  @ 14:08 / 14:14:40
+
+# FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
+# and thus is breaking the hash check as the name is wrong
+
+Checksum: PASS   Iso: PASS   maboxlinux-latest                       
+
+# Time for maboxlinux test set: 1 secs, for 1 test/s 
+
+
+
+OS > MACOS  @ 14:08 / 14:14:41
+
+Checksum: n/a    Iso: PASS   macos-mojave                            
+Checksum: n/a    Iso: PASS   macos-catalina                          
+Checksum: n/a    Iso: PASS   macos-big-sur                           
+Checksum: n/a    Iso: PASS   macos-monterey                          
+Checksum: n/a    Iso: PASS   macos-ventura                           
+Checksum: n/a    Iso: PASS   macos-sonoma                            
+Checksum: n/a    Iso: PASS   macos-sequoia                           
+Checksum: n/a    Iso: PASS   macos-tahoe                             
+
+# Time for macos test set: 8 secs, for 8 test/s 
+
+
+
+OS > MAGEIA  @ 14:08 / 14:14:49
+
+## 07/2025  UPGRADE only one release ... make dynamic
+
+Checksum: PASS   Iso: PASS   mageia-10-Plasma                        
+Checksum: PASS   Iso: PASS   mageia-10-GNOME                         
+Checksum: PASS   Iso: PASS   mageia-10-Xfce                          
+
+# Time for mageia test set: 4 secs, for 3 test/s 
+
+
+
+OS > MANJARO  @ 14:08 / 14:14:53
+
+## FIX manjaro sway (again, 08/2026 and 10/2026) https://github.com/manjaro-sway/manjaro-sway
+# 10/2026 change repo: gitlab is recording poor uptimes https://status.manjaro.org/history/manjaro-git-lab
+
+Checksum: PASS   Iso: PASS   manjaro-kde-full                        
+Checksum: PASS   Iso: PASS   manjaro-kde-minimal                     
+Checksum: PASS   Iso: PASS   manjaro-xfce-full                       
+Checksum: PASS   Iso: PASS   manjaro-xfce-minimal                    
+Checksum: PASS   Iso: PASS   manjaro-gnome-full                      
+Checksum: PASS   Iso: PASS   manjaro-gnome-minimal                   
+Checksum: PASS   Iso: PASS   manjaro-cinnamon-full                   
+Checksum: PASS   Iso: PASS   manjaro-cinnamon-minimal                
+Checksum: PASS   Iso: PASS   manjaro-i3-full                         
+Checksum: PASS   Iso: PASS   manjaro-i3-minimal                      
+Checksum: PASS   Iso: PASS   manjaro-sway-full                       
+
+# Time for manjaro test set: 13 secs, for 11 test/s 
+
+
+
+OS > MXLINUX  @ 14:08 / 14:15:07
+
+## 07/2025 UPDATED to FIX release numbers varying with flavor
+
+Checksum: PASS   Iso: PASS   mxlinux-latest-Xfce                     
+Checksum: PASS   Iso: PASS   mxlinux-latest-KDE                      
+Checksum: PASS   Iso: PASS   mxlinux-latest-Fluxbox                  
+
+# Time for mxlinux test set: 18 secs, for 3 test/s 
+
+
+
+OS > NETBOOT  @ 14:08 / 14:15:26
+
+Checksum: PASS   Iso: PASS   netboot-latest                          
+
+# Time for netboot test set: 0 secs, for 1 test/s 
+
+
+
+OS > NETBSD  @ 14:08 / 14:15:27
+
+## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash  12/2026 add series peak finder
+
+Checksum: PASS   Iso: PASS   netbsd-11.0                             
+Checksum: PASS   Iso: PASS   netbsd-10.1                             
+Checksum: PASS   Iso: PASS   netbsd-9.5                              
+
+# Time for netbsd test set: 3 secs, for 3 test/s 
+
+
+
+OS > NITRUX  @ 14:08 / 14:15:30
+
+## 10/2026  FIX hash check and use CORRECT iso
+
+Checksum: PASS   Iso: PASS   nitrux-latest                           
+
+# Time for nitrux test set: 4 secs, for 1 test/s 
+
+
+
+OS > NIXOS  @ 14:08 / 14:15:35
+
+Checksum: PASS   Iso: PASS   nixos-unstable-minimal                  
+Checksum: PASS   Iso: PASS   nixos-unstable-graphical                
+Checksum: PASS   Iso: PASS   nixos-26.11-minimal                     
+Checksum: PASS   Iso: PASS   nixos-26.11-graphical                   
+
+# Time for nixos test set: 4 secs, for 4 test/s 
+
+
+
+OS > NOBARA  @ 14:08 / 14:15:40
+
+## qqX added, plus UPDATE 10/2026 and 12/2026
+
+Checksum: PASS   Iso: PASS   nobara-latest-Desktop                   
+Checksum: PASS   Iso: PASS   nobara-latest-Steam-HTPC                
+Checksum: PASS   Iso: PASS   nobara-latest-Steam-Handheld            
+
+# Time for nobara test set: 4 secs, for 3 test/s 
+
+
+
+OS > NWG-SHELL  @ 14:08 / 14:15:45
+
+Checksum: PASS   Iso: PASS   nwg-shell-2025.07.01                    
+Checksum: PASS   Iso: PASS   nwg-shell-2025.06.08                    
+
+# Time for nwg-shell test set: 4 secs, for 2 test/s 
+
+
+
+OS > OPENBSD  @ 14:08 / 14:15:50
+
+## 12/2026 Update, make more DYNAMIC and add series peak finder
+
+Checksum: PASS   Iso: PASS   openbsd-8.0                             
+Checksum: PASS   Iso: PASS   openbsd-7.9                             
+Checksum: PASS   Iso: PASS   openbsd-6.9                             
+
+# Time for openbsd test set: 2 secs, for 3 test/s 
+
+
+
+OS > OPENINDIANA  @ 14:08 / 14:15:53
+
+## 02/2026 FIX HASH and 11/2026 FIX for variations in release dates between versions
+
+Checksum: PASS   Iso: PASS   openindiana-latest-gui                  
+Checksum: PASS   Iso: PASS   openindiana-latest-text                 
+Checksum: PASS   Iso: PASS   openindiana-latest-minimal              
+
+# Time for openindiana test set: 4 secs, for 3 test/s 
+
+
+
+OS > OPENSUSE  @ 14:08 / 14:15:58
+
+## 07/2025  FIX and UPDATE to new folder styles and names
+
+Checksum: PASS   Iso: PASS   opensuse-slowroll-DVD                   
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-DVD                 
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-Gnome               
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-KDE                 
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-XFCE                
+Checksum: PASS   Iso: PASS   opensuse-tumbleweed-Rescue              
+
+# Time for opensuse test set: 6 secs, for 6 test/s 
+
+
+
+OS > ORACLELINUX  @ 14:08 / 14:16:05
+
+## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ... 12/2026 add series finder
+# eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
+
+Checksum: PASS   Iso: PASS   oraclelinux-10.3                        
+Checksum: PASS   Iso: PASS   oraclelinux-9.9                         
+Checksum: PASS   Iso: PASS   oraclelinux-8.10                        
+
+# Time for oraclelinux test set: 3 secs, for 3 test/s 
+
+
+
+OS > PARROTSEC  @ 14:08 / 14:16:09
+
+## 08/2025 and 06/2026  FIX hashes and folder greps
+
+Checksum: PASS   Iso: PASS   parrotsec-7.5-home                      
+Checksum: PASS   Iso: PASS   parrotsec-7.5-security                  
+Checksum: PASS   Iso: PASS   parrotsec-7.4-home                      
+Checksum: PASS   Iso: PASS   parrotsec-7.4-security                  
+
+# Time for parrotsec test set: 8 secs, for 4 test/s 
+
+
+
+OS > PCLINUXOS  @ 14:08 / 14:16:17
+
+## FIX hash, update url and make dynamic (update mirror 08/2026)
+
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-kde                   
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-kde-darkstar          
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-MATE                  
+Checksum: PASS   Iso: PASS   pclinuxos-2026.12-XFCE                  
+
+# Time for pclinuxos test set: 6 secs, for 4 test/s 
+
+
+
+OS > PEPPERMINT  @ 14:08 / 14:16:24
+
+## 10/2026 UPDATE and FIX (only xfce now)
+
+Checksum: PASS   Iso: PASS   peppermint-latest-debian-xfce           
+Checksum: PASS   Iso: PASS   peppermint-latest-devuan-xfce           
+
+# Time for peppermint test set: 6 secs, for 2 test/s 
+
+
+
+OS > POPOS  @ 14:08 / 14:16:31
+
+## UPDATE and tweak (correct @11/2026 but unstable site and not yet dynamic)
+
+Checksum: PASS   Iso: PASS   popos-26.04-generic                     
+Checksum: PASS   Iso: PASS   popos-26.04-nvidia                      
+Checksum: PASS   Iso: PASS   popos-24.04-generic                     
+Checksum: PASS   Iso: PASS   popos-24.04-nvidia                      
+Checksum: PASS   Iso: PASS   popos-22.04-intel                       
+Checksum: PASS   Iso: PASS   popos-22.04-nvidia                      
+
+# Time for popos test set: 12 secs, for 6 test/s 
+
+
+
+OS > PORTEUS  @ 14:08 / 14:16:43
+
+Checksum: PASS   Iso: PASS   porteus-5.01-cinnamon                   
+Checksum: PASS   Iso: PASS   porteus-5.01-gnome                      
+Checksum: PASS   Iso: PASS   porteus-5.01-kde                        
+Checksum: PASS   Iso: PASS   porteus-5.01-lxde                       
+Checksum: PASS   Iso: PASS   porteus-5.01-lxqt                       
+Checksum: PASS   Iso: PASS   porteus-5.01-mate                       
+Checksum: PASS   Iso: PASS   porteus-5.01-openbox                    
+Checksum: PASS   Iso: PASS   porteus-5.01-xfce                       
+
+# Time for porteus test set: 7 secs, for 8 test/s 
+
+
+
+OS > PRIMTUX  @ 14:08 / 14:16:51
+
+Checksum: PASS   Iso: PASS   primtux-7-2022-10                       
+
+# Time for primtux test set: 3 secs, for 1 test/s 
+
+
+
+OS > PROXMOX-VE  @ 14:08 / 14:16:55
+
+## 04/2025 made DYNAMIC
+
+Checksum: PASS   Iso: PASS   proxmox-ve-9.3-1                        
+Checksum: PASS   Iso: PASS   proxmox-ve-9.2-1                        
+Checksum: PASS   Iso: PASS   proxmox-ve-9.1-1                        
+
+# Time for proxmox-ve test set: 12 secs, for 3 test/s 
+
+
+
+OS > PUREOS  @ 14:08 / 14:17:08
+
+## UPDATE to new storage  (08/2026)
+
+Checksum: PASS   Iso: PASS   pureos-latest-gnome                     
+Checksum: PASS   Iso: PASS   pureos-latest-plasma                    
+
+# Time for pureos test set: 6 secs, for 2 test/s 
+
+
+
+OS > REACTOS  @ 14:08 / 14:17:15
+
+Checksum: n/a    Iso: PASS   reactos-latest                          
+
+# Time for reactos test set: 9 secs, for 1 test/s 
+
+
+
+OS > REBORNOS  @ 14:08 / 14:17:25
+
+Checksum: PASS   Iso: PASS   rebornos-latest                         
+
+# Time for rebornos test set: 1 secs, for 1 test/s 
+
+
+
+OS > ROCKYLINUX  @ 14:08 / 14:17:27
+
+## 09/2025 and 12/2025  UPDATE and FIX
+
+Checksum: PASS   Iso: PASS   rockylinux-10.2-Gnome                   
+Checksum: PASS   Iso: PASS   rockylinux-10.2-KDE                     
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Cinnamon                 
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Gnome                    
+Checksum: PASS   Iso: PASS   rockylinux-9.8-KDE                      
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Mate                     
+Checksum: PASS   Iso: PASS   rockylinux-9.8-Xfce                     
+Checksum: PASS   Iso: PASS   rockylinux-8.9-Gnome                    
+Checksum: PASS   Iso: PASS   rockylinux-8.9-KDE                      
+Checksum: PASS   Iso: PASS   rockylinux-8.9-Mate                     
+Checksum: PASS   Iso: PASS   rockylinux-8.9-Xfce                     
+
+# Time for rockylinux test set: 8 secs, for 11 test/s 
+
+
+
+OS > SIDUCTION  @ 14:08 / 14:17:35
+
+## FIX url and hash, plus make dynamic (if list happens to show up)
+# 10/2026 UPDATE md5 to sha256
+
+Checksum: PASS   Iso: PASS   siduction-latest-kde                    
+Checksum: PASS   Iso: PASS   siduction-latest-lxqt                   
+Checksum: PASS   Iso: PASS   siduction-latest-nox                    
+Checksum: PASS   Iso: PASS   siduction-latest-xfce                   
+Checksum: PASS   Iso: PASS   siduction-latest-xorg                   
+
+# Time for siduction test set: 12 secs, for 5 test/s 
+
+
+
+OS > SLACKWARE  @ 14:08 / 14:17:47
+
+## 12/2026 UPDATE to Live-GUI and make faster > 3m to 3s ...
+
+Checksum: PASS   Iso: PASS   slackware-latest-rolling                
+Checksum: PASS   Iso: PASS   slackware-latest-stable                 
+
+# Time for slackware test set: 3 secs, for 2 test/s 
+
+
+
+OS > SLAX  @ 14:08 / 14:17:50
+
+## 11/2026 UPDATE for 2026 release
+
+Checksum: PASS   Iso: PASS   slax-debian2026                         
+Checksum: PASS   Iso: PASS   slax-debian2023                         
+Checksum: PASS   Iso: PASS   slax-slackware2023                      
+
+# Time for slax test set: 3 secs, for 3 test/s 
+
+
+
+OS > SLINT  @ 14:08 / 14:17:54
+
+## 06/2025  FIX releases (only 15.0, and hopefully higher, has downloadable iso's)
+
+Checksum: PASS   Iso: PASS   slint-15.0                              
+
+# Time for slint test set: 1 secs, for 1 test/s 
+
+
+
+OS > SLITAZ  @ 14:08 / 14:17:56
+
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
+
+Checksum: PASS   Iso: PASS   slitaz-rolling-core-5in1                
+Checksum: PASS   Iso: PASS   slitaz-rolling-core                     
+Checksum: PASS   Iso: PASS   slitaz-rolling-core64                   
+Checksum: PASS   Iso: PASS   slitaz-rolling-loram                    
+Checksum: PASS   Iso: PASS   slitaz-rolling-preinit                  
+Checksum: PASS   Iso: PASS   slitaz-rolling                          
+
+# Time for slitaz test set: 5 secs, for 6 test/s 
+
+
+
+OS > SLITAZ  @ 14:08 / 14:18:02
+
+## FIX releases (08/2026)  See https://mirror.slitaz.org/x86_64/cooking/iso/ for rc and dev
+
+Checksum: PASS   Iso: PASS   slitaz-rolling-core-5in1                
+Checksum: PASS   Iso: PASS   slitaz-rolling-core                     
+Checksum: PASS   Iso: PASS   slitaz-rolling-core64                   
+Checksum: PASS   Iso: PASS   slitaz-rolling-loram                    
+Checksum: PASS   Iso: PASS   slitaz-rolling-preinit                  
+Checksum: PASS   Iso: PASS   slitaz-rolling                          
+
+# Time for slitaz test set: 4 secs, for 12 test/s 
+
+
+
+OS > SOLUS  @ 14:08 / 14:18:07
+
+## UPDATE and FIX (again at 08/2026)
+
+Checksum: PASS   Iso: PASS   solus-latest-Budgie                     
+Checksum: PASS   Iso: PASS   solus-latest-GNOME                      
+Checksum: PASS   Iso: PASS   solus-latest-Plasma                     
+Checksum: PASS   Iso: PASS   solus-latest-Xfce                       
+
+# Time for solus test set: 4 secs, for 4 test/s 
+
+
+
+OS > SPARKYLINUX  @ 14:08 / 14:18:12
+
+## 06/2025 UPDATED and made semi DYNAMIC  12/2026 further UPDATED and selection given more focus and speed,
+#  as website is changeable and extensive, is also mirrored and can be slow ...
+
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-LXQt                
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-MATE                
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-Xfce                
+Checksum: PASS   Iso: PASS   sparkylinux-rolling-KDE                 
+
+# Time for sparkylinux test set: 24 secs, for 4 test/s 
+
+
+
+OS > SPIRALLINUX  @ 14:08 / 14:18:36
+
+## 04/2025 made semi DYNAMIC, and with 11/2026 update to test_all routine; but to REVIEW for removal due to distro inactivity
+
+Checksum: PASS   Iso: PASS   spirallinux-latest-Plasma               
+Checksum: PASS   Iso: PASS   spirallinux-latest-XFCE                 
+Checksum: PASS   Iso: PASS   spirallinux-latest-Mate                 
+Checksum: PASS   Iso: PASS   spirallinux-latest-LXQt                 
+Checksum: PASS   Iso: PASS   spirallinux-latest-Gnome                
+Checksum: PASS   Iso: PASS   spirallinux-latest-Budgie               
+Checksum: PASS   Iso: PASS   spirallinux-latest-Cinnamon             
+Checksum: PASS   Iso: PASS   spirallinux-latest-Builder              
+
+# Time for spirallinux test set: 22 secs, for 8 test/s 
+
+
+
+OS > TAILS  @ 14:08 / 14:18:58
+
+## 10/2026 UPDATE, FIX and make dynamic (no json now)
+
+Checksum: n/a    Iso: PASS   tails-stable                            
+
+# Time for tails test set: 2 secs, for 1 test/s 
+
+
+
+OS > TINYCORE  @ 14:08 / 14:19:01
+
+## 12/2025 UPDATED, FIXED and made DYNAMIC
+
+Checksum: PASS   Iso: PASS   tinycore-17.x-Core                      
+Checksum: PASS   Iso: PASS   tinycore-17.x-TinyCore                  
+Checksum: PASS   Iso: PASS   tinycore-17.x-CorePlus                  
+Checksum: PASS   Iso: PASS   tinycore-17.x-CorePure64                
+Checksum: PASS   Iso: PASS   tinycore-17.x-TinyCorePure64            
+Checksum: PASS   Iso: PASS   tinycore-16.x-Core                      
+Checksum: PASS   Iso: PASS   tinycore-16.x-TinyCore                  
+Checksum: PASS   Iso: PASS   tinycore-16.x-CorePlus                  
+Checksum: PASS   Iso: PASS   tinycore-16.x-CorePure64                
+Checksum: PASS   Iso: PASS   tinycore-16.x-TinyCorePure64            
+
+# Time for tinycore test set: 9 secs, for 10 test/s 
+
+
+
+OS > TRISQUEL  @ 14:08 / 14:19:10
+
+## 04/2025 made DYNAMIC  08/2025  FIXED hash checker - updated to sha256
+
+Checksum: PASS   Iso: PASS   trisquel-12.0-mate                      
+Checksum: PASS   Iso: PASS   trisquel-12.0-lxde                      
+Checksum: PASS   Iso: PASS   trisquel-12.0-kde                       
+Checksum: PASS   Iso: PASS   trisquel-12.0-sugar                     
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-mate                    
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-lxde                    
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-kde                     
+Checksum: PASS   Iso: PASS   trisquel-11.0.1-sugar                   
+
+# Time for trisquel test set: 15 secs, for 8 test/s 
+
+
+
+OS > TUXEDO-OS  @ 14:08 / 14:19:25
+
+Checksum: PASS   Iso: PASS   tuxedo-os-current                       
+
+# Time for tuxedo-os test set: 1 secs, for 1 test/s 
+
+
+
+OS > UBUNTU  @ 14:08 / 14:19:27
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-22.04                            
+Checksum: PASS   Iso: PASS   ubuntu-24.04                            
+Checksum: PASS   Iso: PASS   ubuntu-26.04                            
+Checksum: PASS   Iso: PASS   ubuntu-26.10                            
+Checksum: PASS   Iso: PASS   ubuntu-daily-live                       
+
+# Time for ubuntu test set: 4 secs, for 118 test/s 
+
+
+
+OS > UBUNTU-BUDGIE  @ 14:08 / 14:19:32
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-budgie-24.04                     
+Checksum: PASS   Iso: PASS   ubuntu-budgie-26.04                     
+Checksum: PASS   Iso: PASS   ubuntu-budgie-26.10                     
+Checksum: PASS   Iso: PASS   ubuntu-budgie-daily-live                
+
+# Time for ubuntu-budgie test set: 3 secs, for 4 test/s 
+
+
+
+OS > UBUNTUCINNAMON  @ 14:08 / 14:19:36
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntucinnamon-24.04                    
+Checksum: PASS   Iso: PASS   ubuntucinnamon-26.04                    
+Checksum: PASS   Iso: PASS   ubuntucinnamon-26.10                    
+Checksum: PASS   Iso: PASS   ubuntucinnamon-daily-live               
+
+# Time for ubuntucinnamon test set: 3 secs, for 4 test/s 
+
+
+
+OS > UBUNTUKYLIN  @ 14:08 / 14:19:39
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntukylin-24.04                       
+Checksum: PASS   Iso: PASS   ubuntukylin-26.04                       
+Checksum: PASS   Iso: PASS   ubuntukylin-26.10                       
+Checksum: PASS   Iso: PASS   ubuntukylin-daily-live                  
+
+# Time for ubuntukylin test set: 3 secs, for 4 test/s 
+
+
+
+OS > UBUNTU-MATE  @ 14:08 / 14:19:43
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-mate-24.04                       
+Checksum: PASS   Iso: PASS   ubuntu-mate-26.10                       
+Checksum: PASS   Iso: PASS   ubuntu-mate-daily-live                  
+
+# Time for ubuntu-mate test set: 2 secs, for 3 test/s 
+
+
+
+OS > UBUNTU-SERVER  @ 14:08 / 14:19:46
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-server-22.04                     
+Checksum: PASS   Iso: PASS   ubuntu-server-24.04                     
+Checksum: PASS   Iso: PASS   ubuntu-server-26.04                     
+Checksum: PASS   Iso: PASS   ubuntu-server-26.10                     
+Checksum: PASS   Iso: PASS   ubuntu-server-daily-live                
+
+# Time for ubuntu-server test set: 3 secs, for 5 test/s 
+
+
+
+OS > UBUNTUSTUDIO  @ 14:08 / 14:19:49
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntustudio-26.04                      
+Checksum: PASS   Iso: PASS   ubuntustudio-26.10                      
+Checksum: PASS   Iso: PASS   ubuntustudio-daily-live                 
+
+# Time for ubuntustudio test set: 3 secs, for 3 test/s 
+
+
+
+OS > UBUNTU-UNITY  @ 14:08 / 14:19:52
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   ubuntu-unity-24.04                      
+Checksum: PASS   Iso: PASS   ubuntu-unity-26.04                      
+Checksum: PASS   Iso: PASS   ubuntu-unity-26.10                      
+Checksum: PASS   Iso: PASS   ubuntu-unity-daily-live                 
+
+# Time for ubuntu-unity test set: 3 secs, for 4 test/s 
+
+
+
+OS > VANILLAOS  @ 14:08 / 14:19:56
+
+## 04/2026 made DYNAMIC and 04/2025 updated to new number system
+
+Checksum: PASS   Iso: PASS   vanillaos-3.0                           
+Checksum: PASS   Iso: PASS   vanillaos-2.0                           
+
+# Time for vanillaos test set: 3 secs, for 2 test/s 
+
+
+
+OS > VOID  @ 14:08 / 14:20:00
+
+## 06/2025  FIXED invalid VOID folders (use 'current' only as some folders have variants)
+
+Checksum: PASS   Iso: PASS   void-20250202-glibc                     
+Checksum: PASS   Iso: PASS   void-20250202-musl                      
+Checksum: PASS   Iso: PASS   void-20250202-xfce-glibc                
+Checksum: PASS   Iso: PASS   void-20250202-xfce-musl                 
+
+# Time for void test set: 4 secs, for 4 test/s 
+
+
+
+OS > WINDOWS  @ 14:08 / 14:20:05
+
+## SORT, fix and tidy D/L that goes with main d/l function to work better with qqX
+
+Checksum: n/a    Iso: SKIP   windows-11-Arabic                       
+Checksum: n/a    Iso: SKIP   windows-11-Brazilian Portuguese         
+Checksum: n/a    Iso: SKIP   windows-11-Bulgarian                    
+Checksum: n/a    Iso: SKIP   windows-11-Chinese (Simplified)         
+Checksum: n/a    Iso: SKIP   windows-11-Chinese (Traditional)        
+Checksum: n/a    Iso: SKIP   windows-11-Croatian                     
+Checksum: n/a    Iso: SKIP   windows-11-Czech                        
+Checksum: n/a    Iso: SKIP   windows-11-Danish                       
+Checksum: n/a    Iso: SKIP   windows-11-Dutch                        
+Checksum: n/a    Iso: SKIP   windows-11-English (United States)      
+Checksum: n/a    Iso: SKIP   windows-11-English International        
+Checksum: n/a    Iso: SKIP   windows-11-Estonian                     
+Checksum: n/a    Iso: SKIP   windows-11-Finnish                      
+Checksum: n/a    Iso: SKIP   windows-11-French                       
+Checksum: n/a    Iso: SKIP   windows-11-French Canadian              
+Checksum: n/a    Iso: SKIP   windows-11-German                       
+Checksum: n/a    Iso: SKIP   windows-11-Greek                        
+Checksum: n/a    Iso: SKIP   windows-11-Hebrew                       
+Checksum: n/a    Iso: SKIP   windows-11-Hungarian                    
+Checksum: n/a    Iso: SKIP   windows-11-Italian                      
+Checksum: n/a    Iso: SKIP   windows-11-Japanese                     
+Checksum: n/a    Iso: SKIP   windows-11-Korean                       
+Checksum: n/a    Iso: SKIP   windows-11-Latvian                      
+Checksum: n/a    Iso: SKIP   windows-11-Lithuanian                   
+Checksum: n/a    Iso: SKIP   windows-11-Norwegian                    
+Checksum: n/a    Iso: SKIP   windows-11-Polish                       
+Checksum: n/a    Iso: SKIP   windows-11-Portuguese                   
+Checksum: n/a    Iso: SKIP   windows-11-Romanian                     
+Checksum: n/a    Iso: SKIP   windows-11-Russian                      
+Checksum: n/a    Iso: SKIP   windows-11-Serbian Latin                
+Checksum: n/a    Iso: SKIP   windows-11-Slovak                       
+Checksum: n/a    Iso: SKIP   windows-11-Slovenian                    
+Checksum: n/a    Iso: SKIP   windows-11-Spanish                      
+Checksum: n/a    Iso: SKIP   windows-11-Spanish (Mexico)             
+Checksum: n/a    Iso: SKIP   windows-11-Swedish                      
+Checksum: n/a    Iso: SKIP   windows-11-Thai                         
+Checksum: n/a    Iso: SKIP   windows-11-Turkish                      
+Checksum: n/a    Iso: SKIP   windows-11-Ukrainian                    
+Checksum: n/a    Iso: SKIP   windows-10-Arabic                       
+Checksum: n/a    Iso: SKIP   windows-10-Brazilian Portuguese         
+Checksum: n/a    Iso: SKIP   windows-10-Bulgarian                    
+Checksum: n/a    Iso: SKIP   windows-10-Chinese (Simplified)         
+Checksum: n/a    Iso: SKIP   windows-10-Chinese (Traditional)        
+Checksum: n/a    Iso: SKIP   windows-10-Croatian                     
+Checksum: n/a    Iso: SKIP   windows-10-Czech                        
+Checksum: n/a    Iso: SKIP   windows-10-Danish                       
+Checksum: n/a    Iso: SKIP   windows-10-Dutch                        
+Checksum: n/a    Iso: SKIP   windows-10-English (United States)      
+Checksum: n/a    Iso: SKIP   windows-10-English International        
+Checksum: n/a    Iso: SKIP   windows-10-Estonian                     
+Checksum: n/a    Iso: SKIP   windows-10-Finnish                      
+Checksum: n/a    Iso: SKIP   windows-10-French                       
+Checksum: n/a    Iso: SKIP   windows-10-French Canadian              
+Checksum: n/a    Iso: SKIP   windows-10-German                       
+Checksum: n/a    Iso: SKIP   windows-10-Greek                        
+Checksum: n/a    Iso: SKIP   windows-10-Hebrew                       
+Checksum: n/a    Iso: SKIP   windows-10-Hungarian                    
+Checksum: n/a    Iso: SKIP   windows-10-Italian                      
+Checksum: n/a    Iso: SKIP   windows-10-Japanese                     
+Checksum: n/a    Iso: SKIP   windows-10-Korean                       
+Checksum: n/a    Iso: SKIP   windows-10-Latvian                      
+Checksum: n/a    Iso: SKIP   windows-10-Lithuanian                   
+Checksum: n/a    Iso: SKIP   windows-10-Norwegian                    
+Checksum: n/a    Iso: SKIP   windows-10-Polish                       
+Checksum: n/a    Iso: SKIP   windows-10-Portuguese                   
+Checksum: n/a    Iso: SKIP   windows-10-Romanian                     
+Checksum: n/a    Iso: SKIP   windows-10-Russian                      
+Checksum: n/a    Iso: SKIP   windows-10-Serbian Latin                
+Checksum: n/a    Iso: SKIP   windows-10-Slovak                       
+Checksum: n/a    Iso: SKIP   windows-10-Slovenian                    
+Checksum: n/a    Iso: SKIP   windows-10-Spanish                      
+Checksum: n/a    Iso: SKIP   windows-10-Spanish (Mexico)             
+Checksum: n/a    Iso: SKIP   windows-10-Swedish                      
+Checksum: n/a    Iso: SKIP   windows-10-Thai                         
+Checksum: n/a    Iso: SKIP   windows-10-Turkish                      
+Checksum: n/a    Iso: SKIP   windows-10-Ukrainian                    
+
+# Time for windows test set: 0 secs, for 76 test/s 
+
+
+
+OS > WINDOWS-SERVER  @ 14:08 / 14:20:06
+
+Checksum: n/a    Iso: SKIP   windows-server-2022-English (United States)
+Checksum: n/a    Iso: SKIP   windows-server-2022-Chinese (Simplified)
+Checksum: n/a    Iso: SKIP   windows-server-2022-French              
+Checksum: n/a    Iso: SKIP   windows-server-2022-German              
+Checksum: n/a    Iso: SKIP   windows-server-2022-Italian             
+Checksum: n/a    Iso: SKIP   windows-server-2022-Japanese            
+Checksum: n/a    Iso: SKIP   windows-server-2022-Russian             
+Checksum: n/a    Iso: SKIP   windows-server-2022-Spanish             
+Checksum: n/a    Iso: SKIP   windows-server-2019-English (United States)
+Checksum: n/a    Iso: SKIP   windows-server-2019-Chinese (Simplified)
+Checksum: n/a    Iso: SKIP   windows-server-2019-French              
+Checksum: n/a    Iso: SKIP   windows-server-2019-German              
+Checksum: n/a    Iso: SKIP   windows-server-2019-Italian             
+Checksum: n/a    Iso: SKIP   windows-server-2019-Japanese            
+Checksum: n/a    Iso: SKIP   windows-server-2019-Russian             
+Checksum: n/a    Iso: SKIP   windows-server-2019-Spanish             
+Checksum: n/a    Iso: SKIP   windows-server-2016-English (United States)
+Checksum: n/a    Iso: SKIP   windows-server-2016-Chinese (Simplified)
+Checksum: n/a    Iso: SKIP   windows-server-2016-French              
+Checksum: n/a    Iso: SKIP   windows-server-2016-German              
+Checksum: n/a    Iso: SKIP   windows-server-2016-Italian             
+Checksum: n/a    Iso: SKIP   windows-server-2016-Japanese            
+Checksum: n/a    Iso: SKIP   windows-server-2016-Russian             
+Checksum: n/a    Iso: SKIP   windows-server-2016-Spanish             
+
+# Time for windows-server test set: 0 secs, for 24 test/s 
+
+
+
+OS > XUBUNTU  @ 14:08 / 14:20:07
+
+## 10/2026 REFACTORED for quickemu errors where versions are missing
+# General FIXES, FIX daily-live grep, tidy-up of hardcoded obsolete tests eg 'jammy-live' and 'md5'
+
+Checksum: PASS   Iso: PASS   xubuntu-24.04                           
+Checksum: PASS   Iso: PASS   xubuntu-26.04                           
+Checksum: PASS   Iso: PASS   xubuntu-26.10                           
+Checksum: PASS   Iso: PASS   xubuntu-daily-live                      
+
+# Time for xubuntu test set: 2 secs, for 4 test/s 
+
+
+
+OS > ZORIN  @ 14:08 / 14:20:10
+
+##  11/2025  FIXED repo url and hash check, 12/2026 made DYNAMIC, and FASTER
+
+Checksum: PASS   Iso: PASS   zorin-latest-core                       
+Checksum: PASS   Iso: PASS   zorin-latest-education                  
+
+# Time for zorin test set: 16 secs, for 2 test/s 
+
+
+
+
+# TEST ALL - Start Time: 14:08:47  End Time: 14:20:27  Total Time: 0h:11m:40s 
+
+# Time for fedora test set: 57 secs, for 56 test/s 
+# Time for debian test set: 31 secs, for 27 test/s 
+# Time for bodhi test set: 26 secs, for 3 test/s 
+# Time for sparkylinux test set: 24 secs, for 4 test/s 
+# Time for spirallinux test set: 22 secs, for 8 test/s 
+# Time for mxlinux test set: 18 secs, for 3 test/s 
+# Time for linuxlite test set: 18 secs, for 3 test/s 
+# Time for artixlinux test set: 17 secs, for 18 test/s 
+# Time for zorin test set: 16 secs, for 2 test/s 
+# Time for trisquel test set: 15 secs, for 8 test/s 
+# Time for manjaro test set: 13 secs, for 11 test/s 
+# Time for antix test set: 13 secs, for 1 test/s 
+# Time for siduction test set: 12 secs, for 5 test/s 
+# Time for proxmox-ve test set: 12 secs, for 3 test/s 
+# Time for popos test set: 12 secs, for 6 test/s 
+# Time for garuda test set: 11 secs, for 10 test/s 
+# Time for cachyos test set: 10 secs, for 2 test/s 
+# Time for tinycore test set: 9 secs, for 10 test/s 
+# Time for reactos test set: 9 secs, for 1 test/s 
+# Time for rockylinux test set: 8 secs, for 11 test/s 
+# Time for parrotsec test set: 8 secs, for 4 test/s 
+# Time for macos test set: 8 secs, for 8 test/s 
+# Time for linuxmint test set: 8 secs, for 9 test/s 
+# Time for porteus test set: 7 secs, for 8 test/s 
+# Time for endless test set: 7 secs, for 5 test/s 
+# Time for pureos test set: 6 secs, for 2 test/s 
+# Time for peppermint test set: 6 secs, for 2 test/s 
+# Time for pclinuxos test set: 6 secs, for 4 test/s 
+# Time for opensuse test set: 6 secs, for 6 test/s 
+# Time for easyos test set: 6 secs, for 2 test/s 
+# Time for bazzite test set: 6 secs, for 4 test/s 
+# Time for alma test set: 6 secs, for 9 test/s 
+# Time for slitaz test set: 5 secs, for 6 test/s 
+# Time for guix test set: 5 secs, for 2 test/s 
+# Time for ghostbsd test set: 5 secs, for 4 test/s 
+# Time for gentoo test set: 5 secs, for 2 test/s 
+# Time for endeavouros test set: 5 secs, for 4 test/s 
+# Time for bluestar test set: 5 secs, for 1 test/s 
+# Time for batocera test set: 5 secs, for 5 test/s 
+# Time for void test set: 4 secs, for 4 test/s 
+# Time for ubuntu test set: 4 secs, for 118 test/s 
+# Time for solus test set: 4 secs, for 4 test/s 
+# Time for slitaz test set: 4 secs, for 12 test/s 
+# Time for openindiana test set: 4 secs, for 3 test/s 
+# Time for nwg-shell test set: 4 secs, for 2 test/s 
+# Time for nobara test set: 4 secs, for 3 test/s 
+# Time for nixos test set: 4 secs, for 4 test/s 
+# Time for nitrux test set: 4 secs, for 1 test/s 
+# Time for mageia test set: 4 secs, for 3 test/s 
+# Time for kali test set: 4 secs, for 2 test/s 
+# Time for gnomeos test set: 4 secs, for 2 test/s 
+# Time for freebsd test set: 4 secs, for 4 test/s 
+# Time for dragonflybsd test set: 4 secs, for 2 test/s 
+# Time for devuan test set: 4 secs, for 3 test/s 
+# Time for deepin test set: 4 secs, for 3 test/s 
+# Time for athenaos test set: 4 secs, for 2 test/s 
+# Time for vanillaos test set: 3 secs, for 2 test/s 
+# Time for ubuntustudio test set: 3 secs, for 3 test/s 
+# Time for ubuntukylin test set: 3 secs, for 4 test/s 
+# Time for ubuntucinnamon test set: 3 secs, for 4 test/s 
+# Time for ubuntu-unity test set: 3 secs, for 4 test/s 
+# Time for ubuntu-server test set: 3 secs, for 5 test/s 
+# Time for ubuntu-budgie test set: 3 secs, for 4 test/s 
+# Time for slax test set: 3 secs, for 3 test/s 
+# Time for slackware test set: 3 secs, for 2 test/s 
+# Time for primtux test set: 3 secs, for 1 test/s 
+# Time for oraclelinux test set: 3 secs, for 3 test/s 
+# Time for netbsd test set: 3 secs, for 3 test/s 
+# Time for kubuntu test set: 3 secs, for 4 test/s 
+# Time for kdeneon test set: 3 secs, for 3 test/s 
+# Time for haiku test set: 3 secs, for 2 test/s 
+# Time for edubuntu test set: 3 secs, for 4 test/s 
+# Time for centos-stream test set: 3 secs, for 4 test/s 
+# Time for biglinux test set: 3 secs, for 3 test/s 
+# Time for azurelinux test set: 3 secs, for 2 test/s 
+# Time for archcraft test set: 3 secs, for 1 test/s 
+# Time for alpine test set: 3 secs, for 4 test/s 
+# Time for xubuntu test set: 2 secs, for 4 test/s 
+# Time for ubuntu-mate test set: 2 secs, for 3 test/s 
+# Time for tails test set: 2 secs, for 1 test/s 
+# Time for openbsd test set: 2 secs, for 3 test/s 
+# Time for lubuntu test set: 2 secs, for 4 test/s 
+# Time for lmde test set: 2 secs, for 2 test/s 
+# Time for kolibrios test set: 2 secs, for 3 test/s 
+# Time for freedos test set: 2 secs, for 1 test/s 
+# Time for crunchbang++ test set: 2 secs, for 2 test/s 
+# Time for chimeralinux test set: 2 secs, for 2 test/s 
+# Time for bluefin test set: 2 secs, for 1 test/s 
+# Time for archlinux test set: 2 secs, for 1 test/s 
+# Time for tuxedo-os test set: 1 secs, for 1 test/s 
+# Time for slint test set: 1 secs, for 1 test/s 
+# Time for rebornos test set: 1 secs, for 1 test/s 
+# Time for maboxlinux test set: 1 secs, for 1 test/s 
+# Time for kde-linux test set: 1 secs, for 1 test/s 
+# Time for elementary test set: 1 secs, for 1 test/s 
+# Time for bunsenlabs test set: 1 secs, for 1 test/s 
+# Time for blendos test set: 1 secs, for 1 test/s 
+# Time for aurora test set: 1 secs, for 1 test/s 
+# Time for windows-server test set: 0 secs, for 24 test/s 
+# Time for windows test set: 0 secs, for 76 test/s 
+# Time for netboot test set: 0 secs, for 1 test/s 
+# Time for devario test set: 0 secs, for 1 test/s 
+
+
+
+FreeSpirit  Wed Dec 23 2026 
+
+All Tests Successfully Passed 
+

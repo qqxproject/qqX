@@ -46,12 +46,17 @@ function editions_bodhi() {
 
 
 
-## 10/2024 dynamic FIX for new cdn setup and 11/2026 fix again
+## 10/2024 dynamic FIX for new cdn setup and 11/2026 and 12/2026 fix again for new sourceforge javascript
 function releases_cachyos() {
 
 
 
-## 01/2026  FIX - make sure that 'live' is grepped
+## 12/2026  OLDER versions only  Version 13 is now behind a donation wall  - REVIEW removal
+function releases_crunchbang++() {
+
+
+
+## 01/2026  FIX - make sure that 'live' is grepped  12/2026 add series peak finder
 function releases_debian() {
 
 
@@ -71,7 +76,7 @@ function releases_devuan() {
 
 
 
-## 06/2025 REDUCED release count - over 20 is too many, and 10/2026 improve and FIX the grep
+## 06/2025 REDUCED release count - over 20 is too many, and 10/2026, 12/2026 improve and FIX the grep
 function releases_dragonflybsd() {
 
 
@@ -89,9 +94,14 @@ function releases_elementary() {
 ## 04/2025 made DYNAMIC
 function releases_endeavouros() {
 
-## 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
-    # Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
+# 11/2026 - REFACTORED with improved jq greps and new added releases and versions, plus add Rawhide (testing)
+# Beta versions now show correctly, and only when the actual release is not present, but tests show beta mirrors may sometimes be out-of-date
 function releases_fedora() {
+
+
+
+## 12/2026 add series peak finder
+function releases_freebsd() {
 
 
 
@@ -103,6 +113,11 @@ function releases_freedos() {
 ## 08/2026  FIXED and UPDATED to new CDN
 function get_gentoo() {
 
+
+
+## 12/2026 Adjust grep for new versioning format (yet to be stable)
+function releases_ghostbsd() {
+
 ## 07/2025 FIXED and UPDATED  @ 12/2026 changed to new 'stable preview' and 'nightly' format
 #  Download site is now GUI access only. Checksums, dates and technical data are now fully hidden ...
 function releases_gnomeos() {
@@ -112,10 +127,13 @@ function releases_guix() {
 
 
 
+## UPDATE and try to make a bit more dynamic
+function releases_haiku() {
+
+
+
 ## 11/2026 ADD new distro to qGet list ...
 function releases_kde-linux() {
-
-
 
 ## FIXED iso url, UPDATED releases 08/2026, updated folder naming 10/2026
 function releases_kdeneon() {
@@ -127,13 +145,13 @@ function releases_linuxlite() {
 
 
 
-## 09/2025  FIX and UPDATE mirror  12/2026 improve major focus
+## 09/2025  FIX and UPDATE mirror  12/2026 add series peak finder
 function releases_linuxmint() {
 
 
 
-## 01/2026  FIXED, UPDATED mirror and made DYNAMIC
-function get_lmde() {
+## 01/2026  FIXED, UPDATED mirror and made DYNAMIC and 12/2026 a bit less archived
+function releases_lmde() {
 
 # FIX the URL which, at 02/26 SourceForge has pointing to the wrong folder, the one with the old kernel,
 # and thus is breaking the hash check as the name is wrong
@@ -155,7 +173,7 @@ function releases_mxlinux() {
 
 
 
-## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash
+## 10/2026 FIX for URL, for release numbers -gt 9.9  and FIX hash  12/2026 add series peak finder
 function releases_netbsd() {
 
 
@@ -170,6 +188,11 @@ function releases_nobara() {
 
 
 
+## 12/2026 Update, make more DYNAMIC and add series peak finder
+function releases_openbsd() {
+
+
+
 ## 02/2026 FIX HASH and 11/2026 FIX for variations in release dates between versions
 function releases_openindiana() {
 
@@ -178,7 +201,7 @@ function releases_openindiana() {
 ## 07/2025  FIX and UPDATE to new folder styles and names
 function releases_opensuse() {
 
-## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ...
+## 04/2025 made DYNAMIC  08/2025 FIX -to make sure integers -gt 9 can be used ... 12/2026 add series finder
 # eg. 6.10 and 10.0 > OracleLinux-R6-U10-Server-x86_64-dvd.iso and OracleLinux-R10-U0-x86_64-dvd.iso
 function releases_oraclelinux() {
 
