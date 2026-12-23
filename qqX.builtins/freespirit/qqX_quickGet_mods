@@ -556,8 +556,7 @@ function get_devuan() {
 function releases_dragonflybsd() {
    local Numlist="" SortedRelNums=""
    NumList="$(web_pipe "https://mirror-master.dragonflybsd.org/iso-images/" | grep x86_64 | grep iso.bz2 | fv -qs)"
-    SortedRelNums="$(find_series_peaks "$NumList" 3)"
-    echo "${SortedRelNums//'  '/' '}"
+    find_series_peaks "$NumList" 3
 }
 
 ## 06/2025  FIX Easy OS release list
@@ -656,8 +655,7 @@ function get_fedora() {
 function releases_freebsd() {
     local Numlist="" SortedRelNums=""
     NumList="$(web_pipe "https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/" | grep -s href | grep class | tr '"' '\n' | grep ^'[[:digit:]]' | fv -qs -r)"
-    SortedRelNums="$(find_series_peaks "$NumList" 2 )"
-    echo "${SortedRelNums//'  '/' '}"
+    find_series_peaks "$NumList" 2
 }
 
 ## 10/2026  FIXED, UPDATED and made dynamic
@@ -797,8 +795,7 @@ function releases_linuxmint() {
     local RelData="" NumList="" MainRelNums="" SortedRelNums=""
     RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/stable/")"
     NumList="$(grep -s href <<< "$RelData" | tr '"' '\n' | grep ^'[[:digit:]]' | tr -d '/')"
-    SortedRelNums="$(find_series_peaks "$NumList" 3)"
-    echo "${SortedRelNums//'  '/' '}"
+    find_series_peaks "$NumList" 3
 }
 function editions_linuxmint() {
     echo cinnamon mate xfce
@@ -907,8 +904,7 @@ function get_mxlinux() {
 function releases_netbsd() {
     local Numlist="" SortedRelNums=""
     NumList="$(web_pipe "https://archive.netbsd.org/pub/NetBSD-archive/images/" | grep -s href | cut -d '"' -f 2 | fv -qs)"
-    SortedRelNums="$(find_series_peaks "$NumList" 3 )"
-    echo "${SortedRelNums//'  '/' '}"
+    find_series_peaks "$NumList" 3
 }
 function get_netbsd() {
     local HASH=""
@@ -958,8 +954,7 @@ function releases_openbsd() {
     local Numlist="" SortedRelNums=""
     # @ Dec 22 a tidy-up left some mirrors with the two latest, some with 3, previously was 13, so add the series finder as they might build up
     NumList="$(web_pipe "https://mirror.leaseweb.com/pub/OpenBSD/" | grep -s href | grep class | tr '"' '\n' | grep ^'[[:digit:]]' | fv -qs -r)"
-    SortedRelNums="$(find_series_peaks "$NumList" 3 )"
-    echo "${SortedRelNums//'  '/' '}"
+    find_series_peaks "$NumList" 3
 }
 function get_openbsd() {
     local HASH=""
