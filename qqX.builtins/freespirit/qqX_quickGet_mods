@@ -455,7 +455,7 @@ function releases_bodhi() {
     floatversion -M -Q "$(web_pipe "https://sourceforge.net/projects/bodhilinux/files/" | grep -s 'class="name')"
 }
 
-## 10/2024 dynamic FIX for new cdn setup and 11/2026 fix again
+## 10/2024 dynamic FIX for new cdn setup and 11/2026 and 12/2026 fix again for new sourceforge javascript
 function releases_cachyos() {
     echo latest
 }
@@ -464,12 +464,14 @@ function editions_cachyos() {
     echo desktop handheld
 }
 function get_cachyos() {
-    local HASH="" URL="" BaseUrl="" Latest=""
-    BaseUrl="https://sourceforge.net/projects/cachyos-arch/files"
-    Latest="$(web_pipe "$BaseUrl/gui-installer/$EDITION" | grep href | tr '"' '\n' | grep released | cut -d ':' -f1)"
-    URL="$BaseUrl/$Latest"
-    HASH=$(web_pipe "${URL}.sha256" | cut -d ' ' -f1)
-    echo "${URL} ${HASH}"
+    local HASH="" URL="" ISO="" BaseUrl="" Latest=""
+    BaseUrl="https://sourceforge.net/projects/cachyos-arch/files/gui-installer"
+    Latest="$(web_pipe "$BaseUrl/$EDITION" | tr '{' '\n' | grep name | tr ':' '\n' | grep '"path"' | cut -d',' -f1 | tr -d '"' | sort -nr | head -n 1)"
+    URL="$BaseUrl/$EDITION/$Latest"
+    # eg https://sourceforge.net/projects/cachyos-arch/files/gui-installer/desktop/261122/cachyos-desktop-linux-261122.iso
+    ISO="cachyos-${EDITION}-linux-${Latest}.iso"
+    HASH=$(web_pipe "${URL}/${ISO}.sha256" | cut -d ' ' -f1)
+    echo "${URL}/$ISO ${HASH}"
 }
 
 ## 12/2026  OLDER versions only  Version 13 is now behind a donation wall  - REVIEW removal
