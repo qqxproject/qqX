@@ -477,31 +477,26 @@ function releases_crunchbang++() {
     web_pipe "https://api.github.com/repos/CBPP/cbpp/releases" | grep 'download_url' | cut -d'-' -f2 | grep '^[0-9]' | sort -gru | head -n 2 | paste -s -d' '
 }
 
-
 ## 01/2026  FIX - make sure that 'live' is grepped  12/2026 add series peak finder
 function releases_debian() {
     local ArchiveList="" CurrRel="" SortedRelNums=""
     CurrRel=$(web_pipe "https://cdimage.debian.org/debian-cd/" | tr '"' '\n' | grep -s live | grep ^'[[:digit:]]' | cut -d '-' -f 1 | fv -Q -M)
     echo "$CurrRel" > "$ReleaseDataLog"
     ArchiveList="$(web_pipe "https://cdimage.debian.org/cdimage/archive/" | tr '"' '\n' | grep -s live | grep ^'[[:digit:]]' | cut -d '-' -f 1 | fv -qs -M 50)"
-    SortedRelNums="$(find_series_peaks "$CurrRel $ArchiveList" 3)"
-    echo "${SortedRelNums//'  '/' '}"
+    find_series_peaks "$CurrRel $ArchiveList" 3
 }
 function editions_debian() {
     echo standard cinnamon gnome kde lxde lxqt mate xfce netinst
 }
 function get_debian() {
-    local DEBCURRENT="" HASH="" ISO="" URL=""
+    local HASH="" ISO="" URL=""
     ISO="debian-live-${RELEASE}-amd64-${EDITION}.iso"
     URL="https://cdimage.debian.org/cdimage/archive/${RELEASE}-live/amd64/iso-hybrid"
-    DEBCURRENT="$(cat -s "$ReleaseDataLog" 2>/dev/null)"
-    case "${RELEASE}" in
-        "${DEBCURRENT}") URL="https://cdimage.debian.org/debian-cd/${RELEASE}-live/amd64/iso-hybrid";;
-    esac
+    if [[ $RELEASE == "$(cat -s "$ReleaseDataLog" 2>/dev/null)" ]]; then
+        URL="https://cdimage.debian.org/debian-cd/${RELEASE}-live/amd64/iso-hybrid"
+    fi
     if [ "${EDITION}" == "netinst" ]; then
-        URL="${URL/-live/}"
-        URL="${URL/hybrid/cd}"
-        ISO="${ISO/-live/}"
+        URL="${URL/-live/}"; URL="${URL/hybrid/cd}" ; ISO="${ISO/-live/}"
     fi
     HASH=$(web_pipe "${URL}/SHA512SUMS" | grep "${ISO}" | cut -d' ' -f1 | head -n 1)
     echo "${URL}/${ISO} ${HASH}"
@@ -2311,39 +2306,41 @@ function validate_release() {
 ## ADD (qqX mods only)
 
 find_series_peaks() {
-    # Reduces a quoted string of release numbers, either space, multi-space or line separated,
-    # and outputs as a double-space separated string of the top number of each series,
+    # Reduces a quoted string of standard format release numbers, either space, multi-space or line separated,
+    # and outputs as a space separated string of the top number of each series:
     # eg "19.3 20.1 20.2 20.3 20.11 20.20 20 21.1 21.2 21.3 21.22 21 22.1 22.2 22.3 22 27"  4
-    # reduces to the top four  27  22.3  21.22  20.20  and where optional $2 will reduce the maximum number of series to show
-    # Additionally accepts 'all' as $2  and max as optional $3, where 'all' will show all release types
-    # eg "19.3 20.1 20.2 20.3 20.11 20.20 20 21.1 21.2 21.3 21.22 21 22.1 22.2-rc1 22.3 22.3-rc1 22.4-rc1 22 27" all 4
+    # reduces to the top four  27  22.3  21.22  20.20  and where optional last argument will reduce the maximum number of series to show.
+    # Defaults to:
+    # single spaced string output for machine processing, use arg 'double' for human readable;
+    # additionally accepts arg 'all', where 'all' will show all standard-format release types;
+    # eg "19.3 20.1 20.2 20.3 20.11 20.20 20 21.1 21.2 21.3 21.22 21 22.1 22.2-rc1 22.3 22.3-rc1 22.4-rc1 22 27" all double 4
     # shows 27  22.4-rc1  21.22  20.20 and without 'all' shows 27  22.3  21.22  20.20
-    local NumSeries="" NumList="" MainRelNums="" SortedRelNums="" ShowAll=""
+    local NumSeries="" NumList="" MainRelNums="" SortedRelNums="" ShowAll="" Space=" " GrepCount=""
     # make sure list is in a sanitized columnar format
     if [[ $1 ]]; then
         NumList="$(tr ' ' '\n' <<< "$1" | grep ^'[[:digit:]]' | tr -d ';' | tr -d '$' | tr -d '/')"
         [[ ! $NumList ]] && echo "Data ERROR: find_series_peaks" && return
     else echo "Data ERROR: find_series_peaks" ; return
     fi
-    if [[ $2 == "all" ]]; then ShowAll=1 ; [[ $3 ]] && NumSeries="$(tr -cd '[:digit:]' <<< "$3")"
-    elif [[ $2 ]]; then NumSeries="$(tr -cd '[:digit:]' <<< "$2")"
-    fi
+    [[ $2 == "all" ]] && ShowAll=1 && shift
+    [[ $2 == "double" ]] && Space="  " && shift
+    [[ $2 ]] && NumSeries="$(tr -cd '[:digit:]' <<< "$2")"
     MainRelNums="$(cut -d '.' -f 1 <<< "$NumList" | sort -unr)"
     [[ $NumSeries ]] &&  MainRelNums="$(head -n "$NumSeries" <<< "$MainRelNums")"
-    # if grep extracts only one integer for a main release number, then use just that;
-    # otherwise, as any number with contents to the right of a float will be greater than either the root integer,
-    # send rest of list instead to 'fv' for semantic series check and find the top series number,
-    # but initially ignoring anything to the right as a point may not exist if it's a plain integer,
-    # and making sure to grep only for starts with $N when sending for second stage checks, so eg. 20.20 would not be excluded from the 20's list
+    # If grep extracts only one number for a main release series, then use just that;
+    # otherwise, send the list to 'fv' for a semantic series check and find top series top.
+    # Any list with plain integer starts  eg 14  14.1  14.2  will record correctly
+    # as will any series that contain only one integer or one beta/rc entry
+    # Plus making sure to grep only for 'starts with' $N. when sending the floats for second stage checks,
+    # so eg. 20.20.01 would be included in the 20's list but 21.20.01 would not ...
     for N in $MainRelNums; do
-        GreppedRelNumCount="$(grep -s ^"$N" <<< "$NumList" | grep -c . )"
-        if ((GreppedRelNumCount==1)); then SortedRelNums+="$(grep -s ^"$N" <<< "$NumList")"" "
-        elif [[ $ShowAll ]]; then  SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv --full -Q -M)""  "
-        else SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv -Q -M)"" "
+        [[ $SortedRelNums ]] && SortedRelNums+="$Space"
+        GrepCount="$(grep -s ^"$N" <<< "$NumList" | grep -c . )"
+        if ((GrepCount==1)); then SortedRelNums+="$(grep -s ^"$N" <<< "$NumList")"
+        elif [[ $ShowAll ]]; then  SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv --full -Q -M)"
+        else SortedRelNums+="$(grep -s ^"$N\." <<< "$NumList" | fv -Q -M)"
         fi
     done
-    # returns human readable string by default; use SortedRelNums="${SortedRelNums//'  '/' '}" or similar,
-    # on returned output to reduce string to single space, if machine processing is required
     echo "$SortedRelNums"
 }
 
