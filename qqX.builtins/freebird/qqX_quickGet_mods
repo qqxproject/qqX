@@ -257,11 +257,11 @@ function distro_release_notes {
 # The first two FUNCTIONS feed STDOUT to the look-up function 'validate_release' followed by
 # the last lines of Quickget where distro editions are handled.
 
-# TRANSFER FILES may also be implemented:
+# General use TRANSFER FILES may also be implemented:
 # See 'get_pclinuxos' for simpler case
-    ReleaseDataLog="/tmp/qqX/qGet.Mods.REL.data.txt"
-    EditionsDataLog="/tmp/qqX/qGet.Mods.ED.data.txt"
-    GetDataLog="/tmp/qqX/qGet.Mods.GET.data.txt"
+    ReleaseDataTransferFile="/tmp/qqX/qGet.Mods.REL.data.txt"
+    EditionsDataTransferFile="/tmp/qqX/qGet.Mods.ED.data.txt"
+    GetDataTransferFile="/tmp/qqX/qGet.Mods.GET.data.txt"
 
 # Quickget's legacy behaviour is to return a 'STOCK LIST' of editions when no release is supplied ...
 # This probably has room for improvement but a list should be given.
@@ -483,7 +483,7 @@ function releases_crunchbang++() {
 function releases_debian() {
     local ArchiveList="" CurrRel="" SortedRelNums=""
     CurrRel=$(web_pipe "https://cdimage.debian.org/debian-cd/" | tr '"' '\n' | grep -s live | grep ^'[[:digit:]]' | cut -d '-' -f 1 | fv -Q -M)
-    echo "$CurrRel" > "$ReleaseDataLog"
+    echo "$CurrRel" > "$ReleaseDataTransferFile"
     ArchiveList="$(web_pipe "https://cdimage.debian.org/cdimage/archive/" | tr '"' '\n' | grep -s live | grep ^'[[:digit:]]' | cut -d '-' -f 1 | fv -qs -M 50)"
     find_series_peaks "$CurrRel $ArchiveList" 3
 }
@@ -494,7 +494,7 @@ function get_debian() {
     local HASH="" ISO="" URL=""
     ISO="debian-live-${RELEASE}-amd64-${EDITION}.iso"
     URL="https://cdimage.debian.org/cdimage/archive/${RELEASE}-live/amd64/iso-hybrid"
-    if [[ $RELEASE == "$(cat -s "$ReleaseDataLog" 2>/dev/null)" ]]; then
+    if [[ $RELEASE == "$(cat "$ReleaseDataTransferFile" 2>/dev/null)" ]]; then
         URL="https://cdimage.debian.org/debian-cd/${RELEASE}-live/amd64/iso-hybrid"
     fi
     if [ "${EDITION}" == "netinst" ]; then
@@ -814,7 +814,7 @@ function get_linuxmint() {
 function releases_lmde() {
     local RelData= ; local Releases=
     RelData="$(web_pipe "https://mirror.rackspace.com/linuxmint/iso/debian/sha256sum.txt" | grep -s iso)"
-    echo "$RelData" > "$ReleaseDataLog"
+    echo "$RelData" > "$ReleaseDataTransferFile"
     Releases="$(cut -d'*' -f2 <<< "$RelData" | cut -d '-' -f2 | sort -nru | head -n 2 | paste -d ' ' -s )"
     echo "$Releases"
 }
@@ -822,7 +822,7 @@ function get_lmde() {
     local HASH=""
     local ISO="lmde-${RELEASE}-${EDITION}-64bit.iso"
     local URL="https://mirror.rackspace.com/linuxmint/iso/debian"
-    HASH=$(grep -s "${ISO}" "$ReleaseDataLog" | cut -d' ' -f1)
+    HASH=$(grep -s "${ISO}" "$ReleaseDataTransferFile" | cut -d' ' -f1)
     echo "${URL}/${ISO} ${HASH}"
 }
 
@@ -1067,7 +1067,7 @@ function get_parrotsec() {
 ## FIX hash, update url and make dynamic (update mirror 08/2026)
 function releases_pclinuxos() {
     local RelData= ; RelData="$(web_pipe "https://mirror.math.princeton.edu/pub/pclinuxos/iso/")"
-    echo "$RelData" > "$ReleaseDataLog"
+    echo "$RelData" > "$ReleaseDataTransferFile"
     # show nominal 'latest' > slight variations can exist
     grep -s darkstar <<< "$RelData" |  tr '=' '\n' | grep -s md5sum | fv -Q -M
 }
@@ -1077,7 +1077,7 @@ function editions_pclinuxos() {
 function get_pclinuxos() {
     local HASH= ; local ISO= ; local URL= ; local RelMax= ; local RelChk="${EDITION}-2"
     URL="https://mirror.math.princeton.edu/pub/pclinuxos/iso"
-    RelMax="$(grep -s -e "$RelChk" "$ReleaseDataLog" | tr '=' '\n' | grep iso | fv -M -Q)"
+    RelMax="$(grep -s -e "$RelChk" "$ReleaseDataTransferFile" | tr '=' '\n' | grep iso | fv -M -Q)"
     HASH="$(web_pipe "${URL}/pclinuxos64-${EDITION}-${RelMax}.md5sum" | cut -d' ' -f1)"
     ISO="pclinuxos64-${EDITION}-${RelMax}.iso"
     echo "${URL}/${ISO} ${HASH}"
@@ -1327,7 +1327,7 @@ function get_spirallinux() {
     local URL="" ISO="" HASH="" LatestVer=""
     # avoid checking server 8 times on test_all routines
     if [[ ! $LatestVer ]] && [[ -e "/tmp/qqX/qGetSpiralData.txt" ]]; then
-        LatestVer="$(cat "/tmp/qqX/qGetSpiralData.txt")"
+        LatestVer="$(cat "/tmp/qqX/qGetSpiralData.txt" 2>/dev/null)"
     else
         LatestVer="$(web_pipe "https://sourceforge.net/projects/spirallinux/files/" | grep -s 'class="name' | fv -M -Q)"
         echo "$LatestVer" > "/tmp/qqX/qGetSpiralData.txt"
