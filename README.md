@@ -24,7 +24,9 @@ Adds fixes, tools and improvements to the popular [Quickemu](https://github.com/
 
 CAREFULLY WRITTEN AND CAREFULLY CHECKED
 
-See how qqX works under the hood at [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/qqxproject/qqX)
+See how qqX works under the hood at
+
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/qqxproject/qqX)
 
 -----
 
