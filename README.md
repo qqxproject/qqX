@@ -22,45 +22,49 @@ Adds fixes, tools and improvements to the popular [Quickemu](https://github.com/
 
 -----
 
-See announcements for the latest on [what's happening behind the scenes](https://github.com/qqxproject/qqX/discussions/categories/announcements) and [qqxproject.org](https://qqxproject.org/) for user help, details and FAQ's
-
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/qqxproject/qqX) for explainations of how qqX works under the hood
-
 CAREFULLY WRITTEN AND CAREFULLY CHECKED
+
+See how qqX works under the hood at [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/qqxproject/qqX)
 
 -----
 
 Recent highlights include:
 
-- Improved session control for KDE Konsole and Gnome Ptyxis and add Ghostty
+- Extended Distro Test Suite and Range of __qqX exclusive updates__ for QuickGet
 
-- New Main Menu style options and general UI updates
+- 3x Faster download checking and series peak reporting
+
+- New range of _testing_ distros with builtin in new release alerts: KDE Linux OS, GnomeOS preview, Fedora Rawhide flavors
+
+- Improved standalone ISO install routines
 
 - qqX exclusive macOS runtimes with faster performance and range of CPU option adjusters
 
 - qqX tweaked Windows installer, with improved reliability and security
 
-- An upgraded drive/VM snapshot system
+- Improved session control for KDE Konsole and Gnome Ptyxis and add Ghostty
 
-- Extended Distro Test Suite and Range of __qqX exclusive updates__ for QuickGet
+- New Main Menu style options and general UI updates
 
 - VM network isolation toggle options and improvements to VM nesting
 
-- qqX enhanced CPU pinning configurations
+- Upgraded drive/VM snapshot system
 
 -----
 
 Your support is welcomed:
 
-![qqX-part-of-quickemu-edited3b](https://github.com/user-attachments/assets/3322789f-ed89-4b6c-90b3-630958860b2f)
+See announcements for [the latest](https://github.com/qqxproject/qqX/discussions/categories/announcements) on what's happening behind the scenes and qqxproject.org for [user help](https://qqxproject.org/), details and FAQ's
 
 -----
 
+![qqX-part-of-quickemu-edited3b](https://github.com/user-attachments/assets/3322789f-ed89-4b6c-90b3-630958860b2f)
+
 SIMPLY BETTER
 
-Runs using [straight forward easy-mod command line Qemu/KVM](https://qemu.readthedocs.io/en/master/system/invocation.html)
-
 Uses the same _simple_ quickemu scripts created upstream by Martin Wimpress
+
+Based on straight forward easy-mod command line [Qemu/KVM](https://qemu.readthedocs.io/en/master/system/invocation.html)
 
 But made better ....
 
